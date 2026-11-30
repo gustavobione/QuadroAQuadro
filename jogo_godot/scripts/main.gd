@@ -71,6 +71,7 @@ var camada_menu: Control
 var musica: AudioStreamPlayer
 var voz: AudioStreamPlayer
 var efeito: AudioStreamPlayer
+var digitando: AudioStreamPlayer  # som de digitação enquanto o texto do Quadrinho/gerente aparece
 var _thread_midi: Thread = null
 var quadros: Array = []
 var quadros_provisorios := false
@@ -148,6 +149,9 @@ func _ready() -> void:
 	efeito = AudioStreamPlayer.new()
 	efeito.volume_db = -2.0
 	add_child(efeito)
+	digitando = AudioStreamPlayer.new()
+	digitando.volume_db = -10.0
+	add_child(digitando)
 	var th := Theme.new()
 	th.default_font = _fonte("texto")
 	th.set_font("font", "Button", _fonte("negrito"))
@@ -247,6 +251,30 @@ func _tocar_voz(nome: String) -> void:
 	if s != null:
 		voz.stream = s
 		voz.play()
+
+
+## Mostra o texto letra por letra com o som de digitação (gravado pelo Gustavo) tocando
+## até o texto terminar de aparecer.
+func _digitar(lbl: Label, texto: String) -> void:
+	if lbl.has_meta("tw_digitar"):
+		var antigo: Tween = lbl.get_meta("tw_digitar")
+		if antigo != null and antigo.is_valid():
+			antigo.kill()
+	lbl.visible_ratio = 0.0
+	var tw := lbl.create_tween()
+	tw.tween_property(lbl, "visible_ratio", 1.0, clampf(texto.length() * 0.015, 0.3, 2.5))
+	lbl.set_meta("tw_digitar", tw)
+	var s := _audio("sfx_digitando")
+	if s == null:
+		return
+	digitando.stream = s
+	digitando.play()
+	tw.finished.connect(func() -> void:
+		if is_instance_valid(digitando):
+			digitando.stop())
+	lbl.tree_exiting.connect(func() -> void:
+		if is_instance_valid(digitando) and tw.is_valid() and tw.is_running():
+			digitando.stop())
 
 
 func _sfx(nome: String) -> void:
@@ -680,6 +708,7 @@ func _balao(pos: Vector2, largura: float, altura: float = 150.0) -> Dictionary:
 func _falar(b: Dictionary, texto: String, humor: String = "", aud: String = "") -> void:
 	var lbl: Label = b["texto"]
 	lbl.text = texto
+	_digitar(lbl, texto)
 	var r: TextureRect = b["robo"]
 	if is_instance_valid(r) and humor != "":
 		var tw := r.create_tween()
@@ -817,9 +846,7 @@ func _dialogo_passo(falas: Array, i: int, ao_fim: Callable) -> void:
 	_rotulo(caixa, (Dados.GERENTE + " · gerente") if gerente else Dados.ROBO, Vector2(26, 16), 600, 24, C_DESTAQUE)
 	var texto: String = f["texto"]
 	var lbl := _rotulo(caixa, texto, Vector2(26, 56), 808, 23)
-	lbl.visible_ratio = 0.0
-	var tw := lbl.create_tween()
-	tw.tween_property(lbl, "visible_ratio", 1.0, clampf(texto.length() * 0.015, 0.3, 2.5))
+	_digitar(lbl, texto)
 	var b := _botao(caixa, "Continuar >", Vector2(640, 168), Vector2(196, 56), func() -> void: _dialogo_passo(falas, i + 1, ao_fim), "principal")
 	b.grab_focus()
 	_tocar_voz("" if gerente else str(f.get("audio", "")))
@@ -3996,12 +4023,12 @@ func _rodar_teste() -> void:
 	_conferir(tela.find_child("Calendario", true, false) == null, "calendário aparecendo nos créditos")
 
 	await _esperar(0.5)
-	print("MIDIAS: quadros=%s robo=%s logo=%s musica=%s voz_fala_01=%s video=%s" % [
+	print("MIDIAS: quadros=%s robo=%s logo=%s musica=%s efeitos=%s video=%s" % [
 		"provisorios" if quadros_provisorios else "reais (%d)" % quadros.size(),
 		"provisorio" if _e_provisorio("res://assets/img/robo") else "real",
 		"texto" if _e_provisorio("res://assets/img/logo") else "real",
 		"tocando" if musica.playing else "sem trilha",
-		"sim" if _audio("fala_01") != null else "nao",
+		"%d de 5" % ["sfx_carimbo", "sfx_clique", "sfx_acerto", "sfx_erro", "sfx_digitando"].filter(func(n: String) -> bool: return _audio(n) != null).size(),
 		"sim" if ResourceLoader.exists("res://assets/video/bastidores.ogv") else "nao"])
 	print("FALHAS: ", JSON.stringify(_falhas))
 	if _falhas.is_empty():

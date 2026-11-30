@@ -32,8 +32,19 @@ EXT_VIDEO = {".mp4", ".mov", ".mkv", ".avi", ".3gp", ".webm"}
 
 FALAS = 6
 SONS = ["sfx_carimbo", "sfx_clique", "sfx_acerto", "sfx_erro"]
+# Efeitos reconhecidos pelo nome do arquivo (o Gustavo gravou só efeitos, sem falas; 30/11).
+# "Typing" toca enquanto o texto do diálogo aparece, no lugar da voz do Quadrinho.
+SONS_POR_NOME = [("sfx_carimbo", ["carimbo"]), ("sfx_clique", ["clique", "caneta"]),
+                 ("sfx_acerto", ["plin", "acerto", "copo", "palma"]), ("sfx_erro", ["bzzz", "erro"]),
+                 ("sfx_digitando", ["typing", "digit"])]
 # Efeito de voz robótica (fase das frequências zerada), filtro de ruído e volume padronizado.
 FILTRO_LIMPEZA = "highpass=f=80,afftdn=nf=-25"
+# Efeitos curtos: corta o silêncio do começo (pico acima de -40 dB, deixa 20 ms) e do fim
+# (mais suave, -60 dB, para não perder a ressonância do copo), fade-out de 30 ms e normaliza pelo pico.
+_CORTE_INICIO = "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.02:detection=peak"
+_CORTE_FIM = "silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.05:detection=peak"
+FILTRO_CORTE = ",".join([_CORTE_INICIO, "areverse", _CORTE_FIM, "afade=t=in:d=0.03", "areverse"])
+PICO_DB = -1.0
 FILTRO_ROBO = "afftfilt=real='hypot(re,im)*sin(0)':imag='hypot(re,im)*cos(0)':win_size=512:overlap=0.75"
 FILTRO_VOLUME = "loudnorm=I=-16:TP=-1.5:LRA=11"
 
@@ -184,21 +195,53 @@ def forma_de_onda(p, destino, cor):
            "aformat=channel_layouts=mono,showwavespic=s=900x160:colors=%s" % cor, "-frames:v", "1", str(destino)])
 
 
+def pico_db(p, filtros):
+    """Volume máximo (dB) do áudio depois dos filtros, medido pelo volumedetect do FFmpeg."""
+    out = subprocess.run([_achar_ferramenta("ffmpeg"), "-hide_banner", "-i", str(p), "-af",
+                          filtros + ",volumedetect", "-f", "null", "-"], capture_output=True, text=True).stderr
+    for linha in out.splitlines():
+        if "max_volume:" in linha:
+            return float(linha.split("max_volume:")[1].split("dB")[0])
+    return PICO_DB
+
+
+def nomear_audios(brutos):
+    """Arquivos com o nome do efeito (Carimbo, Typing...) viram o som certo; os com "fala" viram
+    fala_01..06; o resto segue a ordem antiga (6 falas e depois os 4 sons)."""
+    pares, usados, falas, resto = [], set(), 0, []
+    for p in brutos:
+        baixo = p.name.lower()
+        nome = next((n for n, chaves in SONS_POR_NOME if n not in usados and any(c in baixo for c in chaves)), None)
+        if nome is None and "fala" in baixo and falas < FALAS:
+            falas += 1
+            nome = "fala_%02d" % falas
+        if nome is None:
+            resto.append(p)
+            continue
+        usados.add(nome)
+        pares.append((p, nome))
+    livres = [n for n in ["fala_%02d" % k for k in range(1, FALAS + 1)] + SONS if n not in usados]
+    return pares + list(zip(resto, livres))
+
+
 def tratar_audio():
     brutos = arquivos(BRUTAS / "audio", EXT_AUDIO)
     if not brutos:
         print("áudio: nenhum encontrado")
         return {}
-    # Ordem de gravação: primeiro as 6 falas, depois os 4 sons.
-    nomes = ["fala_%02d" % k for k in range(1, FALAS + 1)] + SONS
     (EDITADAS / "audio").mkdir(parents=True, exist_ok=True)
     (ASSETS / "audio").mkdir(parents=True, exist_ok=True)
     mapa = {}
-    for p, nome in zip(brutos, nomes):
+    pares = nomear_audios(brutos)
+    exemplo = next((n for _, n in pares if n == "fala_01"), None) or next((n for _, n in pares if n == "sfx_carimbo"), pares[0][1])
+    for p, nome in pares:
         filtros = [FILTRO_LIMPEZA]
         if nome.startswith("fala"):
             filtros.append(FILTRO_ROBO)
-        filtros.append(FILTRO_VOLUME)
+            filtros.append(FILTRO_VOLUME)
+        else:
+            filtros.append(FILTRO_CORTE)
+            filtros.append("volume=%.1fdB" % (PICO_DB - pico_db(p, ",".join(filtros))))
         destino = ASSETS / "audio" / (nome + ".mp3")
         rodar(["ffmpeg", "-y", "-i", str(p), "-af", ",".join(filtros), "-ac", "1", "-ar", "44100",
                "-c:a", "libmp3lame", "-b:a", "128k", str(destino)])
@@ -209,7 +252,7 @@ def tratar_audio():
                               "editado": nome + ".mp3", "editado_kb": kb(destino),
                               "editado_dur": round(float(se.get("format", {}).get("duration", 0)), 2),
                               "robo": nome.startswith("fala")})
-        if nome == "fala_01":
+        if nome == exemplo:
             forma_de_onda(p, RELAT / "onda_antes.png", "0x888888")
             forma_de_onda(destino, RELAT / "onda_depois.png", "0xff8a3d")
         mapa[nome] = "assets/audio/" + nome + ".mp3"

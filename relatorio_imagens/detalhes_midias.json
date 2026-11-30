@@ -577,7 +577,53 @@
       "editado_kb": 66.8
     }
   ],
-  "audio": [],
+  "audio": [
+    {
+      "bruto": "01_Carimbo.wav",
+      "bruto_kb": 200.9,
+      "bruto_dur": 2.33,
+      "editado": "sfx_carimbo.mp3",
+      "editado_kb": 4.1,
+      "editado_dur": 0.2,
+      "robo": false
+    },
+    {
+      "bruto": "02_Clique Caneta.wav",
+      "bruto_kb": 225.3,
+      "bruto_dur": 2.62,
+      "editado": "sfx_clique.mp3",
+      "editado_kb": 6.2,
+      "editado_dur": 0.32,
+      "robo": false
+    },
+    {
+      "bruto": "03_Plin Copo.wav",
+      "bruto_kb": 171.2,
+      "bruto_dur": 1.99,
+      "editado": "sfx_acerto.mp3",
+      "editado_kb": 5.3,
+      "editado_dur": 0.27,
+      "robo": false
+    },
+    {
+      "bruto": "04_Bzzz.wav",
+      "bruto_kb": 115.2,
+      "bruto_dur": 1.34,
+      "editado": "sfx_erro.mp3",
+      "editado_kb": 7.0,
+      "editado_dur": 0.38,
+      "robo": false
+    },
+    {
+      "bruto": "05_Typing.wav",
+      "bruto_kb": 502.3,
+      "bruto_dur": 5.83,
+      "editado": "sfx_digitando.mp3",
+      "editado_kb": 60.5,
+      "editado_dur": 3.81,
+      "robo": false
+    }
+  ],
   "video": [
     {
       "bruto": "3 gravações da tela (2026-11-29 20-51-54.mp4, 2026-11-29 22-20-49.mp4, 2026-11-30 01-10-03.mp4)",

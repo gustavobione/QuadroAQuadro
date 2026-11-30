@@ -158,7 +158,7 @@ p("O escritório é a tela central: no meio da parede fica o quadro kanban com a
 figura(AQUI / "navegacao.png", "Mapa de navegação do protótipo", 16.5)
 doc.add_heading("Telas e funcionalidades", 2)
 item("logo, botões Começar e Créditos, controle da música e um flipbook com o stop motion tocando.", "Tela inicial:")
-item("a gerente apresenta o intensivo; na primeira vez no computador, o Quadrinho se apresenta com voz gravada e texto animado (efeito máquina de escrever) e dá a definição clássica de animação. O Quadrinho só existe dentro do computador.", "Abertura:")
+item("a gerente apresenta o intensivo; na primeira vez no computador, o Quadrinho se apresenta com texto animado (efeito máquina de escrever, com o som de digitação gravado por mim) e dá a definição clássica de animação. O Quadrinho só existe dentro do computador.", "Abertura:")
 item("cenário provisório com o quadro kanban no meio da parede, o computador à direita e a gerente à esquerda; só o quadro e o computador são clicáveis (contorno laranja e etiqueta ao passar o mouse).", "Escritório:")
 item("colunas A fazer, Fazendo e Feito, 4 cartões por dia, escolhidos para que todo o conteúdo da avaliação seja ensinado nos 2 dias; o cartão escolhido vai para o computador com uma transição.", "Quadro kanban:")
 item("área de trabalho com seis programas de tarefa (QuadroShop, VelociPlayer, Calculadora de Quadros 98, CelFolha, Interpola e Pedidos.exe), o Manual, o vídeo de Bastidores e a lista de tarefas em andamento. Todo programa tem o mesmo layout: área de trabalho à esquerda, ferramentas à direita, lote, meta de qualidade e o painel do Quadrinho.", "Computador:")
@@ -190,7 +190,7 @@ p("Todas as mídias foram produzidas por mim. Os arquivos originais, sem ediçã
 tabela(["Mídia", "Onde aparece no jogo", "Como foi produzida", "Formato final"], [
     ["Imagem matricial", "Quadros do stop motion (minigame, flipbook, manual) e cenário em pixel art (escritório, elevador, quadro de tarefas, monitor, painel do elevador)", "72 fotos com o celular parado, movendo os dados entre cada foto (3 s a 24 qps; 6 s a 12 qps). Cenário desenhado por mim em pixel art, 640 × 360, no ______, com os objetos clicáveis em camadas separadas", "Fotos: HEIC 4032 × 3024 → JPEG 960 × 540 (640 × 360 no Godot). Cenário: PNG 640 × 360 com transparência, ampliado 2× sem suavização"],
     ["Imagem vetorial", "Robô Quadrinho e logo do jogo", "Desenho com formas geométricas no Figma", "SVG"],
-    ["Áudio digitalizado", "6 falas do robô e 4 efeitos (carimbo, clique, acerto, erro)", "Gravação com o celular e tratamento com filtros", "MP3 128 kbps, mono, 44,1 kHz"],
+    ["Áudio digitalizado", "5 efeitos sonoros: carimbo, clique de caneta, plim no copo (acerto), bzzz (erro) e digitação (texto do Quadrinho aparecendo)", "Gravação com ______ e tratamento com filtros", "MP3 128 kbps, mono, 44,1 kHz"],
     ["Música (MIDI)", "Trilha de fundo em loop", "Composição no editor MIDI Signal (signalmidi.app)", ".mid lido e sintetizado pelo jogo"],
     ["Vídeo", "Programa Bastidores, no computador", "Gravação da tela enquanto desenhei o cenário em pixel art: 3 partes, 3 h 38 min, 1920 × 1080 a 60 qps, gravadas com o ______", "Juntado sem som e acelerado 150× (time-lapse de 87 s, H.264 1280 × 720 a 30 qps); no Godot, OGV (Theora)"],
     ["Animação", "Stop motion, bola do FPS, carimbos, robô, botões", "Stop motion fotografado quadro a quadro; animações por interpolação (Tween do Godot) e por quadros desenhados em código em tempo real", "Código + JPEG"],
@@ -200,14 +200,14 @@ tabela(["Mídia", "Onde aparece no jogo", "Como foi produzida", "Formato final"]
 doc.add_heading("4. Técnicas utilizadas", 1)
 item("recorte central na proporção 16:9, redimensionamento para 960 × 540 com filtro Lanczos, correção automática de contraste (1% de corte) e máscara de nitidez; compressão JPEG com qualidade 85.", "Imagens matriciais:")
 item("desenho vetorial com formas simples (retângulos, círculos) e exportação em SVG, que pode ser ampliado sem perder qualidade.", "Imagens vetoriais:")
-item("filtro passa-alta de 80 Hz, redução de ruído por FFT (afftdn), efeito de voz robótica nas falas (afftfilt, zerando a fase das frequências) e normalização de loudness para −16 LUFS (EBU R128).", "Áudio:")
+item("filtro passa-alta de 80 Hz, redução de ruído por FFT (afftdn), corte do silêncio do começo (a partir do primeiro pico acima de −40 dB) e do fim (abaixo de −60 dB, para não perder a ressonância do copo), fade-out de 30 ms e normalização pelo pico para −1 dBFS. Os arquivos brutos tinham de 1,3 a 5,8 s, quase tudo silêncio; os tratados têm de 0,2 a 3,8 s, para o som sair junto com o clique. No jogo, a digitação toca enquanto o texto aparece e para quando ele termina.", "Áudio:")
 item("composição em piano roll, exportação em Standard MIDI File; no jogo, um leitor em GDScript interpreta o arquivo (cabeçalho MThd, trilhas MTrk, tempo e notas) e um sintetizador gera ondas quadrada, triangular e dente de serra, com envelope de volume, e ruído para a percussão; o áudio é gerado em segundo plano (thread) quando o jogo abre e tocado em loop.", "Música MIDI:")
 item("as 3 gravações foram juntadas com o FFmpeg sem recodificar e sem o áudio (concat com cópia do fluxo de vídeo: mesma qualidade, 9,9 GB, guardado no Drive). O time-lapse usa só os quadros-chave (um a cada 2 s), muda o tempo de cada quadro para 1/150 (setpts=PTS/150), fixa 30 qps e reduz para 1280 × 720 com filtro Lanczos; H.264 CRF 21, 87,5 s e 6,7 MB. Para o Godot, conversão para OGV (Theora), o formato que o motor reproduz. Script: ferramentas/fazer_timelapse.py.", "Vídeo:")
 item("stop motion exibido quadro a quadro a 8 qps (Timer trocando a textura); interpolação com Tween do Godot no robô, nos botões, nos cartões e nos carimbos; animação por quadros desenhada em código (_draw) no minigame de FPS; tudo gerado em tempo real.", "Animação:")
 
 # ------------------------------------------------------------------ 5. equipamentos e software
 doc.add_heading("5. Equipamentos de captura", 1)
-item(CFG.get("celular", "celular") + ": câmera para as fotos do stop motion; microfone para as falas e os efeitos. O vídeo é uma gravação da tela do computador.", "Celular")
+item(CFG.get("celular", "celular") + ": câmera para as fotos do stop motion. Os efeitos sonoros foram gravados com ______. O vídeo é uma gravação da tela do computador.", "Celular")
 item("apoio improvisado (pilha de livros) para manter a câmera parada.", "Suporte:")
 item("computador pessoal com Windows para desenho, tratamento e desenvolvimento.", "Computador:")
 doc.add_heading("6. Software e ferramentas", 1)
@@ -238,8 +238,8 @@ tabela(["Problema", "Solução"], [
 doc.add_heading("8. Material antes e depois do tratamento", 1)
 figura(REL / "antes_depois_foto.jpg", "Foto do stop motion: original do celular e tratada", 16)
 figura(REL / "stopmotion_quadros.jpg", "Os 72 quadros do stop motion tratados", 15)
-figura(REL / "onda_antes.png", "Forma de onda da fala 1 original", 15)
-figura(REL / "onda_depois.png", "Forma de onda da fala 1 tratada (ruído reduzido, voz robótica e volume normalizado)", 15)
+figura(REL / "onda_antes.png", "Forma de onda do carimbo original (2,3 s, quase tudo silêncio)", 15)
+figura(REL / "onda_depois.png", "Forma de onda do carimbo tratado (silêncio cortado, ruído reduzido e volume normalizado)", 15)
 if (REL / "video_antes.jpg").exists() and (REL / "video_depois.jpg").exists():
     par = doc.add_paragraph(); par.alignment = WD_ALIGN_PARAGRAPH.CENTER
     par.add_run().add_picture(str(REL / "video_antes.jpg"), height=Cm(6))

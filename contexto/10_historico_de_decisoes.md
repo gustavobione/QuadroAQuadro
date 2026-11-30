@@ -72,3 +72,4 @@ Linha do tempo do que foi decidido na conversa do Claude (Cowork), com o motivo.
 - Entrega final em HTML (recomendado) ou Godot?
 - Nome e matrícula da amiga, se ela for do grupo.
 - Pixel art do amigo entra só depois da nota (recomendado) ou já na entrega, com crédito?
+| 30/11 | **Áudio: só efeitos, sem falas.** O Gustavo gravou 5 efeitos (carimbo, clique de caneta, plim no copo = acerto, bzzz = erro, digitação). A digitação toca enquanto o texto do Quadrinho/gerente aparece, no lugar da voz. O script reconhece o efeito pelo nome do arquivo, corta o silêncio (−40 dB no começo, −60 dB no fim, fade de 30 ms) e normaliza pelo pico (−1 dBFS); `loudnorm` ficou só para falas. Trilha MIDI: uma só (BandLab só se exportar .mid; loops prontos não valem) | Pedido do Gustavo |

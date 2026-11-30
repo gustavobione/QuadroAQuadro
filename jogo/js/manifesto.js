@@ -15,6 +15,12 @@ window.MANIFESTO = {
     "assets/stopmotion/quadro_62.jpg"
   ],
   "img": {},
-  "audio": {},
+  "audio": {
+    "sfx_carimbo": "assets/audio/sfx_carimbo.mp3",
+    "sfx_clique": "assets/audio/sfx_clique.mp3",
+    "sfx_acerto": "assets/audio/sfx_acerto.mp3",
+    "sfx_erro": "assets/audio/sfx_erro.mp3",
+    "sfx_digitando": "assets/audio/sfx_digitando.mp3"
+  },
   "video": "assets/video/bastidores.mp4"
 };

@@ -58,6 +58,7 @@ Documento original no Claude: https://claude.ai/artifact/1we6rfSoV6vkdmt1HqSRJ9
 - [x] Dependências instaladas em 29/11: FFmpeg, Pillow, python-docx, pptxgenjs, LibreOffice, export templates do Godot 4.7.2
 - [x] Projeto no GitHub (privado): https://github.com/gustavobione/QuadroAQuadro; instalação em `README.md`
 - [ ] **O que falta (mídias, informações, entrega): `17_checklists_para_completar.md`**
+- [x] 30/11: fotos do stop motion, vídeo (time-lapse) e **áudio (5 efeitos, sem falas; digitação durante o texto)** no jogo. Faltam o SVG (logo + robô) e a trilha MIDI
 - [x] **Godot: minigames novos, Quadrinho só no PC, cobertura do quiz** (`16_plano_minigames_e_ensino.md`)
 - [x] **Godot: escritório + computador + corrigir entregas** (ver `03_escopo_do_jogo.md`, seção Godot); teste `ferramentas/testar_godot.ps1` passando
 - [ ] Rodar o script de mídias, depois `ferramentas/copiar_midias_godot.py`, e conferir o jogo com as mídias reais

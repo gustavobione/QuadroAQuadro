@@ -25,8 +25,8 @@ Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Co
 ### Falta: mídias obrigatórias
 
 - [ ] **Imagem vetorial (sem isto falta 1 das 6 mídias):** `logo.svg` (Figma, 860 × 270) e `robo.svg` (Quadrinho, 280 × 380) → `midias_brutas/figma/`.
-- [ ] **Áudio digitalizado:** o mínimo são **sons gravados por você** (não precisa ser fala): os 4 efeitos já cumprem. As 6 falas são opcionais (o jogo funciona só com texto), mas mostram melhor o tratamento (antes/depois da forma de onda). Nada de voz sintetizada por IA ou leitor de texto. Se gravar só os efeitos, o Claude ajusta o script, que hoje trata os 6 primeiros arquivos como falas.
-- [ ] **Música MIDI:** `trilha.mid` no Signal → `midias_brutas/`.
+- [x] **Áudio digitalizado (30/11):** 5 efeitos gravados pelo Gustavo em `midias_brutas/audio/` (`01_Carimbo`, `02_Clique Caneta`, `03_Plin Copo`, `04_Bzzz`, `05_Typing`, WAV 44,1 kHz mono). Sem falas: a digitação toca enquanto o texto aparece. Tratados e no jogo (teste: `efeitos=5 de 5`). Falta dizer **com que aparelho/programa gravou** (relatório: `______`).
+- [ ] **Música MIDI:** `trilha.mid` (Signal, ou BandLab se exportar .mid; sem loops prontos) → `midias_brutas/`.
 - [ ] Prints do processo → `midias_brutas/prints/` (Figma, Signal, Aseprite, foto do celular montado para o stop motion).
 
 ### Falta: informações
@@ -260,7 +260,7 @@ Não conta como mídia. Recomendado entrar só na versão que continua depois da
 | Tudo do quiz ensinado no jogo | ✅ Feito | `QUIZ_FONTES` + teste automático |
 | Imagem matricial (sua) | ✅ Feito | 72 fotos do stop motion (30/11) |
 | Imagem vetorial (sua) | ❌ Falta | `logo.svg` (obrigatório) + `robo.svg` |
-| Áudio digitalizado (seu) | ❌ Falta | 6 falas + 4 efeitos |
+| Áudio digitalizado (seu) | ✅ Feito | 5 efeitos (carimbo, caneta, copo, bzzz, digitação), 30/11 |
 | Música MIDI (sua) | ❌ Falta | `trilha.mid` (o jogo já toca .mid; testado com arquivo de teste) |
 | Vídeo (seu) | ✅ Feito | Gravação da tela desenhando o cenário (3 h 38 min), time-lapse 150× de 87 s |
 | Animação | ⚠️ Parcial | Código pronto (interpolação, quadros-chave, camadas, bola de FPS); o stop motion real depende das fotos |

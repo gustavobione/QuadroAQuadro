@@ -104,7 +104,7 @@ s.addText("Um candidato disputa uma vaga no estúdio", { placeholder: "title" })
 const ideia = [
   ["Tema", "Animação como recurso para Sistemas Multimídia (1ª opção da proposta)"],
   ["História", "Intensivo de 2 dias no Estúdio Lanterna Mágica: 4 candidatos, 2 vagas na animação"],
-  ["Guia", "A gerente Helena dá as tarefas e o retorno; o Quadrinho, a IA do estúdio, ajuda com voz e texto"],
+  ["Guia", "A gerente Helena dá as tarefas e o retorno; o Quadrinho, a IA do estúdio, ajuda com texto e som de digitação"],
   ["Objetivo", "Cumprir as tarefas do quadro e ficar entre os 2 primeiros no ranking da avaliação final"]
 ];
 ideia.forEach(([r, t], i) => {
@@ -178,7 +178,7 @@ s.addText("As seis mídias, todas produzidas por mim", { placeholder: "title" })
 const midias = [
   ["Imagem matricial", "72 fotos do stop motion e o cenário em pixel art"],
   ["Imagem vetorial", "Robô Quadrinho e logo, desenhados no Figma"],
-  ["Áudio digitalizado", "6 falas do robô e 4 efeitos gravados"],
+  ["Áudio digitalizado", "5 efeitos gravados: carimbo, caneta, copo, bzzz e digitação"],
   ["Música (MIDI)", "Trilha composta no Signal e tocada pelo sintetizador do jogo"],
   ["Vídeo", "Time-lapse do cenário sendo desenhado (150×), no computador do jogo"],
   ["Animação", "Stop motion quadro a quadro e animações por interpolação"]
@@ -190,7 +190,7 @@ midias.forEach(([t, d], i) => {
   texto(s, t, { x: x + 0.95, y: y + 0.27, w: 2.8, h: 0.5, bold: true, fontSize: 19 });
   texto(s, d, { x: x + 0.25, y: y + 1.0, w: 3.4, h: 1.2, fontSize: 15, color: C.text2 });
 });
-s.addNotes("O enunciado pede as seis mídias, todas originais. As fotos do stop motion, os desenhos do robô e do logo, as gravações de voz e de efeitos, a música MIDI e o vídeo de bastidores foram feitos pelo Gustavo. A animação aparece no stop motion e nas animações por interpolação do jogo.");
+s.addNotes("O enunciado pede as seis mídias, todas originais. As fotos do stop motion, os desenhos do robô e do logo, as gravações dos efeitos sonoros, a música MIDI e o vídeo de bastidores foram feitos pelo Gustavo. A animação aparece no stop motion e nas animações por interpolação do jogo.");
 
 // ---------------------------------------------------------------- 8. imagens
 s = slide("CONTEUDO", "Produção das mídias");
@@ -206,9 +206,9 @@ s.addNotes("As fotos saíram do celular em alta resolução. Um script em Python
 // ---------------------------------------------------------------- 9. áudio e MIDI
 s = slide("CONTEUDO", "Produção das mídias");
 s.addText("Áudio e música MIDI", { placeholder: "title" });
-texto(s, "Fala gravada (original)", { x: 0.6, y: 1.45, w: 6.4, h: 0.4, bold: true, fontSize: 16 });
+texto(s, "Carimbo gravado (original)", { x: 0.6, y: 1.45, w: 6.4, h: 0.4, bold: true, fontSize: 16 });
 imagem(s, path.join(REL, "onda_antes.png"), 0.6, 1.9, 6.4, 1.15, "onda_antes");
-texto(s, "Depois: sem ruído, voz de robô e volume padronizado", { x: 0.6, y: 3.25, w: 6.4, h: 0.4, bold: true, fontSize: 16 });
+texto(s, "Depois: silêncio cortado, sem ruído e volume padronizado", { x: 0.6, y: 3.25, w: 6.4, h: 0.4, bold: true, fontSize: 16 });
 imagem(s, path.join(REL, "onda_depois.png"), 0.6, 3.7, 6.4, 1.15, "onda_depois");
 texto(s, "Filtro passa-alta de 80 Hz, redução de ruído por FFT, efeito robótico e normalização para −16 LUFS; MP3 128 kbps.", { x: 0.6, y: 5.05, w: 6.4, h: 1.0, fontSize: 15, color: C.text2 });
 cartao(s, 7.4, 1.45, 5.3, 4.6, "cartao_midi", C.text1);
@@ -218,7 +218,7 @@ texto(s, [
   { text: "O Godot não toca MIDI: o jogo lê o arquivo (notas, tempo, instrumentos)", options: { bullet: true, breakLine: true } },
   { text: "Um sintetizador gera ondas quadrada, triangular e dente de serra, e ruído para a percussão", options: { bullet: true } }
 ], { x: 7.65, y: 2.25, w: 4.8, h: 3.6, fontSize: 15, color: C.background1, paraSpaceAfter: 8 });
-s.addNotes("As falas e os efeitos foram gravados com o celular. O tratamento tirou o ruído de fundo, aplicou o efeito de voz robótica nas falas do Quadrinho e padronizou o volume; dá para ver a diferença nas formas de onda. A música foi composta no Signal e exportada em MIDI. Como o Godot não toca MIDI, o jogo lê o arquivo e sintetiza as notas quando abre.");
+s.addNotes("Em vez de gravar a voz do Quadrinho, o Gustavo gravou cinco efeitos: carimbo, clique de caneta, plim no copo, bzzz e digitação. A digitação toca enquanto o texto do Quadrinho aparece. O tratamento cortou o silêncio do começo e do fim, tirou o ruído de fundo e padronizou o volume; dá para ver a diferença nas formas de onda. A música foi composta no Signal e exportada em MIDI. Como o Godot não toca MIDI, o jogo lê o arquivo e sintetiza as notas quando abre.");
 
 // ---------------------------------------------------------------- 10. vídeo e animação
 s = slide("CONTEUDO", "Produção das mídias");
