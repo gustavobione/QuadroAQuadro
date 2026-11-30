@@ -9,12 +9,14 @@
 - Leia `contexto/00_LEIA_PRIMEIRO.md` no início de cada sessão nova antes de propor qualquer coisa.
 - Regras por área ficam em `.claude/rules/` (carregadas sozinhas; algumas só quando você mexe nos arquivos daquela área).
 - Skills do projeto em `.claude/skills/`:
-  - `estado-do-projeto`: diz onde o projeto está e qual o próximo passo
-  - `processar-midias`: liga as mídias reais no jogo e confere
-  - `gerar-entrega`: capturas, relatório, slides e pasta do Drive
+  - `estado-do-projeto`: onde o projeto está e o próximo passo (lê `contexto/17_checklists_para_completar.md`, seção 0)
+  - `processar-midias`: liga no jogo as mídias que o Gustavo gravou ou desenhou (áudio, MIDI, SVG, fotos, vídeo)
+  - `ligar-arte`: coloca a arte dele (pixel art em camadas, logo/robô SVG, gerente, HUD do Figma) no lugar do provisório
+  - `novo-minigame`: crescer o jogo (novas tarefas, até 7 dias, conteúdo coberto no quiz)
+  - `testar-e-exportar`: teste automático, capturas e `.exe` (cuidado com o jogo aberto)
+  - `gerar-entrega`: relatório, slides e pasta do Drive
   - `conferir-requisitos`: auditoria contra o enunciado antes de entregar
-  - `portar-para-godot`: só se o Gustavo decidir migrar
-- Agentes em `.claude/agents/`: `revisor-requisitos` (audita sem editar) e `testador-jogo` (teste antigo do HTML; para o Godot use `ferramentas/testar_godot.ps1`).
+- Agentes em `.claude/agents/` (só leem e relatam): `testador-godot` (roda o teste e olha as capturas), `revisor-visual` (polimento: texto cortado, legibilidade, HUD), `revisor-requisitos` (nota 10: enunciado e coerência).
 - Godot MCP: modelo em `.mcp.exemplo.json`; passo a passo em `contexto/08_ferramentas_e_setup.md`.
 
 ## Pastas

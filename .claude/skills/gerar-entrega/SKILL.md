@@ -1,46 +1,46 @@
 ---
 name: gerar-entrega
-description: Gera capturas de tela, relatório técnico (.docx e .pdf) e slides (.pptx) do Quadro a Quadro e monta a pasta da entrega para o Drive. Use quando as mídias reais já estiverem no jogo e o Gustavo pedir o relatório, os slides ou a entrega.
+description: Gera as capturas, o relatório técnico (.docx e .pdf), os slides (.pptx) e monta a pasta do Drive do Quadro a Quadro (Godot). Use quando as mídias reais estiverem no jogo e o Gustavo pedir o relatório, os slides ou a entrega.
 ---
 
 # Gerar a entrega
 
-Pré-requisito: mídias reais processadas (skill `processar-midias`). Se `jogo/js/manifesto.js` estiver vazio, pare e avise.
+Pré-requisito: mídias reais no jogo (skill `processar-midias`). Se a linha `MIDIAS:` do teste ainda tiver "provisorio" em alguma das 6 mídias, avise antes de seguir.
 
-## 1. Dados que só o Gustavo sabe
+## 1. Dados e fatos
 
-Se `ferramentas/cfg.json` não existir, copie `ferramentas/cfg_exemplo.json` e **pergunte** turma (NA/NB) e modelo do celular. Não invente.
+- `ferramentas/cfg.json`: turma 6NA, celular iPhone 11 Pro Max, `matricula_gabriela` 01701267 (equipe: Gustavo Teixeira Bione 01250733 e Gabriela Caetano Correa 01701267).
+- Procure `______` em `ferramentas/gerar_relatorio.py` e `ferramentas/gerar_slides.js` (programa de gravação da tela, programa do cenário etc.) e **pergunte** ao Gustavo. Não invente.
+- Se algo foi feito diferente do previsto (só efeitos sem falas, outra ferramenta de música…), ajuste os textos dos dois geradores antes.
 
-Pergunte também, uma vez, se algo foi feito diferente do previsto em `contexto/07_midias_e_pipeline.md` (ferramenta da música, onde gravou, robô em PNG etc.). Se sim, ajuste os textos de `ferramentas/gerar_relatorio.py` e `ferramentas/gerar_slides.js` antes de gerar.
-
-## 2. Dependências (uma vez)
-
-`pip install -r ferramentas/requirements.txt` · `cd ferramentas && npm install && npx playwright install chromium`
-
-## 3. Gerar
+## 2. Gerar (na raiz do projeto)
 
 ```
-node ferramentas/testar_jogo.js jogo capturas
-python ferramentas/gerar_relatorio.py . capturas entrega/Relatorio_Quadro_a_Quadro.docx ferramentas/cfg.json
-node ferramentas/gerar_slides.js . capturas entrega/Slides_Quadro_a_Quadro.pptx ferramentas/cfg.json
+powershell -ExecutionPolicy Bypass -File ferramentas\testar_godot.ps1 -Capturas capturas_godot
+python ferramentas/gerar_relatorio.py . capturas_godot entrega/Relatorio_Quadro_a_Quadro.docx ferramentas/cfg.json
+node ferramentas/gerar_slides.js . capturas_godot entrega/Slides_Quadro_a_Quadro.pptx ferramentas/cfg.json
+soffice --headless --convert-to pdf --outdir entrega entrega/Relatorio_Quadro_a_Quadro.docx
 ```
 
-O teste precisa terminar em `OK`. Se `gerar_slides.js` não achar o pptxgenjs, rode de dentro de `ferramentas/` ou com `NODE_PATH=ferramentas/node_modules`.
+Dependências: `pip install -r ferramentas/requirements.txt`; `cd ferramentas && npm install`. Sem `soffice` no PATH: `C:\Program Files\LibreOffice\program\soffice.exe`.
 
-PDF: se houver LibreOffice, `soffice --headless --convert-to pdf --outdir entrega entrega/Relatorio_Quadro_a_Quadro.docx`; senão, oriente o Gustavo a abrir o .docx no Google Docs e baixar como PDF.
+## 3. Conferir
 
-## 4. Conferir antes de entregar
+- Relatório: capa com a equipe, turma e data; as seções pedidas (proposta revisada, descrição, as 6 mídias, técnicas, equipamentos, software, problemas e soluções, antes e depois, código-fonte); figuras com as mídias **reais**; Claude só como "apoio na programação"; nenhum `______`.
+- Slides: 13, notas para a Gabriela, nada estourando a caixa.
+- Agente `revisor-requisitos` (ou skill `conferir-requisitos`).
 
-- Abra o .docx (ou converta páginas em imagem) e confira: capa com turma, as 9 seções, figuras com as mídias **reais**, tabela de arquivos preenchida, Claude só como "apoio na programação", nenhum `______` sobrando.
-- Slides: 13, notas presentes, sem texto estourando a caixa.
-- Rode a skill `conferir-requisitos` (ou o agente `revisor-requisitos`).
-
-## 5. Pasta do Drive (sem compactar)
+## 4. Drive (tudo solto, sem compactar)
 
 ```
-entrega/Quadro a Quadro – Gustavo Bione/
-  jogo/   midias_brutas/   midias_editadas/   ferramentas/
-  Relatorio_Quadro_a_Quadro.pdf   Relatorio_Quadro_a_Quadro.docx   Slides_Quadro_a_Quadro.pptx
+Quadro a Quadro – Gustavo Bione e Gabriela Correa/
+  QuadroAQuadro.exe
+  jogo_godot/                (projeto)
+  midias_brutas/             (72 HEIC, áudio, figma, MIDI, prints)
+  videos_brutos/             (as 3 gravações do cenário: ficam fora do projeto, em Downloads)
+  midias_editadas/           (inclui stop motion 24/12 qps e time-lapse 150×)
+  ferramentas/
+  Relatorio_Quadro_a_Quadro.pdf · Relatorio_Quadro_a_Quadro.docx · Slides_Quadro_a_Quadro.pptx
 ```
 
-Copie (não mova) as pastas. Diga ao Gustavo o caminho e lembre de mandar o .pptx para a amiga com as notas.
+Copie (não mova). Lembre o Gustavo de mandar o .pptx com as notas para a Gabriela e de testar o .exe num PC que não seja o dele.
