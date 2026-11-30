@@ -16,5 +16,5 @@ window.MANIFESTO = {
   ],
   "img": {},
   "audio": {},
-  "video": null
+  "video": "assets/video/bastidores.mp4"
 };

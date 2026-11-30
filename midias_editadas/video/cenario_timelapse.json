@@ -1,0 +1,10 @@
+{
+  "bruto": "3 gravações da tela (2026-11-29 20-51-54.mp4, 2026-11-29 22-20-49.mp4, 2026-11-30 01-10-03.mp4)",
+  "bruto_kb": 9660012,
+  "bruto_fmt": "H264 1920x1080 60 qps + áudio",
+  "bruto_dur": 13123.8,
+  "editado": "cenario_timelapse_150x.mp4 (no jogo: bastidores.ogv)",
+  "editado_kb": 6558,
+  "editado_fmt": "H264 1280x720 30 qps, sem som, 150× mais rápido",
+  "editado_dur": 87.5
+}

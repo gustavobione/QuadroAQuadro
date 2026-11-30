@@ -179,7 +179,7 @@ const midias = [
   ["Imagem vetorial", "Robô Quadrinho e logo, desenhados no Figma"],
   ["Áudio digitalizado", "6 falas do robô e 4 efeitos gravados"],
   ["Música (MIDI)", "Trilha composta no Signal e tocada pelo sintetizador do jogo"],
-  ["Vídeo", "Bastidores da produção, num programa do computador"],
+  ["Vídeo", "Time-lapse do cenário sendo desenhado (150×), no computador do jogo"],
   ["Animação", "Stop motion quadro a quadro e animações por interpolação"]
 ];
 midias.forEach(([t, d], i) => {
@@ -224,7 +224,7 @@ s = slide("CONTEUDO", "Produção das mídias");
 s.addText("Vídeo e animação", { placeholder: "title" });
 imagem(s, path.join(REL, "video_antes.jpg"), 0.6, 1.45, 3.0, 3.6, "video_antes");
 imagem(s, path.join(REL, "video_depois.jpg"), 3.8, 1.45, 3.0, 3.6, "video_depois");
-texto(s, "Vídeo do celular convertido para H.264 até 720p e depois para OGV (Theora), o formato do Godot", { x: 0.6, y: 5.25, w: 6.2, h: 0.9, fontSize: 15, color: C.text2 });
+texto(s, "3 h 38 min de gravação da tela juntados sem som e acelerados 150×: time-lapse de 87 s, depois OGV (Theora) para o Godot", { x: 0.6, y: 5.25, w: 6.2, h: 0.9, fontSize: 15, color: C.text2 });
 const anim = [
   ["Quadro a quadro", "Stop motion exibido a 8 qps"],
   ["Interpolação", "Robô flutuando, botões, cartões e carimbos (Tween)"],
@@ -237,7 +237,7 @@ anim.forEach(([t, d], i) => {
   texto(s, t, { x: 7.45, y: y + 0.12, w: 5.0, h: 0.4, bold: true, fontSize: 17, color: C.accent1 });
   texto(s, d, { x: 7.45, y: y + 0.52, w: 5.0, h: 0.45, fontSize: 15 });
 });
-s.addNotes("O vídeo de bastidores foi gravado com o celular e convertido para H.264 e depois para OGV, o formato que o Godot reproduz. As animações usam três técnicas da disciplina: o stop motion quadro a quadro, a interpolação entre quadros-chave nas animações da interface e a animação por quadros gerada em código no minigame de FPS. Tudo roda em tempo real.");
+s.addNotes("O vídeo é a gravação da tela enquanto o Gustavo desenhava o cenário: três partes, 3 horas e 38 minutos. Elas foram juntadas sem som com o FFmpeg e aceleradas 150 vezes, virando um time-lapse de 87 segundos, convertido depois para OGV, o formato que o Godot reproduz. As animações usam três técnicas da disciplina: o stop motion quadro a quadro, a interpolação entre quadros-chave nas animações da interface e a animação por quadros gerada em código no minigame de FPS. Tudo roda em tempo real.");
 
 // ---------------------------------------------------------------- 11. ferramentas
 s = slide("CONTEUDO", "Produção das mídias");

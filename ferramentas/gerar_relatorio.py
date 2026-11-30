@@ -171,7 +171,7 @@ item("pedidos de clientes, um por vez: o jogador carimba a técnica certa (pixil
 item("na primeira vez de cada tarefa, o Quadrinho pede para abrir o Manual e depois acompanha passo a passo, destacando o botão da vez; nas seguintes, lembra de consultar o Manual. Ao concluir cada tarefa ele conta um Você sabia?. O uso do Manual é contado e comentado pela gerente.", "Quadrinho (tutorial):")
 item("com o quadro vazio, o jogador usa a seta Finalizar o dia, escolhe o térreo no painel do elevador, encerra o dia e vê o resumo (tarefas, acertos, consultas à IA). Na manhã do dia 2, a gerente comenta o resultado do dia anterior com uma de quatro falas, conforme o percentual.", "Fim do dia e retorno:")
 item("programa do computador com tópicos clicáveis, como um livro de regras: 11 tópicos de como fazer, cada um com passo a passo, um exemplo animado e a teoria por trás da tarefa, e 7 páginas com o conteúdo da disciplina (definição, técnicas, animação convencional e stop motion, quadros por segundo e tempo real, animação assistida por computador, 2D e 3D, aplicações), em qualquer ordem.", "Manual do Estagiário:")
-item("programa do computador que toca o vídeo de bastidores da produção.", "Bastidores:")
+item("programa do computador que toca o time-lapse do cenário sendo desenhado (3 h 38 min de gravação em 87 s).", "Bastidores:")
 item("painel de botões redondos com o número do andar e o nome à direita: Música e voz e Vídeo trancados (expansão do jogo completo), Animação (onde o jogador está) e Térreo, que encerra o dia.", "Elevador:")
 item("no fim do dia 2, 10 perguntas sorteadas de um banco de 30 (pelo menos uma de cada minigame), com alternativas embaralhadas, retorno imediato e sons de acerto e erro. O sistema mostra o percentual de acerto e o ranking com os 3 rivais (notas sorteadas perto de 85%, 68% e 52%).", "Avaliação final (quiz):")
 item("1º ou 2º lugar: contratado; 3º: lista de espera; 4º: não foi desta vez. Nos dois últimos, o jogador pode refazer a avaliação (novo sorteio) ou recomeçar o intensivo.", "Finais:")
@@ -192,7 +192,7 @@ tabela(["Mídia", "Onde aparece no jogo", "Como foi produzida", "Formato final"]
     ["Imagem vetorial", "Robô Quadrinho e logo do jogo", "Desenho com formas geométricas no Figma", "SVG"],
     ["Áudio digitalizado", "6 falas do robô e 4 efeitos (carimbo, clique, acerto, erro)", "Gravação com o celular e tratamento com filtros", "MP3 128 kbps, mono, 44,1 kHz"],
     ["Música (MIDI)", "Trilha de fundo em loop", "Composição no editor MIDI Signal (signalmidi.app)", ".mid lido e sintetizado pelo jogo"],
-    ["Vídeo", "Programa Bastidores, no computador", "Gravação com o celular da produção do stop motion", "MP4 H.264 + AAC, convertido para OGV (Theora + Vorbis) para o Godot"],
+    ["Vídeo", "Programa Bastidores, no computador", "Gravação da tela enquanto desenhei o cenário em pixel art: 3 partes, 3 h 38 min, 1920 × 1080 a 60 qps, gravadas com o ______", "Juntado sem som e acelerado 150× (time-lapse de 87 s, H.264 1280 × 720 a 30 qps); no Godot, OGV (Theora)"],
     ["Animação", "Stop motion, bola do FPS, carimbos, robô, botões", "Stop motion fotografado quadro a quadro; animações por interpolação (Tween do Godot) e por quadros desenhados em código em tempo real", "Código + JPEG"],
 ], [3.0, 4.4, 5.6, 3.6], tam=8.5)
 
@@ -202,12 +202,12 @@ item("recorte central na proporção 16:9, redimensionamento para 960 × 540 com
 item("desenho vetorial com formas simples (retângulos, círculos) e exportação em SVG, que pode ser ampliado sem perder qualidade.", "Imagens vetoriais:")
 item("filtro passa-alta de 80 Hz, redução de ruído por FFT (afftdn), efeito de voz robótica nas falas (afftfilt, zerando a fase das frequências) e normalização de loudness para −16 LUFS (EBU R128).", "Áudio:")
 item("composição em piano roll, exportação em Standard MIDI File; no jogo, um leitor em GDScript interpreta o arquivo (cabeçalho MThd, trilhas MTrk, tempo e notas) e um sintetizador gera ondas quadrada, triangular e dente de serra, com envelope de volume, e ruído para a percussão; o áudio é gerado em segundo plano (thread) quando o jogo abre e tocado em loop.", "Música MIDI:")
-item("conversão para H.264 (CRF 26) com áudio AAC de 128 kbps, até 1280 × 720 a 30 qps, áudio normalizado e opção faststart; para o Godot, nova conversão para OGV (vídeo Theora, áudio Vorbis), o formato que o motor reproduz.", "Vídeo:")
+item("as 3 gravações foram juntadas com o FFmpeg sem recodificar e sem o áudio (concat com cópia do fluxo de vídeo: mesma qualidade, 9,9 GB, guardado no Drive). O time-lapse usa só os quadros-chave (um a cada 2 s), muda o tempo de cada quadro para 1/150 (setpts=PTS/150), fixa 30 qps e reduz para 1280 × 720 com filtro Lanczos; H.264 CRF 21, 87,5 s e 6,7 MB. Para o Godot, conversão para OGV (Theora), o formato que o motor reproduz. Script: ferramentas/fazer_timelapse.py.", "Vídeo:")
 item("stop motion exibido quadro a quadro a 8 qps (Timer trocando a textura); interpolação com Tween do Godot no robô, nos botões, nos cartões e nos carimbos; animação por quadros desenhada em código (_draw) no minigame de FPS; tudo gerado em tempo real.", "Animação:")
 
 # ------------------------------------------------------------------ 5. equipamentos e software
 doc.add_heading("5. Equipamentos de captura", 1)
-item(CFG.get("celular", "celular") + ": câmera para as fotos do stop motion e o vídeo; microfone para as falas e os efeitos.", "Celular")
+item(CFG.get("celular", "celular") + ": câmera para as fotos do stop motion; microfone para as falas e os efeitos. O vídeo é uma gravação da tela do computador.", "Celular")
 item("apoio improvisado (pilha de livros) para manter a câmera parada.", "Suporte:")
 item("computador pessoal com Windows para desenho, tratamento e desenvolvimento.", "Computador:")
 doc.add_heading("6. Software e ferramentas", 1)
@@ -229,7 +229,7 @@ tabela(["Problema", "Solução"], [
     ["O Godot não reproduz MP4", "Conversão do vídeo para OGV (Theora + Vorbis) com o FFmpeg"],
     ["Textos longos não quebravam linha em alguns painéis", "Ligar a quebra de linha do rótulo antes de definir o texto e o tamanho"],
     ["O arquivo .mid não é um recurso que o Godot importa", "Incluir *.mid no filtro de exportação para ele ir dentro do .exe"],
-    ["Vídeo do celular em formato pesado e vertical", "Conversão para H.264 até 720p e depois para OGV"],
+    ["Gravação do cenário com 3 h 38 min e 9,9 GB, grande demais para o jogo e para o GitHub", "Juntada sem recodificar (original no Drive) e time-lapse 150× a partir dos quadros-chave: 87 s e 6,7 MB"],
     ["Ruído de fundo nas gravações", "Filtro passa-alta, redução de ruído e normalização de volume"],
     ["Garantir que o quiz cubra os minigames", "Sorteio com pelo menos uma pergunta de cada minigame"],
 ], [7.6, 9.0])

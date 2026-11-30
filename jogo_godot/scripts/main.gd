@@ -1869,7 +1869,7 @@ func _tela_computador() -> void:
 		["QuadroShop", "Stop motion", "sm"], ["VelociPlayer", "Quadros por segundo", "fps"],
 		["Calculadora de Quadros 98", "Orçamento", "calc"], ["CelFolha", "Camadas", "cel"],
 		["Interpola", "Quadros-chave", "key"], ["Pedidos.exe", "Clientes", "ped"],
-		["Manual", "Quadrinho / Manual", "manual"], ["Bastidores", "Vídeo", "video"],
+		["Manual", "Quadrinho / Manual", "manual"], ["Bastidores", "Time-lapse do cenário", "video"],
 		["Projetor", "Stop motion completo", "projecao"]
 	]
 	for k in range(apps.size()):
@@ -3068,21 +3068,23 @@ func _tela_manual() -> void:
 
 func _tela_bastidores() -> void:
 	_nova_tela("bastidores", "liso")
-	_faixa_app("Bastidores", "Vídeo dos bastidores da produção", "◀ Área de trabalho", func() -> void:
+	_faixa_app("Bastidores", "Time-lapse: o cenário sendo desenhado (150× mais rápido)", "◀ Área de trabalho", func() -> void:
 		musica.stream_paused = not musica_ligada
 		_tela_computador())
 	var mol := _painel(tela, Vector2(140, 76), Vector2(1000, 600), Color("111111"), 18)
 	var caminho := "res://assets/video/bastidores.ogv"
 	if ResourceLoader.exists(caminho):
+		mol.clip_contents = true
 		var v := VideoStreamPlayer.new()
+		v.expand = true   # antes do tamanho: senão o vídeo fica no tamanho original e vaza da janela
 		v.stream = load(caminho)
-		v.position = Vector2(14, 14)
-		v.size = Vector2(972, 572)
-		v.expand = true
+		v.position = Vector2(14, 26)
+		v.size = Vector2(972, 547)   # 16:9
 		mol.add_child(v)
 		v.finished.connect(func() -> void: musica.stream_paused = not musica_ligada)
 		musica.stream_paused = true
 		v.play()
+		v.size = Vector2(972, 547)
 	else:
 		_rotulo(mol, "Vídeo de bastidores em breve.", Vector2(0, 280), 1000, 24, C_FRACO, true)
 

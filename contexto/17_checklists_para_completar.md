@@ -6,6 +6,72 @@ Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Pacheco** 
 
 ---
 
+## 0. Estado em 30/11, madrugada (leia isto primeiro)
+
+### Feito
+
+- [x] Jogo Godot completo e testado (`ferramentas/testar_godot.ps1` = PASSOU, também dentro do `.exe`):
+  - escritório em pixel art com elevador, quadro e computador clicáveis;
+  - 8 tipos de tarefa, mais Projetor, Bastidores e Manual com exemplos;
+  - tutorial do Quadrinho e "Você sabia?";
+  - quiz de 10 entre 30, com todas as perguntas ensinadas no jogo;
+  - ranking e 3 finais, save automático, botão Parar, fontes, tecla P.
+- [x] Imagem matricial: 72 fotos do stop motion e o cenário em pixel art (feito pelo Gustavo).
+- [x] Animação: stop motion de 72 quadros, quadros-chave/interpolação, camadas, FPS.
+- [x] Vídeo: gravação da tela desenhando o cenário, time-lapse 150× de 87 s.
+- [x] Equipe nos créditos, turma 6NA, celular (iPhone 11 Pro Max), professor avisado.
+- [x] GitHub privado + README de instalação.
+
+### Falta: mídias obrigatórias
+
+- [ ] **Imagem vetorial (sem isto falta 1 das 6 mídias):** `logo.svg` (Figma, 860 × 270) e `robo.svg` (Quadrinho, 280 × 380) → `midias_brutas/figma/`.
+- [ ] **Áudio digitalizado:** 6 falas e 4 efeitos → `midias_brutas/audio/01_` … `10_` (textos na seção 2).
+- [ ] **Música MIDI:** `trilha.mid` no Signal → `midias_brutas/`.
+- [ ] Prints do processo → `midias_brutas/prints/` (Figma, Signal, Aseprite, foto do celular montado para o stop motion).
+
+### Falta: informações
+
+- [ ] Matrícula da Gabriela → `ferramentas/cfg.json` (`matricula_gabriela`).
+- [ ] Programa usado para gravar a tela, e confirmar se o cenário foi feito no Aseprite (relatório).
+
+### Falta: arte (o jogo funciona sem, mas aparece "provisório")
+
+- [ ] Gerente Helena: retrato nas expressões normal, satisfeita, séria, preocupada e sorrindo (`gerente_<expressão>.png` ou um só `gerente.png`). Hoje é um desenho provisório em código.
+- [ ] Quadrinho: vem do `robo.svg` acima.
+- [ ] (opcional) Arte da tela inicial atrás do logo.
+
+### Falta: HUD no Figma (vetor; reforça a mídia vetorial e substitui o desenho em código)
+
+Exportar em SVG para `midias_brutas/figma/hud/`; depois o Claude troca o que está em código.
+
+| Prioridade | Componente | Onde aparece |
+| --- | --- | --- |
+| A | Logo "Quadro a Quadro" | Tela inicial (obrigatório) |
+| A | Carimbo APROVADO (400 × 140) | Todas as revisões |
+| A | Selos "100%" e "CORRIGIDO!" (160 × 56) | Fim das tarefas |
+| A | Botão: normal, hover, pressionado e desativado (h 56) | Todas as telas |
+| A | Barra de título dos programas (laranja, com ◀ e ícone) | Computador |
+| A | Painel do Quadrinho (ícone, texto, botão Manual) | Computador |
+| B | Ícones dos 9 programas: QuadroShop, VelociPlayer, Calculadora de Quadros 98, CelFolha, Interpola, Pedidos.exe, Manual, Bastidores, Projetor (80 × 80) | Área de trabalho |
+| B | Barra de lote (bolinhas: pendente, atual, certo, errado) e barra de meta de 70% | Tarefas, quiz, fim do dia |
+| B | Cartão de tarefa (post-it) com as 6 cores dos programas | Quadro de perto |
+| B | Etiqueta de objeto, recado da gerente e caixa de diálogo | Escritório e diálogos |
+| C | Botões de resposta do quiz (normal, certo, errado), ranking, tela de resultado, aviso "Recomeçar do zero?" | Avaliação e menus |
+
+### Falta: entrega (dia 30/11)
+
+1. Com as mídias em `midias_brutas/`: `python ferramentas/processar_midias.py .` → `python ferramentas/copiar_midias_godot.py` → `testar_godot.ps1` (PASSOU, linha MIDIAS sem "provisorio").
+2. Exportar o `.exe` e **testar em outro PC**.
+3. Gerar o relatório (.docx e .pdf) e os slides (.pptx): skill `gerar-entrega`. Revisar os `______`.
+4. Drive, tudo solto, sem compactar:
+   - `midias_brutas` (72 HEIC, áudios, figma, MIDI, prints) e as 3 gravações do cenário;
+   - `midias_editadas`, incluindo os vídeos do stop motion e o time-lapse;
+   - pasta do jogo e o `.exe`;
+   - relatório PDF + DOCX e slides PPTX.
+5. Gabriela ensaiar com as notas dos slides (15 min); pedir HDMI e caixa de som; conferir a leitura dos textos do computador no projetor (o programa aparece em 83,5% dentro da moldura).
+
+---
+
 ## 1. Pode e não pode
 
 ### Pode
@@ -107,7 +173,10 @@ O que saber:
 
 ### Vídeo (~30 min)
 
-- [ ] Vídeo: o Gustavo tem a gravação dele fazendo o cenário (grande). Colocar as partes em `midias_brutas/video/`; o Claude junta, tira o som e acelera 50× com o FFmpeg. O bruto vai só para o Drive (não cabe no GitHub).
+- [x] Vídeo completo do cenário juntado (30/11): 3 gravações (20:51, 22:20 e 01:10), 1920 × 1080 a 60 fps, **3 h 38 min, 9,9 GB, sem som** → `C:\Users\gusta\Downloads\VideosPixelArtCenario\cenario_pixel_art_completo_sem_som.mp4` (vai só para o Drive). Juntado com FFmpeg sem recodificar (`-f concat -c copy -an`).
+- [x] Time-lapse **150×** (escolha do Gustavo): 87,5 s, 1280 × 720 a 30 qps, sem som, 6,7 MB → `midias_editadas/video/cenario_timelapse_150x.mp4`; no jogo, programa Bastidores (`bastidores.ogv`). Feito por `ferramentas/fazer_timelapse.py`, que também gera o antes/depois do relatório.
+- [ ] Dizer com que programa gravou a tela (relatório: `______`) e confirmar se desenhou no Aseprite.
+- [ ] (antigo) Vídeo: o Gustavo tem a gravação dele fazendo o cenário (grande). Colocar as partes em `midias_brutas/video/`; o Claude junta, tira o som e acelera 50× com o FFmpeg. O bruto vai só para o Drive (não cabe no GitHub).
 - [ ] (alternativa) Time-lapse **gravado por você** (combinado em 30/11): por exemplo, você montando e fotografando o stop motion ou desenhando o logo no Figma → `midias_brutas/video/`. No iPhone: Câmera → Time-lapse. O script corta em até 90 s e converte; o time-lapse original fica em `midias_brutas` como "não editado".
 - O vídeo aparece no programa **Bastidores**, dentro do computador do jogo.
 
@@ -193,7 +262,7 @@ Não conta como mídia. Recomendado entrar só na versão que continua depois da
 | Imagem vetorial (sua) | ❌ Falta | `logo.svg` (obrigatório) + `robo.svg` |
 | Áudio digitalizado (seu) | ❌ Falta | 6 falas + 4 efeitos |
 | Música MIDI (sua) | ❌ Falta | `trilha.mid` (o jogo já toca .mid; testado com arquivo de teste) |
-| Vídeo (seu) | ❌ Falta | 30–60 s gravados por você |
+| Vídeo (seu) | ✅ Feito | Gravação da tela desenhando o cenário (3 h 38 min), time-lapse 150× de 87 s |
 | Animação | ⚠️ Parcial | Código pronto (interpolação, quadros-chave, camadas, bola de FPS); o stop motion real depende das fotos |
 | Material editado e não editado | ❌ Falta | Gerados pelo script depois das mídias |
 | Antes e depois | ❌ Falta | Gerado pelo script (`relatorio_imagens/`) |

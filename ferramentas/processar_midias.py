@@ -242,6 +242,13 @@ def tratar_midi():
 # ------------------------------------------------------------------ vídeo
 
 def tratar_video():
+    # O vídeo do cenário (horas de gravação) é feito pelo ferramentas/fazer_timelapse.py:
+    # se o registro dele existe, vale o time-lapse e este passo não mexe no vídeo.
+    registro = EDITADAS / "video" / "cenario_timelapse.json"
+    if registro.exists() and (ASSETS / "video" / "bastidores.mp4").exists():
+        info["video"].append(json.loads(registro.read_text(encoding="utf-8")))
+        print("vídeo: time-lapse do cenário (fazer_timelapse.py)")
+        return "assets/video/bastidores.mp4"
     videos = arquivos(BRUTAS / "video", EXT_VIDEO)
     if not videos:
         print("vídeo: nenhum encontrado")

@@ -43,6 +43,12 @@ powershell -ExecutionPolicy Bypass -File ferramentas\testar_godot.ps1 -Godot "C:
 2. O segundo leva as mídias tratadas para o Godot.
 3. O terceiro joga o jogo inteiro sozinho e precisa terminar com **PASSOU**.
 
+O vídeo do cenário (gravações longas, fora do GitHub) vira time-lapse com:
+
+```powershell
+python ferramentas/fazer_timelapse.py "C:\caminho\das\gravacoes" --fator 150
+```
+
 Para exportar o `.exe`, que não vai para o GitHub porque passa de 100 MB:
 
 ```powershell

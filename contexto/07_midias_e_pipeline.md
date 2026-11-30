@@ -74,3 +74,12 @@ O Godot não toca MP4 nem MIDI. Converter o vídeo: `ffmpeg -i bastidores.mp4 -c
 - `copiar_midias_godot.py` reduz os quadros para 640 × 360 no Godot (72 texturas em 960 × 540 pesariam na memória).
 - Godot: Montar e Corrigir usam **trechos** (`_trecho`: n quadros a partir de um ponto sorteado, 6 fotos a cada 4 quadros, 9 a cada 3, 12 a cada 2, sem os últimos quadros quase vazios). O programa **Projetor** do computador toca a animação inteira a 24, 12 ou 8 qps, com a conta quadros ÷ qps = segundos.
 - HTML (plano B): usa 12 quadros espalhados entre o 3 e o 62 (`quadros_html`).
+
+## Vídeo do cenário (30/11)
+
+- Mídia de vídeo = gravação da tela do Gustavo desenhando o cenário em pixel art: 3 partes (`Downloads/VideosPixelArtCenario/`), 3 h 38 min, 1920 × 1080 a 60 qps, 9,9 GB. Os brutos não vão para o GitHub (`midias_brutas/video/` no `.gitignore`); vão para o Drive.
+- `python ferramentas/fazer_timelapse.py "<pasta das partes>" --fator 150`:
+  1. junta sem som e sem recodificar (`cenario_pixel_art_completo_sem_som.mp4`, ao lado da pasta);
+  2. faz o time-lapse lendo só os quadros-chave (`-skip_frame nokey`, um a cada 2 s), `setpts=PTS/150`, 30 qps, 1280 × 720 → 87,5 s;
+  3. gera `relatorio_imagens/video_antes.jpg` e `video_depois.jpg` e o registro `midias_editadas/video/cenario_timelapse.json`.
+- O `processar_midias.py` reconhece esse registro e não mexe no vídeo; depois, `copiar_midias_godot.py` converte para `bastidores.ogv`.
