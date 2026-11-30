@@ -1,0 +1,31 @@
+# Quadro a Quadro: o que NÃO vai para o GitHub (tudo isto se gera de novo).
+# As mídias (midias_brutas, midias_editadas, jogo_godot/assets) VÃO, para o jogo rodar logo depois do clone.
+
+# Godot: cache de importação (refeito ao abrir o projeto)
+jogo_godot/.godot/
+*.tmp
+
+# .exe exportado: passa de 100 MB (limite do GitHub). Exporte de novo; para a entrega, ele vai para o Drive.
+entrega/*.exe
+entrega/*.pck
+
+# Node (ferramentas): reinstalar com "npm install" dentro de ferramentas/
+node_modules/
+
+# Python
+__pycache__/
+*.pyc
+
+# Capturas geradas pelos testes automáticos
+capturas/
+capturas_godot/
+
+# Pacotes antigos de contexto e arquivos de teste
+*.zip
+.claude/teste_perm/
+.claude/settings.local.json
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

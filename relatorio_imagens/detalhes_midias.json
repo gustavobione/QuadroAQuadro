@@ -1,0 +1,584 @@
+{
+  "fotos": [
+    {
+      "bruto": "01_IMG_1018.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1515.2,
+      "editado": "quadro_01.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 67.4
+    },
+    {
+      "bruto": "02_IMG_1019.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1494.5,
+      "editado": "quadro_02.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 66.9
+    },
+    {
+      "bruto": "03_IMG_1020.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1502.2,
+      "editado": "quadro_03.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 68.2
+    },
+    {
+      "bruto": "04_IMG_1021.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1488.0,
+      "editado": "quadro_04.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 66.4
+    },
+    {
+      "bruto": "05_IMG_1022.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1491.6,
+      "editado": "quadro_05.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 66.2
+    },
+    {
+      "bruto": "06_IMG_1023.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1493.8,
+      "editado": "quadro_06.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 66.8
+    },
+    {
+      "bruto": "07_IMG_1024.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1491.7,
+      "editado": "quadro_07.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 67.2
+    },
+    {
+      "bruto": "08_IMG_1025.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1473.3,
+      "editado": "quadro_08.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 69.6
+    },
+    {
+      "bruto": "09_IMG_1026.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1483.7,
+      "editado": "quadro_09.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 68.1
+    },
+    {
+      "bruto": "10_IMG_1027.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1495.1,
+      "editado": "quadro_10.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 68.3
+    },
+    {
+      "bruto": "11_IMG_1028.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1467.2,
+      "editado": "quadro_11.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 69.8
+    },
+    {
+      "bruto": "12_IMG_1029.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1450.7,
+      "editado": "quadro_12.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 69.2
+    },
+    {
+      "bruto": "13_IMG_1030.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1450.8,
+      "editado": "quadro_13.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 69.4
+    },
+    {
+      "bruto": "14_IMG_1031.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1428.7,
+      "editado": "quadro_14.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 68.1
+    },
+    {
+      "bruto": "15_IMG_1032.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1443.5,
+      "editado": "quadro_15.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.6
+    },
+    {
+      "bruto": "16_IMG_1033.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1449.6,
+      "editado": "quadro_16.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 72.0
+    },
+    {
+      "bruto": "17_IMG_1034.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1450.9,
+      "editado": "quadro_17.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.0
+    },
+    {
+      "bruto": "18_IMG_1035.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1457.6,
+      "editado": "quadro_18.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.1
+    },
+    {
+      "bruto": "19_IMG_1036.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1450.0,
+      "editado": "quadro_19.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.4
+    },
+    {
+      "bruto": "20_IMG_1037.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1449.8,
+      "editado": "quadro_20.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.8
+    },
+    {
+      "bruto": "21_IMG_1038.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1456.9,
+      "editado": "quadro_21.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.9
+    },
+    {
+      "bruto": "22_IMG_1039.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1466.0,
+      "editado": "quadro_22.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 75.4
+    },
+    {
+      "bruto": "23_IMG_1040.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1449.7,
+      "editado": "quadro_23.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 75.0
+    },
+    {
+      "bruto": "24_IMG_1041.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1446.3,
+      "editado": "quadro_24.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 72.8
+    },
+    {
+      "bruto": "25_IMG_1042.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1454.6,
+      "editado": "quadro_25.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.4
+    },
+    {
+      "bruto": "26_IMG_1043.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1477.1,
+      "editado": "quadro_26.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 75.5
+    },
+    {
+      "bruto": "27_IMG_1044.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1484.6,
+      "editado": "quadro_27.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 79.5
+    },
+    {
+      "bruto": "28_IMG_1045.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1469.9,
+      "editado": "quadro_28.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 76.3
+    },
+    {
+      "bruto": "29_IMG_1046.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1481.5,
+      "editado": "quadro_29.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 76.1
+    },
+    {
+      "bruto": "30_IMG_1047.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1466.1,
+      "editado": "quadro_30.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 76.8
+    },
+    {
+      "bruto": "31_IMG_1048.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1475.0,
+      "editado": "quadro_31.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 77.3
+    },
+    {
+      "bruto": "32_IMG_1049.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1493.9,
+      "editado": "quadro_32.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 76.4
+    },
+    {
+      "bruto": "33_IMG_1050.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1480.8,
+      "editado": "quadro_33.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.6
+    },
+    {
+      "bruto": "34_IMG_1051.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1481.7,
+      "editado": "quadro_34.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.6
+    },
+    {
+      "bruto": "35_IMG_1052.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1461.8,
+      "editado": "quadro_35.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.7
+    },
+    {
+      "bruto": "36_IMG_1053.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1479.8,
+      "editado": "quadro_36.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.0
+    },
+    {
+      "bruto": "37_IMG_1054.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1470.6,
+      "editado": "quadro_37.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.8
+    },
+    {
+      "bruto": "38_IMG_1055.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1475.6,
+      "editado": "quadro_38.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.2
+    },
+    {
+      "bruto": "39_IMG_1056.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1481.9,
+      "editado": "quadro_39.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.1
+    },
+    {
+      "bruto": "40_IMG_1057.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1477.3,
+      "editado": "quadro_40.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.6
+    },
+    {
+      "bruto": "41_IMG_1058.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1477.2,
+      "editado": "quadro_41.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.2
+    },
+    {
+      "bruto": "42_IMG_1059.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1483.0,
+      "editado": "quadro_42.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.3
+    },
+    {
+      "bruto": "43_IMG_1060.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1481.9,
+      "editado": "quadro_43.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 76.6
+    },
+    {
+      "bruto": "44_IMG_1061.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1489.0,
+      "editado": "quadro_44.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 76.7
+    },
+    {
+      "bruto": "45_IMG_1062.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1470.9,
+      "editado": "quadro_45.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 75.4
+    },
+    {
+      "bruto": "46_IMG_1063.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1454.4,
+      "editado": "quadro_46.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.0
+    },
+    {
+      "bruto": "47_IMG_1064.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1452.5,
+      "editado": "quadro_47.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.8
+    },
+    {
+      "bruto": "48_IMG_1065.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1460.6,
+      "editado": "quadro_48.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.9
+    },
+    {
+      "bruto": "49_IMG_1066.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1460.3,
+      "editado": "quadro_49.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.3
+    },
+    {
+      "bruto": "50_IMG_1067.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1465.0,
+      "editado": "quadro_50.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.7
+    },
+    {
+      "bruto": "51_IMG_1068.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1499.4,
+      "editado": "quadro_51.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.9
+    },
+    {
+      "bruto": "52_IMG_1069.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1515.0,
+      "editado": "quadro_52.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 75.9
+    },
+    {
+      "bruto": "53_IMG_1070.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1515.2,
+      "editado": "quadro_53.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.5
+    },
+    {
+      "bruto": "54_IMG_1071.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1502.3,
+      "editado": "quadro_54.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 74.1
+    },
+    {
+      "bruto": "55_IMG_1072.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1504.3,
+      "editado": "quadro_55.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 72.7
+    },
+    {
+      "bruto": "56_IMG_1073.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1520.3,
+      "editado": "quadro_56.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 72.1
+    },
+    {
+      "bruto": "57_IMG_1074.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1530.9,
+      "editado": "quadro_57.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 71.5
+    },
+    {
+      "bruto": "58_IMG_1075.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1513.7,
+      "editado": "quadro_58.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.4
+    },
+    {
+      "bruto": "59_IMG_1076.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1569.3,
+      "editado": "quadro_59.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 73.2
+    },
+    {
+      "bruto": "60_IMG_1077.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1512.7,
+      "editado": "quadro_60.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.7
+    },
+    {
+      "bruto": "61_IMG_1078.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1528.2,
+      "editado": "quadro_61.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.8
+    },
+    {
+      "bruto": "62_IMG_1079.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1529.3,
+      "editado": "quadro_62.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.8
+    },
+    {
+      "bruto": "63_IMG_1080.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1514.2,
+      "editado": "quadro_63.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.1
+    },
+    {
+      "bruto": "64_IMG_1081.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1509.5,
+      "editado": "quadro_64.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.5
+    },
+    {
+      "bruto": "65_IMG_1082.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1517.5,
+      "editado": "quadro_65.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.2
+    },
+    {
+      "bruto": "66_IMG_1083.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1532.2,
+      "editado": "quadro_66.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.2
+    },
+    {
+      "bruto": "67_IMG_1084.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1512.7,
+      "editado": "quadro_67.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.4
+    },
+    {
+      "bruto": "68_IMG_1085.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1521.4,
+      "editado": "quadro_68.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 70.7
+    },
+    {
+      "bruto": "69_IMG_1086.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1525.9,
+      "editado": "quadro_69.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 69.6
+    },
+    {
+      "bruto": "70_IMG_1087.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1551.2,
+      "editado": "quadro_70.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 68.7
+    },
+    {
+      "bruto": "71_IMG_1088.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1536.9,
+      "editado": "quadro_71.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 66.8
+    },
+    {
+      "bruto": "72_IMG_1089.HEIC",
+      "bruto_res": "4032x3024",
+      "bruto_kb": 1536.9,
+      "editado": "quadro_72.jpg",
+      "editado_res": "960x540",
+      "editado_kb": 66.8
+    }
+  ],
+  "audio": [],
+  "video": [],
+  "desenhos": [],
+  "midi": []
+}

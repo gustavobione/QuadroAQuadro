@@ -1,0 +1,4 @@
+Pillow
+pillow-heif
+python-docx
+fonttools

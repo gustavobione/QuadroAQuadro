@@ -1,0 +1,20 @@
+flowchart LR
+  T["Tela inicial"] --> A["Chegada<br/>(gerente)"]
+  T --> CR["Créditos"]
+  A --> E(("Escritório<br/>Dia 1 ou 2"))
+  E <--> K["Quadro kanban<br/>A fazer · Fazendo · Feito"]
+  K -->|"escolhe um cartão"| PC["Computador (Quadrinho)<br/>QuadroShop · VelociPlayer · Calculadora<br/>CelFolha · Interpola · Pedidos.exe"]
+  E <--> PC
+  PC -->|"sair no meio:<br/>fica em Fazendo"| E
+  PC <--> MA["Manual<br/>como fazer, exemplo, teoria"]
+  PC <--> V["Bastidores<br/>(vídeo)"]
+  E -->|"dia 1: seta Finalizar o dia"| EL["Painel do elevador<br/>3 · 2 trancados · 1 · T"]
+  EL -->|"Térreo, quadro vazio"| FD["Fim do dia<br/>(resumo)"]
+  FD --> MH["Manhã do dia 2<br/>(retorno da gerente)"]
+  MH --> E
+  E -->|"dia 2: seta Avaliação final"| Q["Avaliação final<br/>10 perguntas de 30"]
+  Q --> R{"Ranking<br/>4 candidatos"}
+  R -->|"1º ou 2º"| C["Contratado"]
+  R -->|"3º"| W["Lista de espera"]
+  R -->|"4º"| N["Não foi desta vez"]
+  style E fill:#ffe1cc,stroke:#ff8a3d,stroke-width:3px

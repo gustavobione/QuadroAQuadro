@@ -1,0 +1,18 @@
+# Mesmas quebras de linha em qualquer PC (o Godot usa LF).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.HEIC binary
+*.heic binary
+*.ttf binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.ogv binary
+*.mp4 binary
+*.mid binary
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.ps1 text eol=crlf

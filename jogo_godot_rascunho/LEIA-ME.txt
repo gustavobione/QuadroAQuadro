@@ -1,0 +1,39 @@
+QUADRO A QUADRO - como abrir e testar
+=====================================
+
+1. Abra o Godot 4 (versão padrão, não a .NET).
+2. No Gerenciador de Projetos, clique em "Importar" e escolha o arquivo
+   project.godot desta pasta. Se ele avisar que o projeto é de outra versão,
+   confirme.
+3. Aperte F5 (ou o botão de "play" no canto superior direito) para jogar.
+
+Enquanto as suas mídias não existem, o jogo mostra quadros provisórios.
+Para trocar, coloque os arquivos dentro de "assets" com estes nomes:
+
+  assets/img/fundo_mesa.png        1280 x 720
+  assets/img/logo.png              ~900 x 300, fundo transparente
+  assets/img/gerente_normal.png    ~420 x 560, fundo transparente
+  assets/img/gerente_feliz.png
+  assets/img/robo_normal.png
+  assets/img/robo_feliz.png
+  assets/img/robo_confuso.png
+  assets/img/carimbo_aprovado.png  ~360 x 160, fundo transparente
+  assets/img/carimbo_devolvido.png
+  assets/img/icone_stopmotion.png  220 x 220, fundo transparente
+  assets/img/icone_fps.png
+  assets/img/icone_manual.png
+  assets/img/icone_tv.png
+  assets/img/icone_elevador.png
+  assets/stopmotion/quadro_01.jpg ... quadro_12.jpg   960 x 540
+  assets/audio/fala_01.wav ... fala_10.wav  (pode ser .ogg)
+  assets/audio/sfx_carimbo.wav, sfx_clique.wav, sfx_acerto.wav, sfx_erro.wav
+  assets/music/trilha.mid
+  assets/video/bastidores.ogv   (o Claude converte o MP4 do CapCut)
+
+Depois de copiar arquivos novos, volte para a janela do Godot (ele importa
+sozinho) e aperte F5 de novo.
+
+Exportar um .exe (opcional): Projeto > Exportar > Adicionar > Windows Desktop.
+Na aba "Recursos", em "Filtros para exportar arquivos que não são recursos",
+escreva:  *.mid
+(sem isso a música MIDI não vai junto no .exe).

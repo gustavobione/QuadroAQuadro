@@ -1,0 +1,18 @@
+01 #141a26 Tinta
+02 #1e2433 Noite
+03 #2d3650 Ardósia
+04 #3a4566 Azul médio
+05 #56648c Azul claro
+06 #7fa7d9 Brilho de tela
+07 #aab3cc Névoa
+08 #f4f4f4 Branco
+09 #f3ead8 Papel
+10 #5c3a24 Madeira escura
+11 #8e6140 Madeira
+12 #c48a5a Caramelo
+13 #f0c8a0 Pele clara
+14 #ffd166 Luminária
+15 #ff8a3d Laranja
+16 #d96a22 Laranja escuro
+17 #2fbf71 Verde
+18 #e5484d Vermelho
