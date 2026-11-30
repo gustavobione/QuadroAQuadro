@@ -959,7 +959,7 @@ func _tela_creditos() -> void:
 		"Quadro a Quadro",
 		"Demo educativa sobre Animação como recurso para Sistemas Multimídia",
 		"",
-		"Equipe: Gustavo Teixeira Bione e Gabriela Pacheco",
+		"Equipe: Gustavo Teixeira Bione (matrícula 01250733) e\nGabriela Caetano Correa (matrícula 01701267)",
 		"Fotos, cenário em pixel art, vídeo, sons, desenhos e música: Gustavo Teixeira Bione",
 		"Feito em Godot Engine 4 (GDScript)",
 		"Apoio na programação: Claude (assistente de IA)",
@@ -1496,7 +1496,8 @@ func _voltar(texto: String, acao: Callable, pai: Control = null, largura: float 
 
 
 ## Objeto clicável do cenário em pixel art: contorno branco e etiqueta ao passar o mouse.
-func _objeto_pixel(arquivo: String, nome: String, id: String, acao: Callable, pos_etiqueta: Vector2) -> ObjetoPixel:
+## arquivo_mascara: área clicável, quando parte do objeto fica atrás de outra camada (o elevador atrás da mesa).
+func _objeto_pixel(arquivo: String, nome: String, id: String, acao: Callable, pos_etiqueta: Vector2, arquivo_mascara: String = "") -> ObjetoPixel:
 	var bt := ObjetoPixel.new()
 	bt.flat = true
 	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
@@ -1505,7 +1506,7 @@ func _objeto_pixel(arquivo: String, nome: String, id: String, acao: Callable, po
 	bt.size = Vector2(W, H)
 	bt.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	bt.name = id
-	var t := _tex("res://assets/cenario/" + arquivo + ".png")
+	var t := _tex("res://assets/cenario/" + (arquivo_mascara if arquivo_mascara != "" else arquivo) + ".png")
 	bt.mascara = t.get_image() if t != null else null
 	tela.add_child(bt)
 	_arte(arquivo, bt)
@@ -1540,7 +1541,10 @@ func _tela_escritorio() -> void:
 	_fase = "escritorio"
 	_salvar()
 	_nova_tela("escritorio", "escritorio")
-	_objeto_pixel("obj_elevador", "Elevador: ir embora", "ObjElevador", func() -> void: _transicao(_tela_elevador), Vector2(86, 340))
+	# Camadas, de trás para a frente: fundo → elevador → mesa → quadro → monitor.
+	_objeto_pixel("obj_elevador", "Elevador: ir embora", "ObjElevador", func() -> void: _transicao(_tela_elevador), Vector2(86, 340), "obj_elevador_mascara")
+	if _tex("res://assets/cenario/escritorio_mesa.png") != null:
+		_arte("escritorio_mesa", tela)
 	_objeto_pixel("obj_quadro", "Quadro de tarefas", "ObjKanban", _tela_kanban, Vector2(511, 318))
 	_objeto_pixel("obj_pc", "Computador", "ObjComputador", func() -> void:
 		_transicao(func() -> void: _entrar_pc(_tela_computador)), Vector2(930, 300))
@@ -1992,7 +1996,7 @@ func _tarefa_montar(c: Dictionary) -> void:
 		var tremida: int = int(ordem[randi_range(1, n - 2)]) + 100
 		c["progresso"] = {"seq": [], "mistura": _embaralhar(ordem + [tremida])}
 	var st: Dictionary = c["progresso"]
-	var ui := {"concluir": null, "lote": null, "meta": null, "selo": null}
+	var ui := {"concluir": null, "lote": null, "meta": null, "selo": null, "confirmar": null}
 	_nova_tela("montar", "liso")
 	_faixa_app("QuadroShop", "Montar stop motion · %d quadros" % n, "◀ Área de trabalho", _tela_computador)
 	var b := _painel_quadrinho(c)
@@ -2073,6 +2077,7 @@ func _tarefa_montar(c: Dictionary) -> void:
 		desenhar_linha.call(-1)
 		atualizar_lote.call([])
 
+	# Testar e Parar só tocam a animação. Quem registra a resposta é o "Confirmar resposta".
 	var testar := func() -> void:
 		for x in preview.get_children():
 			x.queue_free()
@@ -2080,8 +2085,15 @@ func _tarefa_montar(c: Dictionary) -> void:
 		if seq.size() < n:
 			_falar(b, "Ainda faltam %d quadros na linha do tempo." % (n - seq.size()), "confuso")
 			return
-		_fim_tutorial(c, b)
 		_player(preview, Vector2.ZERO, Vector2(TW, 200), seq.duplicate(), 8)
+
+	var confirmar := func() -> void:
+		var seq: Array = st["seq"]
+		if seq.size() < n:
+			_falar(b, "Complete a linha do tempo antes de confirmar: faltam %d quadros." % (n - seq.size()), "confuso")
+			return
+		_fim_tutorial(c, b)
+		testar.call()
 		var primeira: bool = c["status"] != "feito"
 		var resultado: Array = []
 		var certos := 0
@@ -2092,11 +2104,12 @@ func _tarefa_montar(c: Dictionary) -> void:
 		atualizar_lote.call(resultado)
 		if ui["meta"] != null:
 			ui["meta"].queue_free()
-		ui["meta"] = _meta_qualidade(tela, Vector2(TX, 380), roundi(100.0 * certos / n), TW)
+		ui["meta"] = _meta_qualidade(tela, Vector2(500, 660), roundi(100.0 * certos / n), 340)
 		if ui["selo"] != null:
 			ui["selo"].queue_free()
 			ui["selo"] = null
-		if seq == ordem:
+		var certo: bool = seq == ordem
+		if certo:
 			if primeira:
 				_registrar(c, true)
 			_sfx("sfx_acerto")
@@ -2104,7 +2117,7 @@ func _tarefa_montar(c: Dictionary) -> void:
 				_falar(b, str(Dados.FALAS["acerto"]["texto"]) + " Sequência perfeita, e você deixou de fora a foto com a câmera mexida.", "feliz", Dados.FALAS["acerto"]["audio"])
 				ui["selo"] = _selo("100%", Vector2(1090, 76))
 			else:
-				_falar(b, "Agora sim, sequência certa. Mas a primeira tentativa já foi registrada como erro.", "feliz")
+				_falar(b, "Agora sim, sequência certa. Mas a primeira resposta já foi registrada como erro.", "feliz")
 				ui["selo"] = _selo("CORRIGIDO!", Vector2(1090, 76))
 		else:
 			if primeira:
@@ -2115,11 +2128,20 @@ func _tarefa_montar(c: Dictionary) -> void:
 			_sfx("sfx_erro")
 			desenhar_linha.call(errado)
 			if int(seq[errado]) >= 100:
-				_falar(b, _erro_texto() + " A foto da posição %d foi tirada com a câmera mexida: a cena inteira treme. No stop motion a câmera fica parada. O erro foi registrado; corrija para ver o certo." % (errado + 1), "confuso", Dados.FALAS["erro"]["audio"])
+				_falar(b, _erro_texto() + " A foto da posição %d foi tirada com a câmera mexida: a cena inteira treme. No stop motion a câmera fica parada. O erro foi registrado; corrija e confirme de novo para ver o certo." % (errado + 1), "confuso", Dados.FALAS["erro"]["audio"])
 			else:
-				_falar(b, _erro_texto() + " A animação dá um pulo: o quadro da posição %d está fora de ordem. O erro foi registrado; corrija para ver o certo." % (errado + 1), "confuso", Dados.FALAS["erro"]["audio"])
-		if ui["concluir"] == null:
-			ui["concluir"] = _concluir_botao(c, Vector2(TX, 428), TW, 38.0)
+				_falar(b, _erro_texto() + " A animação dá um pulo: o quadro da posição %d está fora de ordem. O erro foi registrado; corrija e confirme de novo para ver o certo." % (errado + 1), "confuso", Dados.FALAS["erro"]["audio"])
+		# Botões depois da resposta: certo = só Concluir; errado = Confirmar de novo + Concluir.
+		var bc: Button = ui["confirmar"]
+		if ui["concluir"] != null:
+			ui["concluir"].queue_free()
+		if certo:
+			bc.visible = false
+			ui["concluir"] = _concluir_botao(c, Vector2(TX, 382), TW, 44.0)
+		else:
+			bc.text = "Confirmar de novo"
+			bc.size = Vector2(190, 44)
+			ui["concluir"] = _concluir_botao(c, Vector2(TX + 202, 382), 190, 44.0)
 
 	desenhar_linha.call(-1)
 	atualizar_lote.call([])
@@ -2131,6 +2153,7 @@ func _tarefa_montar(c: Dictionary) -> void:
 	_botao(tela, "Parar", Vector2(TX + 262, 328), Vector2(130, 46), func() -> void:
 		for x in preview.get_children():
 			_parar_player(x))
+	ui["confirmar"] = _botao(tela, "Confirmar resposta", Vector2(TX, 382), Vector2(TW, 44), confirmar, "verde")
 	_iniciar_tutorial(c, b, "As fotos estão embaralhadas. Monte a sequência e deixe de fora a foto com a câmera mexida." if st["seq"].is_empty() else "Continuando de onde você parou.")
 
 
@@ -2764,10 +2787,13 @@ func _tarefa_pedidos(c: Dictionary) -> void:
 	tela.add_child(area)
 	var opcoes: Array = p["opcoes"][str(itens[i])]
 	var botoes: Array = []
+	var ui := {"confirmar": null, "escolha": ""}
 
 	var depois := func() -> void:
 		for x in botoes:
 			x.disabled = true
+		if ui["confirmar"] != null and is_instance_valid(ui["confirmar"]):
+			ui["confirmar"].queue_free()
 		var marca := _painel(carta, Vector2(500, 214), Vector2(300, 66), Color(0, 0, 0, 0), 10, C_OK if st["res"][i] else C_ERRO)
 		marca.rotation = deg_to_rad(-6)
 		_rotulo(marca, ("ACEITO: " if st["res"][i] else "ERRADO: ") + str(st["escolha"]), Vector2(8, 12), 284, 16, C_OK.darkened(0.3) if st["res"][i] else C_ERRO, true)
@@ -2803,28 +2829,33 @@ func _tarefa_pedidos(c: Dictionary) -> void:
 			_falar(b, "Não era essa. A resposta é " + certa + ". " + str(d["explica"]), "confuso")
 		depois.call()
 
+	# Nada é enviado no clique: a resposta só vale no "Confirmar resposta" (evita erro por clique sem querer).
+	var pintar_ordem := func() -> void:
+		var partes: Array = []
+		for k in range(st["ordem"].size()):
+			partes.append("%d. %s" % [k + 1, st["ordem"][k]])
+		lbl_ordem.text = "Sua ordem: " + ("  ".join(partes) if not partes.is_empty() else "(clique nas etapas abaixo; clique de novo para tirar)")
+		for x in botoes:
+			var nome_etapa: String = x.get_meta("etapa")
+			var pos_e: int = st["ordem"].find(nome_etapa)
+			x.text = ("%d.  %s" % [pos_e + 1, nome_etapa]) if pos_e >= 0 else nome_etapa
+			_estilizar_botao(x, "normal", pos_e >= 0)
+		if ui["confirmar"] != null:
+			ui["confirmar"].disabled = st["ordem"].size() != d["etapas"].size()
 	if e_ordem:
-		var mostrar_ordem := func() -> void:
-			var partes: Array = []
-			for k in range(st["ordem"].size()):
-				partes.append("%d. %s" % [k + 1, st["ordem"][k]])
-			lbl_ordem.text = "Sua ordem: " + ("  ".join(partes) if not partes.is_empty() else "(clique nas etapas abaixo)")
-		mostrar_ordem.call()
 		for k in range(opcoes.size()):
 			var v: String = opcoes[k]
 			var bt := _botao(area, v, Vector2((k % 2) * 418, (k / 2) * 84), Vector2(406, 72), func() -> void: pass, "normal", 20)
 			bt.set_meta("etapa", v)
 			botoes.append(bt)
-			if st["ordem"].has(v):
-				bt.disabled = true
 			bt.pressed.connect(func() -> void:
-				if st["respondido"] or st["ordem"].has(v):
+				if st["respondido"]:
 					return
-				st["ordem"].append(v)
-				bt.disabled = true
-				mostrar_ordem.call()
-				if st["ordem"].size() == d["etapas"].size():
-					responder.call(st["ordem"] == d["etapas"], " → ".join(st["ordem"])))
+				if st["ordem"].has(v):
+					st["ordem"].erase(v)   # clicar de novo tira a etapa
+				else:
+					st["ordem"].append(v)
+				pintar_ordem.call())
 	else:
 		for k in range(opcoes.size()):
 			var v2: String = opcoes[k]
@@ -2834,7 +2865,21 @@ func _tarefa_pedidos(c: Dictionary) -> void:
 			bt.pressed.connect(func() -> void:
 				if st["respondido"]:
 					return
-				responder.call(v2 == d["certa"], v2))
+				ui["escolha"] = v2
+				for x in botoes:
+					_estilizar_botao(x, "normal", x == bt)
+				ui["confirmar"].disabled = false)
+	if not st["respondido"]:
+		ui["confirmar"] = _botao(tela, "Confirmar resposta", Vector2(TX, 68), Vector2(TW, 60), func() -> void:
+			if st["respondido"]:
+				return
+			if e_ordem:
+				responder.call(st["ordem"] == d["etapas"], " → ".join(st["ordem"]))
+			else:
+				responder.call(ui["escolha"] == d["certa"], ui["escolha"]), "verde")
+		ui["confirmar"].disabled = true
+		if e_ordem:
+			pintar_ordem.call()
 	if st["respondido"]:
 		depois.call()
 		_falar(b, str(d["explica"]))
@@ -3225,6 +3270,24 @@ func _quiz_pergunta() -> void:
 		_com_fonte(bt, "negrito")
 		botoes.append(bt)
 		bt.pressed.connect(func() -> void:
+			if st["respondida"]:
+				return
+			st["escolha"] = texto
+			st["botao"] = bt
+			for x in botoes:
+				_estilizar_botao(x, "normal", x == bt)
+			st["confirmar"].disabled = false)
+	# A resposta só vale no "Confirmar resposta" (evita erro por clique sem querer).
+	st["respondida"] = false
+	st["escolha"] = ""
+	st["confirmar"] = _botao(tela, "Confirmar resposta", Vector2(860, 590), Vector2(360, 56), func() -> void:
+		if st["respondida"] or st["escolha"] == "":
+			return
+		st["respondida"] = true
+		st["confirmar"].queue_free()
+		var texto: String = st["escolha"]
+		var bt: Button = st["botao"]
+		if true:
 			for x in botoes:
 				x.disabled = true
 				if x.text == q["certa"]:
@@ -3252,7 +3315,8 @@ func _quiz_pergunta() -> void:
 					var ac: int = quiz["acertos"]
 					_calcular_resultado(roundi(100.0 * ac / lista.size()), ac, lista.size())
 				else:
-					_quiz_pergunta(), "principal"))
+					_quiz_pergunta(), "principal"), "verde")
+	st["confirmar"].disabled = true
 
 
 # ---------------------------------------------------------------- ranking e finais
@@ -3594,7 +3658,12 @@ func _fazer_cartao(c: Dictionary, acertar: bool) -> void:
 			for idx in ordem:
 				if not c["progresso"]["seq"].has(idx):
 					_achar_meta("quadro_idx", idx, tela).pressed.emit()
-			await _clicar("Testar animação", 0.4)
+			await _clicar("Testar animação", 0.3)
+			await _clicar("Parar", 0.1)
+			_conferir(c["status"] != "feito", "Testar não deveria registrar a resposta (só o Confirmar)")
+			await _clicar("Confirmar resposta", 0.4)
+			var bconc := _achar_botao("Concluir tarefa")
+			_conferir(bconc != null and bconc.is_visible_in_tree(), "depois de Testar, Parar e Confirmar o botão Concluir tarefa não apareceu")
 			await _captura("05_stopmotion_certo" if acertar else "05b_stopmotion_erro")
 		"ajustar_fps":
 			var f: int = p["pedido"] if acertar else (6 if int(p["pedido"]) == 24 else 24)
@@ -3678,8 +3747,14 @@ func _fazer_cartao(c: Dictionary, acertar: bool) -> void:
 					var etapas: Array = d["etapas"].duplicate()
 					if not acertar:
 						etapas.reverse()
+					# escolher a primeira e tirar de novo (clique duplo desmarca)
+					await _clicar_meta("etapa", etapas[0])
+					await _clicar_meta("etapa", etapas[0])
+					_conferir(c["progresso"]["ordem"].is_empty(), "clicar de novo numa etapa não a tirou da ordem")
 					for e in etapas:
 						await _clicar_meta("etapa", e)
+					await _captura("35_pedidos_ordem")
+					await _clicar("Confirmar resposta", 0.2)
 				else:
 					var v2: String = d["certa"]
 					if not acertar:
@@ -3687,6 +3762,8 @@ func _fazer_cartao(c: Dictionary, acertar: bool) -> void:
 					if k == 0:
 						await _captura("32_pedidos_" + str(p["lista"]))
 					await _clicar_meta("carimbo", v2)
+					_conferir(c["progresso"]["res"].size() == k, "o carimbo foi enviado sem confirmar")
+					await _clicar("Confirmar resposta", 0.2)
 				if k + 1 < itens2.size():
 					await _clicar("Próximo pedido >", 0.1)
 	if acertar:
@@ -3741,6 +3818,8 @@ func _rodar_teste() -> void:
 	var tipos1: Array = cartoes.map(func(c): return c["tipo"])
 	_conferir(tipos1 == Dados.DIAS_GODOT[0]["cartoes"], "dia 1 com cartões diferentes da tabela: " + str(tipos1))
 	_conferir(tela.find_child("ObjTV", true, false) == null and tela.find_child("ObjElevador", true, false) != null, "escritório deveria ter o elevador clicável e não ter TV")
+	var obj_e: Node = tela.find_child("ObjElevador", true, false)
+	_conferir(obj_e._has_point(Vector2(200, 300)) and not obj_e._has_point(Vector2(200, 600)), "o elevador deveria ser clicável só acima da mesa")
 	var obj_q: Node = tela.find_child("ObjKanban", true, false)
 	_conferir(obj_q != null and obj_q._has_point(Vector2(640, 150)) and not obj_q._has_point(Vector2(640, 600)), "o quadro deveria ser clicável só em cima do desenho")
 	obj_q.mouse_entered.emit()
@@ -3839,7 +3918,8 @@ func _rodar_teste() -> void:
 	_conferir(lote_quiz != null and lote_quiz.get_child_count() == 10, "barra de lote da avaliação não tem 10 bolinhas")
 	for i in range(10):
 		var q: Dictionary = quiz["lista"][quiz["i"]]
-		await _clicar(q["certa"], 0.15)
+		await _clicar(q["certa"], 0.1)
+		await _clicar("Confirmar resposta", 0.15)
 		if i == 0:
 			await _captura("13_quiz_feedback")
 		var b := _achar_botao("Próxima pergunta >")

@@ -2,7 +2,7 @@
 
 Jogo educativo sobre **Animação como recurso para Sistemas Multimídia**, feito em **Godot 4.7.2**.
 
-Equipe: Gustavo Teixeira Bione e Gabriela Pacheco · Sistemas Multimídia, turma 6NA, 2026.
+Equipe: Gustavo Teixeira Bione (01250733) e Gabriela Caetano Correa (01701267) · Sistemas Multimídia, turma 6NA, 2026.
 
 O jogo está em `jogo_godot/`. As mídias já vêm no repositório, então depois do clone o jogo abre com as imagens. O contexto completo do projeto fica em `contexto/` (comece por `contexto/00_LEIA_PRIMEIRO.md`).
 

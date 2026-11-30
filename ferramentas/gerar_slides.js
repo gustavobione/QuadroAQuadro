@@ -90,11 +90,12 @@ s.addText("Quadro a Quadro", { placeholder: "title" });
 s.addText([
   { text: "Jogo educativo sobre Animação como recurso para Sistemas Multimídia", options: { breakLine: true, italic: true } },
   { text: " ", options: { breakLine: true } },
-  { text: "Equipe: Gustavo Teixeira Bione e Gabriela Pacheco", options: { breakLine: true } },
+  { text: "Gustavo Teixeira Bione · 01250733", options: { breakLine: true } },
+  { text: "Gabriela Caetano Correa · 01701267", options: { breakLine: true } },
   { text: "Sistemas Multimídia · Protótipo da Unidade 2", options: {} }
 ], { placeholder: "body" });
 imagem(s, shot("01_titulo.png"), 7.3, 1.45, 5.4, 3.04, "captura_titulo");
-s.addNotes("Apresentar o projeto: Quadro a Quadro é um jogo educativo, feito no Godot, que ensina animação para sistemas multimídia. A equipe é Gustavo Teixeira Bione e Gabriela Pacheco; as mídias foram produzidas pelo Gustavo. Em 15 minutos: a ideia, como o jogo funciona, como cada mídia foi produzida e uma demonstração.");
+s.addNotes("Apresentar o projeto: Quadro a Quadro é um jogo educativo, feito no Godot, que ensina animação para sistemas multimídia. A equipe é Gustavo Teixeira Bione e Gabriela Caetano Correa; as mídias foram produzidas pelo Gustavo. Em 15 minutos: a ideia, como o jogo funciona, como cada mídia foi produzida e uma demonstração.");
 
 // ---------------------------------------------------------------- 2. ideia
 pres.addSection({ title: "O protótipo" });

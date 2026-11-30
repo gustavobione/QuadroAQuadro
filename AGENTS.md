@@ -4,7 +4,7 @@ Instruções para qualquer agente de IA que trabalhe nesta pasta (Claude Code, C
 
 ## O projeto em 5 linhas
 
-- Trabalho da Unidade 2 de **Sistemas Multimídia** de **Gustavo Teixeira Bione** (matrícula 01250733). Ele precisa de nota 10. A proposta foi enviada só com o nome dele; a equipe é **Gustavo Teixeira Bione e Gabriela Pacheco**, turma **6NA**; o professor já foi avisado (ela apresenta; matrícula dela ainda não informada, vai em `ferramentas/cfg.json` como `matricula_gabriela`).
+- Trabalho da Unidade 2 de **Sistemas Multimídia** de **Gustavo Teixeira Bione** (matrícula 01250733). Ele precisa de nota 10. A proposta foi enviada só com o nome dele; a equipe é **Gustavo Teixeira Bione (01250733) e Gabriela Caetano Correa (01701267)**, turma **6NA**; o professor já foi avisado (ela apresenta).
 - Entregável: software educacional **"Quadro a Quadro"** sobre *Animação como recurso para Sistemas Multimídia*, com navegação não-linear, as 6 mídias originais, quiz (10 de 30) com percentual, relatório técnico (PDF + texto) e slides (PowerPoint).
 - Entrega no Drive em **30/11/2026**. Uma amiga apresenta (15 min), em qualquer PC.
 - **Plataforma: Godot 4.7.2** (decidido pelo Gustavo em 29/11 à noite; é o que está na proposta). A **v2 (intensivo de 2 dias)** está em `jogo_godot/`, portada do HTML e testada (`ferramentas/testar_godot.ps1`). **O HTML em `jogo/` foi abandonado em 30/11** (decisão do Gustavo: finalizar só em Godot). Não manter nem testar o HTML; a pasta `jogo/` fica porque `jogo/js/dados.js` continua sendo a fonte dos textos e o `processar_midias.py` grava em `jogo/assets/`. O conteúdo continua em `jogo/js/dados.js`; `jogo_godot/scripts/dados.gd` é gerado por `node ferramentas/gerar_dados_godot.js`.

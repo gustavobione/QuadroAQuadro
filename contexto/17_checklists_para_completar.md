@@ -2,7 +2,7 @@
 
 Escrito em 30/11/2026, dia da entrega. Situação: o jogo Godot está pronto e testado. **Atualização 30/11, madrugada:** as 72 fotos do stop motion chegaram e já estão no jogo. Combinado: áudio hoje, logo amanhã, vídeo em time-lapse (o Gustavo manda). Antes disso, não existia nenhuma mídia real (`midias_brutas/` está vazia). Tudo o que aparece hoje é provisório feito em código. As 6 mídias são o que falta para a nota.
 
-Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Pacheco** (matrícula ______). O amigo pixel artist é de fora do grupo.
+Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Correa** (matrícula 01701267). O amigo pixel artist é de fora do grupo.
 
 ---
 
@@ -25,13 +25,13 @@ Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Pacheco** 
 ### Falta: mídias obrigatórias
 
 - [ ] **Imagem vetorial (sem isto falta 1 das 6 mídias):** `logo.svg` (Figma, 860 × 270) e `robo.svg` (Quadrinho, 280 × 380) → `midias_brutas/figma/`.
-- [ ] **Áudio digitalizado:** 6 falas e 4 efeitos → `midias_brutas/audio/01_` … `10_` (textos na seção 2).
+- [ ] **Áudio digitalizado:** o mínimo são **sons gravados por você** (não precisa ser fala): os 4 efeitos já cumprem. As 6 falas são opcionais (o jogo funciona só com texto), mas mostram melhor o tratamento (antes/depois da forma de onda). Nada de voz sintetizada por IA ou leitor de texto. Se gravar só os efeitos, o Claude ajusta o script, que hoje trata os 6 primeiros arquivos como falas.
 - [ ] **Música MIDI:** `trilha.mid` no Signal → `midias_brutas/`.
 - [ ] Prints do processo → `midias_brutas/prints/` (Figma, Signal, Aseprite, foto do celular montado para o stop motion).
 
 ### Falta: informações
 
-- [ ] Matrícula da Gabriela → `ferramentas/cfg.json` (`matricula_gabriela`).
+- [x] Matrícula da Gabriela: 01701267 (nome completo: Gabriela Caetano Correa).
 - [ ] Programa usado para gravar a tela, e confirmar se o cenário foi feito no Aseprite (relatório).
 
 ### Falta: arte (o jogo funciona sem, mas aparece "provisório")
@@ -184,7 +184,7 @@ O que saber:
 
 - [x] Turma: 6NA
 - [x] Modelo do celular: iPhone 11 Pro Max (lido do EXIF das fotos; confirme)
-- [ ] Matrícula da Gabriela
+- [x] Matrícula da Gabriela: 01701267
 - [x] Professor avisado de que a Gabriela está no grupo
 
 ### Fechamento

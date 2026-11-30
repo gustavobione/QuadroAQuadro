@@ -323,7 +323,7 @@
       "Quadro a Quadro",
       "Demo educativa sobre Animação como recurso para Sistemas Multimídia",
       "",
-      "Equipe: Gustavo Teixeira Bione e Gabriela Pacheco",
+      "Equipe: Gustavo Teixeira Bione (01250733) e Gabriela Caetano Correa (01701267)",
       "Fotos, vídeo, sons, desenhos e música: Gustavo Teixeira Bione",
       "Feito em HTML5, CSS e JavaScript",
       "Apoio na programação: Claude (assistente de IA)",

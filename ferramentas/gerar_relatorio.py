@@ -125,7 +125,7 @@ for _ in range(6):
     doc.add_paragraph()
 p("EQUIPE:", centro=True)
 p("Gustavo Teixeira Bione · matrícula 01250733", centro=True)
-p("Gabriela Pacheco · matrícula " + CFG.get("matricula_gabriela", "______"), centro=True)
+p("Gabriela Caetano Correa · matrícula " + CFG.get("matricula_gabriela", "01701267"), centro=True)
 p("TURMA: " + CFG.get("turma", "______"), centro=True)
 p(CFG.get("data", "Novembro de 2026"), centro=True)
 quebra()

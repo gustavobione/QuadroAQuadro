@@ -63,6 +63,7 @@ Linha do tempo do que foi decidido na conversa do Claude (Cowork), com o motivo.
 | 30/11 | Vídeo do Gustavo fazendo o cenário vira a mídia de vídeo: juntar as partes, tirar o som e acelerar 50× (FFmpeg). Brutos grandes não vão para o GitHub (`midias_brutas/video/` no `.gitignore`), só para o Drive; o vídeo tratado vai | Pedido do Gustavo; arquivo grande demais para o GitHub |
 | 30/11 | Vídeo completo juntado: 3 partes (3 h 38 min, 1080p60), sem som, sem recodificar, 9,9 GB, fora do projeto (só Drive). As gravações mostram o cenário sendo desenhado num programa de pixel art (interface parecida com o Aseprite: confirmar com o Gustavo antes de pôr no relatório) | Pedido do Gustavo |
 | 30/11 | **Time-lapse 150×** (87,5 s) do vídeo do cenário no programa Bastidores; script `ferramentas/fazer_timelapse.py`; relatório e slides passam a descrever o vídeo como gravação da tela, não do celular | Escolha do Gustavo (cabe nos 90 s) |
+| 30/11 | Nome completo da colega: **Gabriela Caetano Correa, matrícula 01701267** (não "Pacheco"); créditos, capa e slides com nome completo e matrícula dos dois. Botão **Confirmar resposta** em todos os minigames com escolha e no quiz (Testar/Parar não registram); etapas em ordem desmarcam com um segundo clique; camadas do escritório: fundo → elevador → mesa → quadro → monitor (camada da mesa feita pelo Gustavo) | Pedidos do Gustavo |
 
 ## Perguntas ainda sem resposta
 
