@@ -107,7 +107,8 @@ O que saber:
 
 ### Vídeo (~30 min)
 
-- [ ] Time-lapse **gravado por você** (combinado em 30/11): por exemplo, você montando e fotografando o stop motion ou desenhando o logo no Figma → `midias_brutas/video/`. No iPhone: Câmera → Time-lapse. O script corta em até 90 s e converte; o time-lapse original fica em `midias_brutas` como "não editado".
+- [ ] Vídeo: o Gustavo tem a gravação dele fazendo o cenário (grande). Colocar as partes em `midias_brutas/video/`; o Claude junta, tira o som e acelera 50× com o FFmpeg. O bruto vai só para o Drive (não cabe no GitHub).
+- [ ] (alternativa) Time-lapse **gravado por você** (combinado em 30/11): por exemplo, você montando e fotografando o stop motion ou desenhando o logo no Figma → `midias_brutas/video/`. No iPhone: Câmera → Time-lapse. O script corta em até 90 s e converte; o time-lapse original fica em `midias_brutas` como "não editado".
 - O vídeo aparece no programa **Bastidores**, dentro do computador do jogo.
 
 ### Informações que faltam (para o relatório)
@@ -142,6 +143,9 @@ Regras: grade de 4 px, paleta de 18 cores (`arte/paleta_quadro_a_quadro.txt`), c
 ---
 
 ## 3. Checklist do amigo (pixel art, depois da nota)
+
+> **30/11:** o cenário do jogo (escritório, elevador, quadro, monitor, painel) foi **todo feito pelo Gustavo** e já está no jogo. O amigo não fez nada desta lista até agora.
+
 
 Não conta como mídia. Recomendado entrar só na versão que continua depois da nota. O guia `12_guia_do_artista_pixel.md` ficou **desatualizado** em algumas partes (mesa de revisão, TV, porta do elevador e manual como objetos da mesa não existem mais). Vale esta lista:
 

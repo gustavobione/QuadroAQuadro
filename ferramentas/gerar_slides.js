@@ -175,7 +175,7 @@ pres.addSection({ title: "Produção das mídias" });
 s = slide("CONTEUDO", "Produção das mídias");
 s.addText("As seis mídias, todas produzidas por mim", { placeholder: "title" });
 const midias = [
-  ["Imagem matricial", "72 fotos do stop motion, feitas com o celular"],
+  ["Imagem matricial", "72 fotos do stop motion e o cenário em pixel art"],
   ["Imagem vetorial", "Robô Quadrinho e logo, desenhados no Figma"],
   ["Áudio digitalizado", "6 falas do robô e 4 efeitos gravados"],
   ["Música (MIDI)", "Trilha composta no Signal e tocada pelo sintetizador do jogo"],

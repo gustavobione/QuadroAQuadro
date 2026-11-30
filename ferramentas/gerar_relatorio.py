@@ -188,7 +188,7 @@ for arq, leg in shots:
 doc.add_heading("3. As seis mídias do protótipo", 1)
 p("Todas as mídias foram produzidas por mim. Os arquivos originais, sem edição, estão na pasta midias_brutas e as versões tratadas em midias_editadas e jogo/assets.")
 tabela(["Mídia", "Onde aparece no jogo", "Como foi produzida", "Formato final"], [
-    ["Imagem matricial", "Quadros do stop motion (minigame, flipbook, manual)", "72 fotos com o celular parado, movendo os dados entre cada foto (3 s a 24 qps; 6 s a 12 qps)", "HEIC 4032 × 3024 → JPEG 960 × 540 (640 × 360 no Godot)"],
+    ["Imagem matricial", "Quadros do stop motion (minigame, flipbook, manual) e cenário em pixel art (escritório, elevador, quadro de tarefas, monitor, painel do elevador)", "72 fotos com o celular parado, movendo os dados entre cada foto (3 s a 24 qps; 6 s a 12 qps). Cenário desenhado por mim em pixel art, 640 × 360, no ______, com os objetos clicáveis em camadas separadas", "Fotos: HEIC 4032 × 3024 → JPEG 960 × 540 (640 × 360 no Godot). Cenário: PNG 640 × 360 com transparência, ampliado 2× sem suavização"],
     ["Imagem vetorial", "Robô Quadrinho e logo do jogo", "Desenho com formas geométricas no Figma", "SVG"],
     ["Áudio digitalizado", "6 falas do robô e 4 efeitos (carimbo, clique, acerto, erro)", "Gravação com o celular e tratamento com filtros", "MP3 128 kbps, mono, 44,1 kHz"],
     ["Música (MIDI)", "Trilha de fundo em loop", "Composição no editor MIDI Signal (signalmidi.app)", ".mid lido e sintetizado pelo jogo"],

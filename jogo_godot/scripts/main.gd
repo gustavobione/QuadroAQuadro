@@ -530,11 +530,37 @@ func _ret(r: Rect2, cor: Color) -> void:
 	fundo.add_child(c)
 
 
-## Fundos: "mesa" = escritório provisório (parede cinza, escrivaninha rosa, como a referência do Gustavo),
-## "aco" = painel do elevador, "liso" = telas de computador e resultados.
+## Arte do cenário (pixel art 640 × 360) ocupando a tela toda, ampliada 2× sem suavizar.
+func _arte(nome: String, pai: Control) -> TextureRect:
+	var tr := TextureRect.new()
+	tr.texture = _tex("res://assets/cenario/" + nome + ".png")
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_SCALE
+	tr.position = Vector2.ZERO
+	tr.size = Vector2(W, H)
+	tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pai.add_child(tr)
+	return tr
+
+
+const FUNDOS_ARTE := {
+	"mesa": "escritorio_completo",      # diálogos da gerente: o escritório inteiro
+	"escritorio": "escritorio_fundo",   # escritório jogável: sem os objetos clicáveis
+	"quadro": "tela_quadro",            # quadro kanban de perto
+	"elevador": "tela_elevador",        # painel de botões do elevador
+	"pc": "tela_pc"                     # moldura do monitor
+}
+
+
+## Fundos: os de FUNDOS_ARTE usam a arte do cenário; "liso" = cor lisa (resultados, créditos).
 func _usar_fundo(tipo: String) -> void:
 	for c in fundo.get_children():
 		c.queue_free()
+	if FUNDOS_ARTE.has(tipo) and _tex("res://assets/cenario/" + FUNDOS_ARTE[tipo] + ".png") != null:
+		_ret(Rect2(0, 0, W, H), Color("141a1a"))
+		_arte(FUNDOS_ARTE[tipo], fundo)
+		return
 	var base := Color("1f2638")
 	if tipo == "mesa":
 		base = Color("a8a4a1")
@@ -556,6 +582,8 @@ func _usar_fundo(tipo: String) -> void:
 
 func _nova_tela(nome: String, tipo_fundo: String = "mesa") -> void:
 	_modo_pc = false
+	tela.scale = Vector2.ONE
+	tela.position = Vector2.ZERO
 	tela_atual = nome
 	for c in tela.get_children():
 		tela.remove_child(c)
@@ -932,7 +960,7 @@ func _tela_creditos() -> void:
 		"Demo educativa sobre Animação como recurso para Sistemas Multimídia",
 		"",
 		"Equipe: Gustavo Teixeira Bione e Gabriela Pacheco",
-		"Fotos, vídeo, sons, desenhos e música: Gustavo Teixeira Bione",
+		"Fotos, cenário em pixel art, vídeo, sons, desenhos e música: Gustavo Teixeira Bione",
 		"Feito em Godot Engine 4 (GDScript)",
 		"Apoio na programação: Claude (assistente de IA)",
 		"Fontes (SIL Open Font License): Bungee, Atkinson Hyperlegible, Patrick Hand,
@@ -946,6 +974,20 @@ Overpass, VT323, Pixelify Sans e IBM Plex Mono",
 
 
 # ---------------------------------------------------------------- desenhos dos minigames novos
+
+## Objeto do cenário em pixel art: só conta o clique em cima do desenho (pixel com cor),
+## não no retângulo inteiro. A arte é 640 × 360 e aparece ampliada 2× (1280 × 720).
+class ObjetoPixel extends Button:
+	var mascara: Image
+
+	func _has_point(p: Vector2) -> bool:
+		if mascara == null:
+			return false
+		var q := Vector2i(int(p.x / 2.0), int(p.y / 2.0))
+		if q.x < 0 or q.y < 0 or q.x >= mascara.get_width() or q.y >= mascara.get_height():
+			return false
+		return mascara.get_pixelv(q).a > 0.08
+
 
 ## CelFolha: quadro montado em camadas (Base de papel + uma folha de celuloide por quadro).
 class CenaCel extends Control:
@@ -1447,31 +1489,40 @@ func _transicao(depois: Callable) -> void:
 
 
 ## Botão de voltar: sempre no canto superior esquerdo.
-func _voltar(texto: String, acao: Callable, pai: Control = null) -> Button:
-	var b := _botao(pai if pai != null else tela, texto, Vector2(12, 7), Vector2(224, 44), acao, "normal", 16)
+func _voltar(texto: String, acao: Callable, pai: Control = null, largura: float = 224.0) -> Button:
+	var b := _botao(pai if pai != null else tela, texto, Vector2(12 if largura >= 200.0 else 6, 7), Vector2(largura, 44), acao, "normal", 16)
 	b.name = "Voltar"
 	return b
 
 
-## Objeto clicável do cenário: contorno laranja e etiqueta ao passar o mouse.
-func _objeto_cenario(pos: Vector2, tam: Vector2, nome: String, id: String, acao: Callable) -> Button:
-	var moldura := _painel(tela, pos - Vector2(6, 6), tam + Vector2(12, 12), Color(0, 0, 0, 0), 12, C_DESTAQUE)
-	moldura.visible = false
-	var ex := clampf(pos.x + tam.x / 2.0 - 120.0, 8.0, W - 248.0)
-	var ey := pos.y + tam.y + 10.0
-	var etiqueta := _painel(tela, Vector2(ex, ey), Vector2(240, 36), C_TINTA, 8)
-	_rotulo(etiqueta, nome, Vector2(0, 5), 240, 18, C_TEXTO, true)
+## Objeto clicável do cenário em pixel art: contorno branco e etiqueta ao passar o mouse.
+func _objeto_pixel(arquivo: String, nome: String, id: String, acao: Callable, pos_etiqueta: Vector2) -> ObjetoPixel:
+	var bt := ObjetoPixel.new()
+	bt.flat = true
+	for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+		bt.add_theme_stylebox_override(st, StyleBoxEmpty.new())
+	bt.position = Vector2.ZERO
+	bt.size = Vector2(W, H)
+	bt.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	bt.name = id
+	var t := _tex("res://assets/cenario/" + arquivo + ".png")
+	bt.mascara = t.get_image() if t != null else null
+	tela.add_child(bt)
+	_arte(arquivo, bt)
+	var contorno := _arte(arquivo + "_contorno", bt)
+	contorno.name = "Contorno"
+	contorno.visible = false
+	var etiqueta := _painel(tela, pos_etiqueta, Vector2(260, 38), C_TINTA, 8, C_TEXTO)
+	_rotulo(etiqueta, nome, Vector2(0, 6), 260, 18, C_TEXTO, true)
 	etiqueta.visible = false
-	var bt := _botao_invisivel(tela, tam, func() -> void:
+	bt.pressed.connect(func() -> void:
 		_sfx("sfx_clique")
 		acao.call())
-	bt.position = pos
-	bt.name = id
 	bt.mouse_entered.connect(func() -> void:
-		moldura.visible = true
+		contorno.visible = true
 		etiqueta.visible = true)
 	bt.mouse_exited.connect(func() -> void:
-		moldura.visible = false
+		contorno.visible = false
 		etiqueta.visible = false)
 	return bt
 
@@ -1481,116 +1532,68 @@ func _falar_gerente_escritorio(texto: String) -> void:
 		_lbl_gerente.text = texto
 
 
+## Escritório (arte do cenário): elevador à esquerda (ir embora), quadro de tarefas no meio,
+## computador à direita. Só esses três são clicáveis.
 func _tela_escritorio() -> void:
 	cartao_aberto = -1
 	retorno_manual = {}
 	_fase = "escritorio"
 	_salvar()
-	_nova_tela("escritorio")
-	_voltar("◀ Menu inicial", func() -> void:
-		_salvar()
-		_tela_titulo())
-	var cal := _painel(tela, Vector2(340, 8), Vector2(150, 36), C_PAPEL, 8, C_TINTA)
+	_nova_tela("escritorio", "escritorio")
+	_objeto_pixel("obj_elevador", "Elevador: ir embora", "ObjElevador", func() -> void: _transicao(_tela_elevador), Vector2(86, 340))
+	_objeto_pixel("obj_quadro", "Quadro de tarefas", "ObjKanban", _tela_kanban, Vector2(511, 318))
+	_objeto_pixel("obj_pc", "Computador", "ObjComputador", func() -> void:
+		_transicao(func() -> void: _entrar_pc(_tela_computador)), Vector2(930, 300))
+
+	# HUD na parede livre, em cima à direita.
+	var cal := _painel(tela, Vector2(884, 12), Vector2(150, 36), C_PAPEL, 8, C_TINTA)
 	cal.name = "Calendario"
-	_rotulo(cal, "Dia %d de %d" % [dia, TOTAL_DIAS], Vector2(0, 3), 150, 20, C_TINTA, true)
-	_barra_lote(tela, Vector2(508, 9), _estados_cartoes(), 34.0, 10.0)
-	_botao_musica(tela, Vector2(1046, 7))
+	_com_fonte(_rotulo(cal, "Dia %d de %d" % [dia, TOTAL_DIAS], Vector2(0, 3), 150, 20, C_TINTA, true), "mao")
+	_barra_lote(tela, Vector2(884, 58), _estados_cartoes(), 30.0, 8.0)
+	_botao(tela, "◀ Menu inicial", Vector2(1076, 10), Vector2(192, 40), func() -> void:
+		_salvar()
+		_tela_titulo(), "normal", 16)
 
-	# Quadro branco na parede = quadro kanban (cartões em miniatura).
-	var verde := Color("2c4a44")
-	var quadro := _painel(tela, Vector2(330, 56), Vector2(582, 360), Color("b9b5b1"), 4, verde)
-	_com_fonte(_rotulo(quadro, "QUADRO DE TAREFAS", Vector2(0, 10), 582, 20, verde, true), "mao")
-	var nomes_col := ["A fazer", "Fazendo", "Feito"]
-	var chaves := ["afazer", "fazendo", "feito"]
-	for ci in range(3):
-		var cx := 16.0 + ci * 186.0
-		_painel(quadro, Vector2(cx, 42), Vector2(176, 302), Color(0, 0, 0, 0.05), 6)
-		_rotulo(quadro, nomes_col[ci], Vector2(cx, 48), 176, 17, verde, true)
-		var lista := cartoes.filter(func(c): return c["status"] == chaves[ci])
-		for k in range(lista.size()):
-			var info: Dictionary = Dados.CARTOES[lista[k]["tipo"]]
-			var pc := _painel(quadro, Vector2(cx + 10, 78 + k * 64), Vector2(156, 56), _cor_mg(info["minigame"]), 4, C_TINTA)
-			pc.rotation = deg_to_rad(-1.5 + (k % 2) * 3.0)
-			_com_fonte(_rotulo(pc, info["nome"], Vector2(6, 6), 144, 14, C_TINTA), "mao")
-	_objeto_cenario(Vector2(330, 56), Vector2(582, 360), "Quadro de tarefas", "ObjKanban", _tela_kanban)
-
-	# Computador à direita.
-	var mon := _painel(tela, Vector2(930, 76), Vector2(340, 300), Color("2f6b54"), 18, Color("23503f"))
-	var scr := _painel(mon, Vector2(18, 18), Vector2(304, 250), Color("1c4a39"), 8)
-	var em_andamento := cartoes.filter(func(c): return c["status"] == "fazendo").size()
-	_com_fonte(_rotulo(scr, "Lanterna OS", Vector2(0, 80), 304, 26, Color("9be7a1"), true), "pc")
-	_rotulo(scr, "%d tarefa(s) em andamento" % em_andamento if em_andamento > 0 else "clique para usar", Vector2(10, 124), 284, 16, Color("cfe9d8"), true)
-	_painel(tela, Vector2(1070, 376), Vector2(60, 60), Color("2f6b54"), 2)
-	_painel(tela, Vector2(1000, 430), Vector2(200, 16), Color("23503f"), 6)
-	_objeto_cenario(Vector2(930, 76), Vector2(340, 300), "Computador", "ObjComputador", func() -> void:
-		_transicao(func() -> void: _entrar_pc(_tela_computador)))
-
-	# Mesa: teclado, mouse, post-its (decoração, não clicável).
-	var teclado := _painel(tela, Vector2(640, 470), Vector2(340, 62), Color("7f7c47"), 6, Color("5d5a33"))
-	for k in range(3):
-		_painel(teclado, Vector2(12, 10 + k * 16), Vector2(316, 10), Color("6c6a3c"), 2)
-	_painel(tela, Vector2(1010, 462), Vector2(160, 86), Color("2a2520"), 6)
-	_painel(tela, Vector2(1072, 482), Vector2(36, 50), Color("6f6b4a"), 18)
-	for k in range(3):
-		var post := _painel(tela, Vector2(14 + k * 18, 450 + k * 10), Vector2(120, 62), Color("9fd36b").darkened(k * 0.08), 2)
-		post.rotation = deg_to_rad(-4 + k * 4)
-
-	# Gerente à esquerda, com balão.
-	_gerente_img(tela, "normal", Vector2(40, 236), Vector2(230, 300))
-	var balao := _painel(tela, Vector2(14, 62), Vector2(306, 168), C_PAPEL, 14, C_TINTA)
-	_com_fonte(_rotulo(balao, Dados.GERENTE + " · gerente", Vector2(14, 8), 280, 15, C_DESTAQUE_ESC), "mao")
-	_lbl_gerente = _rotulo(balao, "", Vector2(14, 32), 280, 19, C_TINTA)
+	# Recado da gerente sobre a mesa.
+	var balao := _painel(tela, Vector2(436, 604), Vector2(420, 104), C_PAPEL, 10, C_TINTA)
+	balao.rotation = deg_to_rad(-1.0)
+	_com_fonte(_rotulo(balao, "Recado de " + Dados.GERENTE, Vector2(14, 6), 392, 15, C_DESTAQUE_ESC), "mao")
+	_lbl_gerente = _rotulo(balao, "", Vector2(14, 28), 392, 18, C_TINTA)
 	_com_fonte(_lbl_gerente, "mao")
 	var pendentes := cartoes.filter(func(c): return c["status"] != "feito").size()
+	var em_andamento := cartoes.filter(func(c): return c["status"] == "fazendo").size()
 	if pendentes == 0:
-		_falar_gerente_escritorio("Quadro limpo! " + ("Hora da avaliação final: use a seta embaixo, à direita." if _ultimo_dia() else "Pode finalizar o dia pela seta embaixo, à direita."))
+		_falar_gerente_escritorio("Quadro limpo! Pegue o elevador, à esquerda, para " + ("ir à avaliação final." if _ultimo_dia() else "encerrar o dia."))
 	elif em_andamento > 0:
 		_falar_gerente_escritorio("Você tem tarefa em andamento no computador. Pode continuar ou pegar outra no quadro.")
 	else:
 		_falar_gerente_escritorio("Clique no quadro para escolher uma tarefa. O trabalho é feito no computador.")
 
-	# Seta para sair: finaliza o dia (elevador) ou, no último dia, vai para a avaliação final.
-	var seta := _botao(tela, "Avaliação final ▶" if _ultimo_dia() else "Finalizar o dia ▶", Vector2(1010, 636), Vector2(250, 64), _ao_clicar_seta, "principal", 22)
-	seta.name = "SetaFinalizar"
-
-
-func _ao_clicar_seta() -> void:
-	if _ultimo_dia():
-		if _todas_feitas():
-			_transicao(_avaliacao_final)
-		else:
-			_sfx("sfx_erro")
-			var n := cartoes.filter(func(c): return c["status"] != "feito").size()
-			_falar_gerente_escritorio("Ainda há %d tarefa(s) no quadro. A avaliação final só depois de tudo em Feito." % n)
-	else:
-		_transicao(_tela_elevador)
-
 
 # ---------------------------------------------------------------- quadro kanban (visto de perto)
 
+## Colunas desenhadas na arte (tela_quadro.png): x e largura de A fazer, Em andamento, Concluído.
+const COLUNAS_QUADRO := [[76.0, 340.0], [450.0, 358.0], [842.0, 362.0]]
+
+
 func _tela_kanban() -> void:
-	_nova_tela("kanban", "liso")
-	var fx := _faixa("Quadro de tarefas", true, true, 252.0)
-	_voltar("◀ Voltar ao escritório", func() -> void: _transicao(_tela_escritorio), fx)
-	_barra_lote(fx, Vector2(540, 12), _estados_cartoes())
+	_nova_tela("kanban", "quadro")
+	_voltar("◀ Voltar ao escritório", func() -> void: _transicao(_tela_escritorio))
+	_barra_lote(tela, Vector2(1080, 14), _estados_cartoes(), 26.0, 8.0)
 	var pendentes := cartoes.filter(func(c): return c["status"] != "feito").size()
-	var colunas := [["afazer", "A fazer"], ["fazendo", "Fazendo"], ["feito", "Feito"]]
-	var larg := 386.0
+	var chaves := ["afazer", "fazendo", "feito"]
 	for ci in range(3):
-		var chave: String = colunas[ci][0]
-		var lista := cartoes.filter(func(c): return c["status"] == chave)
-		var com_avaliacao := chave == "afazer" and _ultimo_dia()
-		var col := _painel(tela, Vector2(45 + ci * (larg + 16), 78), Vector2(larg, 540), Color(0, 0, 0, 0.4), 16, C_CARTAO_CLARO)
-		var cab := _painel(col, Vector2(4, 4), Vector2(larg - 8, 40), C_CARTAO, 12)
-		_rotulo(cab, colunas[ci][1], Vector2(12, 7), larg - 70, 20, C_TEXTO)
-		var cont := _painel(cab, Vector2(larg - 52, 6), Vector2(36, 28), C_PAPEL, 14)
-		_rotulo(cont, str(lista.size() + (1 if com_avaliacao else 0)), Vector2(0, 2), 36, 17, C_TINTA, true)
+		var lista := cartoes.filter(func(c): return c["status"] == chaves[ci])
+		var x: float = COLUNAS_QUADRO[ci][0]
+		var larg: float = COLUNAS_QUADRO[ci][1]
 		for k in range(lista.size()):
-			_desenhar_cartao(col, lista[k], Vector2(14, 56 + k * 84), larg - 28)
-		if com_avaliacao:
-			_cartao_avaliacao(col, Vector2(14, 56 + lista.size() * 84), larg - 28, pendentes == 0)
-	var dica := "Tudo feito! Volte ao escritório e use a seta para sair." if pendentes == 0 else "Clique num cartão de \"A fazer\" ou \"Fazendo\": ele vai para o computador. Dá para sair no meio e trocar de tarefa."
-	_rotulo(tela, dica, Vector2(40, 640), 1200, 19, C_FRACO, true)
+			_desenhar_cartao(tela, lista[k], Vector2(x, 280 + k * 76), larg)
+		if ci == 0 and _ultimo_dia():
+			_cartao_avaliacao(tela, Vector2(x, 280 + lista.size() * 76), larg, pendentes == 0)
+	var dica := "Tudo feito! Volte ao escritório e pegue o elevador para sair." if pendentes == 0 else "Clique num cartão de \"A fazer\" ou \"Em andamento\": ele vai para o computador. Dá para sair no meio e trocar de tarefa."
+	var l := _rotulo(tela, dica, Vector2(60, 672), 1160, 17, C_PAPEL, true)
+	l.add_theme_color_override("font_outline_color", C_TINTA)
+	l.add_theme_constant_override("outline_size", 6)
 
 
 func _botao_invisivel(pai: Control, tam: Vector2, acao: Callable) -> Button:
@@ -1713,10 +1716,22 @@ const TX := 864.0
 const TW := 392.0
 
 
-## Barra de título de programa (laranja) + moldura do monitor.
+## Área da tela dentro da moldura do monitor (tela_pc.png): de (56, 56) a (1224, 660).
+## O programa inteiro (1280 × 720) é reduzido para caber nela.
+const PC_ESCALA := 0.835
+const PC_POS := Vector2(105, 57)
+
+
+## Barra de título de programa (laranja), dentro da moldura do monitor.
 func _faixa_app(app: String, titulo: String, txt_voltar: String = "", acao_voltar: Callable = Callable()) -> Panel:
 	_modo_pc = true   # botões do computador usam a fonte pixel
+	_usar_fundo("pc")
+	tela.scale = Vector2(PC_ESCALA, PC_ESCALA)
+	tela.position = PC_POS
 	var f := _painel(tela, Vector2.ZERO, Vector2(W, 58), C_DESTAQUE, 0)
+	var sbf: StyleBoxFlat = f.get_theme_stylebox("panel")
+	sbf.corner_radius_top_left = 18
+	sbf.corner_radius_top_right = 18
 	var x := 14.0
 	if txt_voltar != "":
 		_voltar(txt_voltar, acao_voltar, f)
@@ -1728,17 +1743,6 @@ func _faixa_app(app: String, titulo: String, txt_voltar: String = "", acao_volta
 		var cal := _painel(f, Vector2(W - 184, 11), Vector2(150, 36), C_PAPEL, 8, C_TINTA)
 		cal.name = "Calendario"
 		_rotulo(cal, "Dia %d de %d" % [dia, TOTAL_DIAS], Vector2(0, 3), 150, 20, C_TINTA, true)
-	var moldura := Panel.new()
-	moldura.set_anchors_preset(Control.PRESET_FULL_RECT)
-	moldura.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0, 0, 0, 0)
-	sb.border_color = C_TINTA
-	sb.set_border_width_all(8)
-	sb.set_corner_radius_all(16)
-	moldura.add_theme_stylebox_override("panel", sb)
-	moldura.z_index = 5
-	tela.add_child(moldura)
 	return f
 
 
@@ -1781,8 +1785,9 @@ func _destacar(alvo: String) -> void:
 	sb.set_border_width_all(5)
 	sb.set_corner_radius_all(12)
 	m.add_theme_stylebox_override("panel", sb)
-	m.position = no.global_position - Vector2(8, 8)
-	m.size = no.size + Vector2(16, 16)
+	var gr := no.get_global_rect()
+	m.position = tela.get_global_transform().affine_inverse() * gr.position - Vector2(8, 8)
+	m.size = gr.size / tela.scale.x + Vector2(16, 16)
 	m.z_index = 20
 	tela.add_child(m)
 	var tw := m.create_tween().set_loops()
@@ -3107,41 +3112,41 @@ func _tela_projecao() -> void:
 	tocar.call(24)
 
 
-## Painel de botões do elevador (sem desenhar o elevador): andares trancados e a saída do dia.
+## Painel do elevador (arte tela_elevador.png): os círculos são os botões, o nome do andar fica na faixa.
 func _tela_elevador() -> void:
-	_nova_tela("elevador", "aco")
-	_voltar("◀ Voltar ao escritório", func() -> void: _transicao(_tela_escritorio))
-	var visor := _painel(tela, Vector2(390, 16), Vector2(500, 88), Color("101010"), 10, Color("55524c"))
-	var vis_t := _rotulo(visor, "ANDAR 1 · ANIMAÇÃO", Vector2(0, 4), 500, 34, C_DESTAQUE, true)
+	_nova_tela("elevador", "elevador")
+	_voltar("◀ Voltar", func() -> void: _transicao(_tela_escritorio), null, 116.0)
+	var vis_t := _rotulo(tela, "ANDAR 1 · ANIMAÇÃO", Vector2(130, 650), 1020, 26, C_DESTAQUE, true)
 	_com_fonte(vis_t, "visor")
-	var vis_m := _rotulo(visor, "Escolha um andar.", Vector2(10, 46), 480, 22, C_FPS, true)
+	var vis_m := _rotulo(tela, "Escolha um andar.", Vector2(130, 682), 1020, 20, C_FPS, true)
 	_com_fonte(vis_m, "visor")
 	var pendentes := cartoes.filter(func(c): return c["status"] != "feito").size()
 	var ultimo := _ultimo_dia()
 	var andares := [
-		["3", "Música e voz", "trancado: abre no jogo completo", "trancado"],
-		["2", "Vídeo", "trancado: abre no jogo completo", "trancado"],
-		["1", "Animação", "você está aqui", "aqui"],
-		["T", "Saída", ("avaliação final" if ultimo else "encerrar o dia") if pendentes == 0 else "termine as tarefas antes de sair", "saida"]
+		["3", "Andar 3 — Música e voz", "Trancado: abre no jogo completo", "trancado"],
+		["2", "Andar 2 — Vídeo", "Trancado: abre no jogo completo", "trancado"],
+		["1", "Andar 1 — Animação", "Você está aqui", "aqui"],
+		["T", "Térreo — Saída", ("Avaliação final" if ultimo else "Encerrar o dia") if pendentes == 0 else "Termine as tarefas do quadro antes de sair", "saida"]
 	]
+	var destino: Callable = _avaliacao_final if ultimo else _tela_fim_dia
 	for k in range(andares.size()):
 		var a: Array = andares[k]
-		var y := 120.0 + k * 140.0
-		var num := _painel(tela, Vector2(250, y + 10), Vector2(100, 100), Color("1b1b1b"), 12)
-		_com_fonte(_rotulo(num, a[0], Vector2(0, 14), 100, 56, Color.WHITE, true), "placa")
-		var ativo: bool = a[3] == "saida" and pendentes == 0
-		var aro := _painel(tela, Vector2(374, y + 12), Vector2(96, 96), Color("d8d5ce"), 48, Color("8d8a82"))
-		var cor_luz := C_DESTAQUE if a[3] == "aqui" else (C_OK if ativo else Color("f4f4f4"))
-		var luz := _painel(aro, Vector2(32, 32), Vector2(32, 32), cor_luz, 16)
-		var placa := _painel(tela, Vector2(494, y), Vector2(560, 120), Color("e9e7e2"), 60, Color("a7a39b"))
-		_com_fonte(_rotulo(placa, ("Andar " + a[0]) if a[0] != "T" else "Térreo", Vector2(44, 16), 480, 30, C_TINTA), "placa")
-		_com_fonte(_rotulo(placa, a[1] + "  —  " + a[2], Vector2(44, 62), 480, 19, Color("44403a")), "placa")
+		var cy := 101.0 + k * 160.0
+		var faixa := Control.new()
+		faixa.position = Vector2(440, cy - 38)
+		faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tela.add_child(faixa)
+		_com_fonte(_rotulo(faixa, a[1], Vector2(0, 0), 640, 28, C_TEXTO), "placa")
+		_com_fonte(_rotulo(faixa, a[2], Vector2(0, 40), 640, 18, C_FRACO), "placa")
 		if a[3] == "trancado":
-			placa.modulate = Color(1, 1, 1, 0.6)
-			num.modulate = Color(1, 1, 1, 0.6)
+			faixa.modulate = Color(1, 1, 1, 0.5)
+		var ativo: bool = a[3] == "saida" and pendentes == 0
+		var cor_aro := C_DESTAQUE if a[3] == "aqui" else (C_OK if ativo else Color(0, 0, 0, 0))
+		var aro := _painel(tela, Vector2(251 - 72, cy - 72), Vector2(144, 144), Color(0, 0, 0, 0), 72, cor_aro)
+		var sb: StyleBoxFlat = aro.get_theme_stylebox("panel")
+		sb.set_border_width_all(5)
 		var tipo: String = a[3]
-		var destino: Callable = _avaliacao_final if ultimo else _tela_fim_dia
-		var bt := _botao_invisivel(tela, Vector2(96, 96), func() -> void:
+		var bt := _botao_invisivel(tela, Vector2(130, 130), func() -> void:
 			if tipo == "trancado":
 				_sfx("sfx_erro")
 				vis_m.text = "Trancado: esse andar abre no jogo completo, depois da contratação."
@@ -3153,11 +3158,11 @@ func _tela_elevador() -> void:
 				vis_m.text = "Ainda há %d tarefa(s) no quadro. Termine antes de sair." % pendentes
 			else:
 				_sfx("sfx_clique")
-				luz.add_theme_stylebox_override("panel", _estilo(C_DESTAQUE, 16))
+				sb.border_color = C_DESTAQUE
 				vis_t.text = "DESCENDO..."
 				vis_m.text = "Bom trabalho hoje."
 				get_tree().create_timer(0.6).timeout.connect(func() -> void: _transicao(destino)))
-		bt.position = aro.position
+		bt.position = Vector2(251 - 65, cy - 65)
 		bt.name = "Andar" + a[0]
 
 
@@ -3733,7 +3738,12 @@ func _rodar_teste() -> void:
 	_conferir(dia == 1 and cartoes.size() == 4, "dia 1 deveria ter 4 cartões")
 	var tipos1: Array = cartoes.map(func(c): return c["tipo"])
 	_conferir(tipos1 == Dados.DIAS_GODOT[0]["cartoes"], "dia 1 com cartões diferentes da tabela: " + str(tipos1))
-	_conferir(tela.find_child("ObjTV", true, false) == null and tela.find_child("ObjElevador", true, false) == null, "escritório ainda tem TV ou elevador clicável")
+	_conferir(tela.find_child("ObjTV", true, false) == null and tela.find_child("ObjElevador", true, false) != null, "escritório deveria ter o elevador clicável e não ter TV")
+	var obj_q: Node = tela.find_child("ObjKanban", true, false)
+	_conferir(obj_q != null and obj_q._has_point(Vector2(640, 150)) and not obj_q._has_point(Vector2(640, 600)), "o quadro deveria ser clicável só em cima do desenho")
+	obj_q.mouse_entered.emit()
+	_conferir(obj_q.find_child("Contorno", true, false).visible, "o contorno branco não apareceu ao passar o mouse")
+	obj_q.mouse_exited.emit()
 	_conferir(tela.find_child("PainelQuadrinho", true, false) == null, "o Quadrinho aparece fora do computador")
 	await _clicar_objeto("ObjKanban")
 	await _captura("03_mesa")
@@ -3792,9 +3802,9 @@ func _rodar_teste() -> void:
 	_conferir(cartoes.filter(func(x): return x["acertou"] == true).size() == 3, "dia 1 deveria ter 3 acertos")
 
 	# Seta "Finalizar o dia" → painel do elevador.
-	await _clicar_objeto("SetaFinalizar", 0.6)
+	await _clicar_objeto("ObjElevador", 0.6)
 	await _captura("27_elevador")
-	_conferir(tela_atual == "elevador", "a seta não abriu o elevador")
+	_conferir(tela_atual == "elevador", "o elevador do escritório não abriu o painel")
 	await _clicar_objeto("Andar3", 0.2)
 	_conferir(tela_atual == "elevador", "andar trancado não deveria sair do elevador")
 	await _clicar_objeto("AndarT", 1.4)
@@ -3818,10 +3828,11 @@ func _rodar_teste() -> void:
 	_conferir(tela.find_child("CartaoAvaliacao", true, false) != null, "cartão da avaliação final não liberou")
 	await _captura("25_mesa_avaliacao")
 	await _clicar("◀ Voltar ao escritório", 0.6)
-	await _clicar_objeto("SetaFinalizar", 0.6)
+	await _clicar_objeto("ObjElevador", 0.6)
+	await _clicar_objeto("AndarT", 1.4)
 	await _continuar_dialogos()
 	await _captura("12_quiz")
-	_conferir(tela_atual == "quiz", "a seta do último dia não levou à avaliação final")
+	_conferir(tela_atual == "quiz", "o térreo do último dia não levou à avaliação final")
 	var lote_quiz := tela.find_child("BarraLote", true, false)
 	_conferir(lote_quiz != null and lote_quiz.get_child_count() == 10, "barra de lote da avaliação não tem 10 bolinhas")
 	for i in range(10):

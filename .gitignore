@@ -1,6 +1,10 @@
 # Quadro a Quadro: o que NÃO vai para o GitHub (tudo isto se gera de novo).
 # As mídias (midias_brutas, midias_editadas, jogo_godot/assets) VÃO, para o jogo rodar logo depois do clone.
 
+# Vídeos brutos: grandes demais para o GitHub (limite de 100 MB por arquivo). Os originais vão para o Drive;
+# o vídeo tratado (jogo_godot/assets/video, midias_editadas) vai para o GitHub.
+midias_brutas/video/
+
 # Godot: cache de importação (refeito ao abrir o projeto)
 jogo_godot/.godot/
 *.tmp
