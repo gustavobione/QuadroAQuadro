@@ -212,6 +212,10 @@ def nomear_audios(brutos):
     for p in brutos:
         baixo = p.name.lower()
         # Falas da Gabriela (02/12): o nome do arquivo já é o nome usado no jogo (fala_abertura.m4a).
+        # Voz do gerente (Gustavo, 03/12): gerente_chegada.m4a etc.; sem efeito de robô.
+        if baixo.startswith("gerente_"):
+            pares.append((p, p.stem.lower()))
+            continue
         if baixo.startswith("fala_") and not p.stem[5:].isdigit():
             pares.append((p, p.stem.lower()))
             continue
@@ -242,6 +246,8 @@ def tratar_audio():
         filtros = [FILTRO_LIMPEZA]
         if nome.startswith("fala"):
             filtros.append(FILTRO_ROBO)
+            filtros.append(FILTRO_VOLUME)
+        elif nome.startswith("gerente_"):
             filtros.append(FILTRO_VOLUME)
         else:
             filtros.append(FILTRO_CORTE)

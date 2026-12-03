@@ -6,7 +6,15 @@ Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Co
 
 ---
 
-## 0. Estado em 02/12 (leia isto primeiro; a apresentação foi adiada para 03/12)
+## 0. Estado em 03/12, madrugada (leia isto primeiro; apresentação em 03/12)
+
+- [x] O professor já sabe que a Gabriela está no grupo.
+- [x] 21 das 28 falas da Gabriela tocam (resultados de stop motion e FPS ligados). Teste: `falas=21 de 21`. Não usadas: `sequencia_perfeita` e `24fps_mais_suave` (mandam "revisar as entregas", fora do fluxo), `quadro_fora_de_ordem` (diz "N"), `assista_e_carimbe` (não há DEVOLVIDO), `gerente_quer_falar` ("a gerente"), `tarefas_concluidas` e `certo_6fps_travado`.
+- [x] Tela inicial com o escritório completo escurecido 30%; post-its do quadro rolam (param antes do fim da divisória); barra de meta sempre no mesmo lugar (coluna da direita); "Concluir tarefa" aparece no lugar do botão de confirmar; fonte mínima 16 no computador; barra de rolagem grossa no Manual.
+- [ ] **Voz do gerente** (Gustavo grava): roteiro e nomes em `21_falas_do_gerente.md`; o jogo e o script já aceitam `gerente_*.m4a`.
+- [ ] Drive (conferido 03/12): faltam a foto 72 (`IMG_1089.HEIC`, só 71 lá), a pasta `Voz/Gerente` (vazia), o logo SVG e os prints do processo; o arquivo `.aseprite` do cenário e dos personagens ajuda como bruto; ainda não há `midias_editadas`, relatório (PDF e DOCX) nem slides lá.
+
+## 0a. Estado em 02/12
 
 - [x] Gabriela voltou: 28 falas do Quadrinho (14 tocam no jogo) e pixel art do Quadrinho (4 expressões) e do gerente, que agora é homem (Henrique Reynaud). Teste: `robo=real gerente=real efeitos=5 de 5 falas=14 de 14`.
 - [x] Desenhos provisórios feitos em código (robô e gerente em SVG, ícone de carimbo) apagados.
