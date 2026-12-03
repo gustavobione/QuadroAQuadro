@@ -847,13 +847,25 @@ func _meta_qualidade(pai: Control, pos: Vector2, pct: int, largura: float = 760.
 
 ## Resultado de uma pergunta sem ambiguidade: faixa verde "Você acertou!" ou vermelha "Você errou.",
 ## com a resposta certa escrita em branco (a opção certa também fica verde).
-func _veredito(pai: Control, pos: Vector2, largura: float, certo: bool, certa: String = "") -> Panel:
+## `explica` (opcional): uma linha com o porquê (a conta ou a frase do Manual).
+func _veredito(pai: Control, pos: Vector2, largura: float, certo: bool, certa: String = "", explica: String = "") -> Panel:
 	var alt := 56.0 if certo or certa == "" else 94.0
 	var p := _painel(pai, pos, Vector2(largura, alt), C_OK if certo else C_ERRO, 10, C_TINTA)
 	p.name = "Veredito"
-	_com_fonte(_rotulo(p, "✓  Você acertou!" if certo else "✗  Você errou.", Vector2(16, 12), largura - 32, 22, C_TINTA if certo else C_TEXTO), "negrito")
+	var cor := C_TINTA if certo else C_TEXTO
+	_com_fonte(_rotulo(p, "✓  Você acertou!" if certo else "✗  Você errou.", Vector2(16, 12), largura - 32, 22, cor), "negrito")
+	var y := 48.0
 	if not certo and certa != "":
 		_rotulo(p, "A certa (em verde): " + certa, Vector2(16, 52), largura - 32, 18, C_TEXTO)
+		y = 86.0
+	if explica != "":
+		var le := _rotulo(p, "Por quê: " + explica, Vector2(16, y), largura - 32, 17, cor)
+		le.name = "Explica"
+		# Altura pela largura real do texto (com folga para a quebra de linha).
+		var fs := le.get_theme_font_size("font_size")
+		var larg_txt := le.get_theme_font("font").get_string_size(le.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+		var linhas := ceili(larg_txt * 1.08 / (largura - 32.0))
+		p.size.y = y + linhas * (fs + 8.0) + 10.0
 	return p
 
 
@@ -1281,6 +1293,30 @@ class CenaInterp extends Control:
 			draw_string(f, Vector2(14, size.y - 14), "Fim. Clique em Testar para ver de novo.", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("aab3cc"))
 
 
+## Desenho pequeno de uma pose do Interpola (posição na trilha, giro, cor e forma), para os botões.
+class IconePose extends Control:
+	var pose: Dictionary = {}
+
+	func _draw() -> void:
+		if pose.is_empty():
+			return
+		var w := size.x
+		var h := size.y
+		draw_rect(Rect2(Vector2.ZERO, size), Color("141a26"))
+		draw_line(Vector2(6, h - 6), Vector2(w - 6, h - 6), Color("3a4560"), 2)
+		var r := minf(13.0, h * 0.32)
+		var c := Vector2(6.0 + r + (w - 12.0 - 2.0 * r) * float(pose["x"]), h * 0.45)
+		var ang := deg_to_rad(float(pose["rot"]))
+		var pts := PackedVector2Array()
+		for i in range(32):
+			var a := TAU * i / 32.0
+			var v := Vector2(cos(a), sin(a))
+			var q := v / maxf(absf(v.x), absf(v.y)) * 0.88
+			pts.append(c + v.lerp(q, float(pose["forma"])).rotated(ang) * r)
+		draw_colored_polygon(pts, Color(str(pose["cor"])))
+		draw_line(c, c + Vector2(r * 0.9, 0).rotated(ang), Color.WHITE, 3)
+
+
 # ---------------------------------------------------------------- intensivo: dias e cartões
 
 func _reiniciar_intensivo() -> void:
@@ -1377,7 +1413,8 @@ func _params_revisar_sm(nivel: String) -> Dictionary:
 
 
 func _params_ajustar_fps(nivel: String) -> Dictionary:
-	return {"pedido": [6, 12, 24].pick_random(), "tecnico": nivel == "dificil"}
+	# Fácil: o pedido diz o número; normal: o cliente mostra uma bola de referência; difícil: texto técnico.
+	return {"pedido": [6, 12, 24].pick_random(), "tecnico": nivel == "dificil", "referencia": nivel == "medio"}
 
 
 func _params_revisar_fps(nivel: String) -> Dictionary:
@@ -1414,16 +1451,19 @@ func _item_orcamento(it: Dictionary) -> Dictionary:
 			it["opcoes"] = _embaralhar([_milhar(p), _milhar(s + f), _milhar(p * 2), _milhar(p / 2)])
 			it["certa"] = _milhar(p)
 			it["explica"] = "%d × %d = %s imagens." % [s, f, _milhar(p)]
+			it["conta"] = "imagens = segundos × qps = %d × %d = %s imagens." % [s, f, _milhar(p)]
 		"duracao":
 			it["pergunta"] = "A equipe fez 24 quadros para durar 2 segundos (12 quadros por segundo). O player tocou a 24 quadros por segundo, sem quadros novos. Quanto tempo durou?"
 			it["opcoes"] = _embaralhar(["1 s", "2 s", "4 s", "0,5 s"])
 			it["certa"] = "1 s"
 			it["explica"] = "24 ÷ 24 = 1 segundo: tocada a 24 qps sem quadros novos, a animação de 12 qps fica duas vezes mais rápida."
+			it["conta"] = "duração = quadros ÷ qps = 24 ÷ 24 = 1 segundo (e não os 2 segundos planejados)."
 		_:
 			var f2: int = it["f"]
 			it["pergunta"] = "O jogo do cliente roda a %d quadros por segundo. Para animação em tempo real, aprovamos?" % f2
 			it["opcoes"] = ["Aprovar", "Reprovar"]
 			it["certa"] = "Aprovar" if f2 >= 15 else "Reprovar"
+			it["conta"] = "%d qps %s 15 qps, o mínimo do tempo real: %s." % [f2, "é maior ou igual a" if f2 >= 15 else "é menor que", "aprovar" if f2 >= 15 else "reprovar"]
 			it["explica"] = "Tempo real precisa de pelo menos 15 quadros por segundo, e %d está %s disso. Para manter a taxa, o frame buffer usa dois buffers: um mostra o quadro atual e o outro prepara o próximo." % [f2, "acima" if f2 >= 15 else "abaixo"]
 	var certa: String = it["certa"]
 	var erradas: Array = it["opcoes"].filter(func(o): return o != certa)
@@ -1581,7 +1621,10 @@ func _texto_cartao(c: Dictionary) -> String:
 	match c["tipo"]:
 		"montar_sm": return "%d quadros" % p["indices"].size()
 		"revisar_sm", "celuloide": return "Entrega " + str(p["entrega"])
-		"ajustar_fps": return "pedido técnico" if p["tecnico"] else "pedido: %d fps" % p["pedido"]
+		"ajustar_fps":
+			if p["tecnico"]:
+				return "pedido técnico"
+			return "copiar a referência" if p.get("referencia", false) else "pedido: %d fps" % p["pedido"]
 		"revisar_fps": return "Entrega " + str(p["entrega"])
 		"orcamento": return "%d pedidos" % p["itens"].size()
 		"keyframe": return "1 pedido" if p["pedidos"].size() == 1 else "%d pedidos" % p["pedidos"].size()
@@ -2038,15 +2081,79 @@ func _iniciar_tutorial(c: Dictionary, b: Dictionary, padrao: String) -> void:
 	_passo_tutorial(c, b)
 
 
+## Modal "Primeira vez": exemplo resolvido, um passo por vez (Dados.AJUDA[..]["passos"], o mesmo do Manual).
+func _modal_exemplo(tipo: String, ao_fechar: Callable) -> void:
+	var idx: int = int(Dados.AJUDA_POR_CARTAO.get(tipo, -1))
+	var aj: Dictionary = Dados.AJUDA[idx] if idx >= 0 else {}
+	var passos: Array = aj.get("passos", [])
+	if passos.is_empty():
+		ao_fechar.call()
+		return
+	_fechar_menu()
+	camada_menu.visible = true
+	var veu := ColorRect.new()
+	veu.color = Color(0, 0, 0, 0.6)
+	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
+	veu.mouse_filter = Control.MOUSE_FILTER_STOP
+	camada_menu.add_child(veu)
+	var caixa := _painel(camada_menu, Vector2(140, 36), Vector2(1000, 648), C_CARTAO, 16, C_DESTAQUE)
+	caixa.name = "ModalExemplo"
+	_com_fonte(_rotulo(caixa, "Primeira vez: " + str(aj["titulo"]), Vector2(28, 18), 944, 26, C_DESTAQUE), "titulo")
+	_rotulo(caixa, "Um exemplo resolvido, passo a passo. Ele fica no Manual para consultar depois.", Vector2(28, 60), 944, 17, C_FRACO)
+	var area := _painel(caixa, Vector2(28, 92), Vector2(944, 262), C_PAPEL, 12)
+	var dentro := Control.new()
+	dentro.position = Vector2(16, 14)
+	dentro.size = Vector2(912, 234)
+	dentro.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	area.add_child(dentro)
+	if str(aj.get("exemplo", "")) != "":
+		_exemplo(dentro, str(aj["exemplo"]))
+	elif str(aj.get("carta", "")) != "":
+		_rotulo(dentro, str(aj["carta"]), Vector2(10, 70), 892, 24, C_TINTA)
+	var st := {"i": 0}
+	var lbl_n := _rotulo(caixa, "", Vector2(28, 370), 944, 18, C_DESTAQUE)
+	var lbl_t := _rotulo(caixa, "", Vector2(28, 400), 944, 22, C_TEXTO)
+	lbl_t.name = "TextoPasso"
+	var ant := _botao(caixa, "◀ Anterior", Vector2(28, 568), Vector2(220, 56), func() -> void: pass)
+	var prox := _botao(caixa, "Próximo ▶", Vector2(712, 568), Vector2(260, 56), func() -> void: pass, "principal")
+	var mostrar := func() -> void:
+		var i: int = st["i"]
+		var marcas := ""
+		for k in range(passos.size()):
+			marcas += "●" if k == i else "○"
+		lbl_n.text = "Passo %d de %d   %s" % [i + 1, passos.size(), marcas]
+		lbl_t.text = str(passos[i])
+		ant.disabled = i == 0
+		prox.text = "Próximo ▶" if i + 1 < passos.size() else "Começar a tarefa ✓"
+	ant.pressed.connect(func() -> void:
+		st["i"] = maxi(0, int(st["i"]) - 1)
+		mostrar.call())
+	prox.pressed.connect(func() -> void:
+		_sfx("sfx_clique")
+		if int(st["i"]) + 1 < passos.size():
+			st["i"] = int(st["i"]) + 1
+			mostrar.call()
+		else:
+			_fechar_menu()
+			ao_fechar.call())
+	mostrar.call()
+
+
 func _passo_tutorial(c: Dictionary, b: Dictionary) -> void:
 	var passos: Array = Dados.TUTORIAL.get(c["tipo"], [])
 	var i: int = c["tut"]
 	var prox: Button = b["proximo"]
 	_limpar_destaque()
 	if i == 0:
-		_falar(b, "Primeira vez nesta tarefa! Antes de começar, clique em Manual: tem o passo a passo, um exemplo e a teoria. Depois eu te acompanho.")
-		_destacar("BotaoManual")
-		prox.text = "Pular ▶"
+		# Primeira vez: o modal com o exemplo resolvido; ao fechar, o Quadrinho mostra cada parte da tela.
+		_falar(b, "Primeira vez nesta tarefa! Veja o exemplo passo a passo. Depois eu te mostro cada parte da tela.")
+		prox.visible = false
+		_modal_exemplo(c["tipo"], func() -> void:
+			if int(c.get("tut", -1)) == 0:
+				c["tut"] = 1
+			if is_instance_valid(prox):
+				_passo_tutorial(c, b))
+		return
 	elif i - 1 < passos.size():
 		var p: Dictionary = passos[i - 1]
 		_falar(b, "Passo %d de %d: %s" % [i, passos.size(), p["texto"]])
@@ -2552,7 +2659,7 @@ func _tarefa_revisar_sm(c: Dictionary) -> void:
 	var bib_painel := _painel(tela, Vector2(516, 112), Vector2(332, 270), C_CARTAO, 12)
 	bib_painel.name = "Biblioteca"
 	_rotulo(bib_painel, "Biblioteca: quadros fora da linha. Clique para inserir depois do selecionado.", Vector2(12, 8), 308, 14, C_FRACO)
-	_rotulo(tela, "Linha do tempo: clique num quadro para selecionar", Vector2(24, 392), 700, 16, C_FRACO)
+	_rotulo(tela, "Linha do tempo: passe o mouse para ver com a lupa; clique num quadro para selecionar", Vector2(24, 392), 820, 16, C_FRACO)
 
 	var tocar := func() -> void:
 		if ui["player"] != null:
@@ -2560,7 +2667,49 @@ func _tarefa_revisar_sm(c: Dictionary) -> void:
 		ui["player"] = _player(tela, Vector2(24, 112), Vector2(480, 270), st["seq"].duplicate(), 8)
 		ui["player"].name = "Player"
 
+	# Lupa: o quadro sob o mouse ampliado, com o anterior por cima em transparência
+	# (como o papel vegetal do animador). Onde os dois ficam longe, o movimento pula.
+	var esconder_lupa := func() -> void:
+		if ui.get("lupa") != null and is_instance_valid(ui["lupa"]):
+			ui["lupa"].queue_free()
+		ui["lupa"] = null
+	var mostrar_lupa := func(k: int) -> void:
+		esconder_lupa.call()
+		var sq: Array = st["seq"]
+		if k < 0 or k >= sq.size():
+			return
+		var mm := maxi(sq.size(), 1)
+		var ww := minf(96.0, (820.0 - 6.0 * (mm - 1)) / mm)
+		var lx := clampf(24.0 + k * (ww + 6.0) + ww / 2.0 - 168.0, 24.0, 848.0 - 336.0)
+		var lupa := _painel(tela, Vector2(lx, 186), Vector2(336, 226), C_CARTAO, 10, C_DESTAQUE)
+		lupa.name = "Lupa"
+		lupa.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lupa.z_index = 30
+		var tam := Vector2(320, 180)
+		var janela := Control.new()
+		janela.position = Vector2(8, 8)
+		janela.size = tam
+		janela.clip_contents = true
+		janela.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		lupa.add_child(janela)
+		var camadas_lupa: Array = [[int(sq[k]), 1.0]]
+		if k > 0:
+			camadas_lupa.append([int(sq[k - 1]), 0.45])
+		for cl in camadas_lupa:
+			var im := TextureRect.new()
+			im.texture = _quadro_tex(cl[0])
+			im.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			im.size = tam
+			im.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			im.modulate.a = cl[1]
+			janela.add_child(im)
+			_aplicar_defeito(im, cl[0], tam)
+		_rotulo(lupa, ("Quadro %d  +  quadro %d em transparência" % [k + 1, k]) if k > 0 else "Quadro 1 (o primeiro)", Vector2(10, 194), 316, 16, C_TEXTO)
+		ui["lupa"] = lupa
+
 	ui["redesenhar"] = func() -> void:
+		esconder_lupa.call()
 		if ui["linha"] != null:
 			ui["linha"].queue_free()
 		if ui["bib"] != null:
@@ -2584,6 +2733,8 @@ func _tarefa_revisar_sm(c: Dictionary) -> void:
 				st["sel"] = kk
 				ui["redesenhar"].call())
 			bt.set_meta("slot_idx", k)
+			bt.mouse_entered.connect(func() -> void: mostrar_lupa.call(kk))
+			bt.mouse_exited.connect(func() -> void: esconder_lupa.call())
 		var bib := Control.new()
 		bib.position = Vector2(530, 166)
 		bib.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2752,14 +2903,26 @@ func _tarefa_ajustar_fps(c: Dictionary) -> void:
 	_faixa_app("VelociPlayer", "Ajustar FPS", "◀ Área de trabalho", _tela_computador)
 	var b := _painel_quadrinho(c)
 	var pedido := ""
+	var com_ref: bool = p.get("referencia", false) and not p["tecnico"]
 	if p["tecnico"]:
 		pedido = "Pedido do cliente: \"Quero esta animação %s.\"" % Dados.PEDIDOS_TECNICOS[str(p["pedido"])]
+	elif com_ref:
+		pedido = "Pedido do cliente: \"Quero a bola andando igual à da nossa referência.\""
 	else:
 		pedido = "Pedido do cliente: \"Quero esta animação em %d fps.\"" % p["pedido"]
 	var lp := _rotulo(tela, pedido, Vector2(24, 64), 820, 21, C_DESTAQUE)
 	lp.name = "Pedido"
-	_rotulo(tela, "A bola atravessa a tela em 1 segundo. Escolha a taxa e confirme a entrega.", Vector2(24, 104), 820, 17)
-	var demo := _demo_fps(tela, Vector2(24, 136), Vector2(820, 300), int(st["escolhida"]) if int(st["escolhida"]) > 0 else 6)
+	_rotulo(tela, "A bola atravessa a tela em 1 segundo. " + ("Compare as duas bolas, escolha a taxa e confirme." if com_ref else "Escolha a taxa e confirme a entrega."), Vector2(24, 104), 820, 17)
+	var inicial: int = int(st["escolhida"]) if int(st["escolhida"]) > 0 else 6
+	var demo: DemoFps
+	var ref: DemoFps = null
+	if com_ref:
+		# Duas bolas para comparar: a do cliente (taxa escondida) e a sua.
+		ref = _demo_fps(tela, Vector2(24, 136), Vector2(820, 146), int(p["pedido"]), "Referência do cliente (taxa não informada)")
+		ref.name = "Referencia"
+		demo = _demo_fps(tela, Vector2(24, 290), Vector2(820, 146), inicial)
+	else:
+		demo = _demo_fps(tela, Vector2(24, 136), Vector2(820, 300), inicial)
 	demo.name = "Demo"
 	var info := _rotulo(tela, "Escolha 6, 12 ou 24 fps.", Vector2(24, 448), 820, 19, C_DESTAQUE)
 	_com_fonte(info, "mono")
@@ -2772,6 +2935,8 @@ func _tarefa_ajustar_fps(c: Dictionary) -> void:
 		bt.pressed.connect(func() -> void:
 			st["escolhida"] = f
 			demo.trocar(f)
+			if ref != null:
+				ref.trocar(ref.fps)   # recomeça junto, para comparar lado a lado
 			for x in ui["botoes"]:
 				_estilizar_botao(x, "normal", x == bt)
 			info.text = "%d fps: cada quadro fica %s s na tela; em 1 segundo são %d quadros." % [f, ("%.2f" % (1.0 / f)).replace(".", ","), f]
@@ -2864,7 +3029,7 @@ func _tarefa_orcamento(c: Dictionary) -> void:
 		est_orc[mini(i, est_orc.size() - 1)] = "certo" if ok_o else "errado"
 		lote_orc.queue_free()
 		_barra_lote(tela, Vector2(24, 406), est_orc)
-		_veredito(tela, Vector2(24, 452), 820, ok_o, "" if ok_o else str(it["certa"]))
+		_veredito(tela, Vector2(24, 452), 820, ok_o, "" if ok_o else str(it["certa"]), str(it.get("conta", "")))
 		if i + 1 < itens.size():
 			_botao(tela, "Próximo pedido >", Vector2(TX, 206), Vector2(TW, 60), func() -> void:
 				st["i"] = i + 1
@@ -2879,7 +3044,7 @@ func _tarefa_orcamento(c: Dictionary) -> void:
 			_meta_qualidade(tela, META_POS, pct, TW)
 			if ok:
 				_sfx("sfx_acerto")
-				_selo("CORRIGIDO!" if int(st["corrigiu"]) > 0 else "100%", Vector2(640, 580))
+				_selo("CORRIGIDO!" if int(st["corrigiu"]) > 0 else "100%", Vector2(660, 612))
 			_concluir_botao(c, Vector2(TX, 206), TW)
 
 	var confirmar := func() -> void:
@@ -3103,7 +3268,18 @@ func _tarefa_keyframe(c: Dictionary) -> void:
 		for k in range(poses.size()):
 			var gg: String = g
 			var kk := k
-			var bt := _botao(chaves, poses[k]["rotulo"], Vector2(164 + k * 220, y), Vector2(210, 50), func() -> void: pass, "normal", 15)
+			var bt := _botao(chaves, "", Vector2(164 + k * 220, y), Vector2(210, 56), func() -> void: pass, "normal", 15)
+			# Desenho da pose à esquerda e o nome à direita.
+			var ic := IconePose.new()
+			ic.pose = poses[k]
+			ic.position = Vector2(6, 8)
+			ic.size = Vector2(50, 40)
+			ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			bt.add_child(ic)
+			var lr := _rotulo(bt, poses[k]["rotulo"], Vector2(62, 2), 144, 15, C_TEXTO)
+			lr.size.y = 52
+			lr.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			_com_fonte(lr, "pc")
 			bt.set_meta("pose", k)
 			bt.set_meta("grupo", g)
 			grupos[g].append(bt)
@@ -3214,7 +3390,7 @@ func _tarefa_pedidos(c: Dictionary) -> void:
 	carta.name = "Carta"
 	_rotulo(carta, "De: " + str(d["cliente"]), Vector2(24, 18), 600, 18, Color("6b5b45"))
 	_rotulo(carta, d["texto"], Vector2(24, 56), 772, 24, C_TINTA)
-	var lbl_ordem := _rotulo(carta, "", Vector2(24, 200), 772, 20, C_TINTA)
+	var lbl_ordem := _rotulo(carta, "", Vector2(24, 196), 520, 20, C_TINTA)   # até x 544: o carimbo fica em x 560
 	var estados: Array = []
 	for k in range(itens.size()):
 		if k < st["res"].size():
@@ -3255,7 +3431,26 @@ func _tarefa_pedidos(c: Dictionary) -> void:
 				elif x.get_meta("carimbo") == st["escolha"]:
 					_estilizar_botao(x, "errado")
 					_etiqueta_opcao(x, "✗ sua resposta", C_TEXTO)
-		_veredito(tela, Vector2(24, 604), 820, ok_i, "" if ok_i else (" → ".join(d["etapas"]) if e_ordem else str(d["certa"])))
+		else:
+			# Etapas: cada botão mostra a posição certa; verde se você pôs no lugar certo, vermelho se não.
+			for x in botoes:
+				var nome_etapa: String = x.get_meta("etapa")
+				var pos_certa: int = d["etapas"].find(nome_etapa)
+				var pos_sua: int = st["ordem"].find(nome_etapa)
+				var no_lugar := pos_certa == pos_sua
+				_estilizar_botao(x, "certo" if no_lugar else "errado")
+				x.text = nome_etapa
+				_etiqueta_opcao(x, ("✓ %dª etapa" % (pos_certa + 1)) if no_lugar else ("✗ certa: %dª (você pôs %s)" % [pos_certa + 1, ("%dª" % (pos_sua + 1)) if pos_sua >= 0 else "—"]), C_TINTA if no_lugar else C_TEXTO)
+		var certa_txt := ""
+		if not ok_i:
+			if e_ordem:
+				var partes: Array = []
+				for k in range(d["etapas"].size()):
+					partes.append("%d. %s" % [k + 1, d["etapas"][k]])
+				certa_txt = "   ".join(partes)
+			else:
+				certa_txt = str(d["certa"])
+		_veredito(tela, Vector2(24, 604), 820, ok_i, certa_txt)
 		if i + 1 < itens.size():
 			_botao(tela, "Próximo pedido >", Vector2(TX, 68), Vector2(TW, 60), func() -> void:
 				st["i"] = i + 1
@@ -3564,6 +3759,15 @@ func _tela_manual() -> void:
 		if str(atual["exemplo"]) != "":
 			_secao(caixa, "EXEMPLO")
 			_exemplo(caixa, atual["exemplo"])
+		var passos_m: Array = atual.get("passos", [])
+		if not passos_m.is_empty():
+			_secao(caixa, "PASSO A PASSO DE UM EXEMPLO")
+			if str(atual.get("carta", "")) != "":
+				_paragrafos(caixa, str(atual["carta"]))
+			var linhas_p: Array = []
+			for k in range(passos_m.size()):
+				linhas_p.append("%d. %s" % [k + 1, passos_m[k]])
+			_paragrafos(caixa, "\n".join(linhas_p))
 		if str(atual["porTras"]) != "":
 			_secao(caixa, "POR TRÁS DA TAREFA")
 			_paragrafos(caixa, atual["porTras"])
@@ -3775,7 +3979,7 @@ func _quiz_pergunta() -> void:
 				quiz["acertos"] = int(quiz["acertos"]) + 1
 				quiz["respostas"].append(true)
 				_etiqueta_opcao(bt, "✓ sua resposta", C_TINTA)
-				_veredito(tela, Vector2(60, 532), 760, true)
+				_veredito(tela, Vector2(60, 532), 760, true, "", str(q.get("explica", "")))
 				_sfx("sfx_acerto")
 			else:
 				_estilizar_botao(bt, "errado")
@@ -3784,7 +3988,7 @@ func _quiz_pergunta() -> void:
 				for x in botoes:
 					if x.text == q["certa"]:
 						_etiqueta_opcao(x, "✓ certa", C_TINTA)
-				_veredito(tela, Vector2(60, 532), 760, false, str(q["certa"]))
+				_veredito(tela, Vector2(60, 532), 760, false, str(q["certa"]), str(q.get("explica", "")))
 				_sfx("sfx_erro")
 			st["lote"].queue_free()
 			var est: Array = estados_quiz.call()
@@ -4091,10 +4295,12 @@ func _abrir_primeiro() -> Dictionary:
 
 ## Passa pelo tutorial do Quadrinho (se estiver aberto) até o fim.
 func _pular_tutorial() -> void:
-	var limite := 10
+	var limite := 20
 	while limite > 0:
 		limite -= 1
 		var b := _achar_botao("Próximo ▶")
+		if b == null:
+			b = _achar_botao("Começar a tarefa")
 		if b == null:
 			b = _achar_botao("Pular ▶")
 		if b == null:
@@ -4154,9 +4360,18 @@ func _fazer_cartao(c: Dictionary, acertar: bool) -> void:
 			var f: int = p["pedido"] if acertar else (6 if int(p["pedido"]) == 24 else 24)
 			await _clicar("%d fps" % f, 0.3)
 			await _captura("09_fps")
+			if p.get("referencia", false):
+				_conferir(tela.find_child("Referencia", true, false) != null, "no nível normal o Ajustar FPS devia mostrar a bola de referência")
 			await _clicar("Confirmar resposta", 0.3)
 		"revisar_sm":
 			await _captura("06_corrigir_sm")
+			var slot_lupa := _achar_meta("slot_idx", 3, tela)
+			if slot_lupa != null:
+				slot_lupa.mouse_entered.emit()
+				await _esperar(0.1)
+				_conferir(tela.find_child("Lupa", true, false) != null, "a lupa não apareceu ao passar o mouse no quadro")
+				await _captura("06c_lupa_papel_vegetal")
+				slot_lupa.mouse_exited.emit()
 			if acertar:
 				await _corrigir_sm_pela_interface(c)
 			elif p["certa"] == "aprovado":
@@ -4250,6 +4465,7 @@ func _fazer_cartao(c: Dictionary, acertar: bool) -> void:
 						await _clicar_meta("etapa", e)
 					await _captura("35_pedidos_ordem")
 					await _clicar("Confirmar resposta", 0.2)
+					await _captura("35b_pedidos_ordem_resposta")
 				else:
 					var v2: String = d["certa"]
 					if not acertar:
@@ -4343,14 +4559,24 @@ func _rodar_teste() -> void:
 	_conferir(c.get("tipo", "") == "montar_sm" and c.get("status", "") == "fazendo", "primeiro cartão deveria ser Montar stop motion, em Fazendo")
 	_conferir(pc_visto, "o Quadrinho não se apresentou na primeira vez no computador")
 	await _esperar(0.2)
-	await _captura("04_tutorial_manual")
-	_conferir(int(c.get("tut", -1)) == 0 and tela.find_child("Destaque", true, false) != null, "tutorial não pediu para abrir o Manual")
+	# Primeira vez: modal com o exemplo passo a passo; depois o Quadrinho mostra cada parte da tela.
+	_conferir(int(c.get("tut", -1)) == 0 and camada_menu.find_child("ModalExemplo", true, false) != null, "na primeira vez da tarefa devia abrir o modal com o exemplo passo a passo")
+	await _captura("04_tutorial_exemplo")
+	await _clicar("Próximo ▶", 0.1)
+	await _captura("04c_tutorial_exemplo_passo2")
+	var lim_modal := 10
+	while _achar_botao("Próximo ▶", camada_menu) != null and lim_modal > 0:
+		lim_modal -= 1
+		await _clicar("Próximo ▶", 0.05)
+	await _clicar("Começar a tarefa", 0.3)
+	_conferir(not camada_menu.visible and int(c.get("tut", -1)) == 1 and tela.find_child("Destaque", true, false) != null, "o modal do exemplo não fechou ou o tutorial não seguiu")
+	await _captura("04b_tutorial_passo")
 	await _clicar_objeto("BotaoManual", 0.3)
 	await _captura("10_dica_manual")
 	_conferir(tela_atual == "manual" and pagina == int(Dados.AJUDA_POR_CARTAO[c["tipo"]]), "manual abriu no tópico errado")
+	_conferir(tela.find_children("*", "Label", true, false).any(func(l): return l.text == "PASSO A PASSO DE UM EXEMPLO"), "o Manual não mostra o passo a passo do exemplo")
 	await _clicar("◀ Voltar ao programa", 0.4)
-	_conferir(int(c.get("tut", -1)) == 1, "tutorial não avançou depois do Manual")
-	await _captura("04b_tutorial_passo")
+	_conferir(int(c.get("tut", -1)) >= 1 and not camada_menu.visible, "voltar do Manual não devia abrir o modal de novo")
 
 	# Sair no meio: o cartão fica em "Fazendo" com o progresso guardado.
 	_achar_meta("quadro_idx", c["params"]["indices"][0], tela).pressed.emit()
@@ -4434,6 +4660,7 @@ func _rodar_teste() -> void:
 		await _clicar("Confirmar resposta", 0.15)
 		if i == 0:
 			await _captura("13_quiz_feedback")
+			_conferir(tela.find_child("Explica", true, false) != null, "o quiz não mostrou a explicação depois da resposta")
 		var b := _achar_botao("Próxima pergunta >")
 		if b == null:
 			b = _achar_botao("Ver resultado")
