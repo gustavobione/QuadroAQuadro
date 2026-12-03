@@ -251,7 +251,7 @@ const AJUDA = [
 		"titulo": "QuadroShop: montar stop motion",
 		"exemplo": "quadros",
 		"teoria": 3,
-		"texto": "As fotos do stop motion aparecem embaralhadas.\n\n- Clique nas fotos na ordem do movimento; elas vão para a linha do tempo.\n- Uma foto saiu torta e deslocada porque a câmera mexeu: não use essa.\n- Desfazer tira a última; Limpar tira todas.\n- Testar animação toca a sequência a 8 quadros por segundo.\n- Vale a primeira vez que você testa a linha completa. Se errar, o QuadroShop marca o quadro fora de ordem e dá para corrigir.",
+		"texto": "As fotos do stop motion aparecem embaralhadas.\n\n- Clique nas fotos na ordem do movimento; elas vão para a linha do tempo.\n- Algumas fotos saíram estragadas (câmera mexida, cores invertidas, espelhada ou de cabeça para baixo): não use essas.\n- Clique numa casa vazia para escolher onde entra a próxima foto; clique numa foto da linha para tirar; arraste para trocar de lugar.\n- Desfazer tira a última; Limpar tira todas.\n- Testar animação toca a sequência a 8 quadros por segundo.\n- Vale a primeira vez que você testa a linha completa. Se errar, o QuadroShop marca o quadro fora de ordem e dá para corrigir.",
 		"porTras": "No stop motion, fotografa-se um objeto real: grava, para, movimenta um pouco, grava de novo. A câmera fica parada para que só o objeto pareça se mover. Cada foto é um quadro; se um quadro sair de ordem, o movimento dá um pulo."
 	},
 	{
@@ -338,11 +338,11 @@ const TUTORIAL = {
 			"alvo": "Pilha"
 		},
 		{
-			"texto": "Elas entram aqui, na linha do tempo. Errou? Desfazer tira a última.",
+			"texto": "Elas entram aqui, na linha do tempo. Clique numa casa para escolher onde entra a próxima; clique numa foto da linha para tirar; arraste para trocar de lugar.",
 			"alvo": "Linha"
 		},
 		{
-			"texto": "Uma das fotos está torta e deslocada: a câmera mexeu. Não use essa! No stop motion a câmera fica parada.",
+			"texto": "Algumas fotos saíram estragadas: câmera mexida, cores invertidas, espelhada ou de cabeça para baixo. Não use essas! No stop motion a câmera e a cena ficam iguais.",
 			"alvo": "Pilha"
 		},
 		{

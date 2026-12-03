@@ -66,6 +66,8 @@ var manual_visto := false
 var pagina := 0
 var retorno_manual: Dictionary = {}
 var musica_ligada := true
+var dificuldade := 0   # -1 fácil, 0 normal, 1 difícil: desloca o nível de cada tarefa do dia
+const NOMES_DIFICULDADE := {-1: "Fácil", 0: "Normal", 1: "Difícil"}
 var quiz: Dictionary = {}
 var tela_atual := ""
 var proximo_id := 1
@@ -698,12 +700,14 @@ func _player(pai: Control, pos: Vector2, tam: Vector2, seq: Array, fps: float) -
 		return p
 	var st := {"i": 0}
 	tr.texture = _quadro_tex(seq[0])
+	_aplicar_defeito(tr, int(seq[0]), tam)
 	var t := Timer.new()
 	t.wait_time = 1.0 / fps
 	t.autostart = true
 	t.timeout.connect(func() -> void:
 		st["i"] = (int(st["i"]) + 1) % seq.size()
-		tr.texture = _quadro_tex(seq[st["i"]]))
+		tr.texture = _quadro_tex(seq[st["i"]])
+		_aplicar_defeito(tr, int(seq[st["i"]]), tam))
 	p.add_child(t)
 	return p
 
@@ -841,6 +845,23 @@ func _meta_qualidade(pai: Control, pos: Vector2, pct: int, largura: float = 760.
 	return h
 
 
+## Resultado de uma pergunta sem ambiguidade: faixa verde "Você acertou!" ou vermelha "Você errou.",
+## com a resposta certa escrita em branco (a opção certa também fica verde).
+func _veredito(pai: Control, pos: Vector2, largura: float, certo: bool, certa: String = "") -> Panel:
+	var alt := 56.0 if certo or certa == "" else 94.0
+	var p := _painel(pai, pos, Vector2(largura, alt), C_OK if certo else C_ERRO, 10, C_TINTA)
+	p.name = "Veredito"
+	_com_fonte(_rotulo(p, "✓  Você acertou!" if certo else "✗  Você errou.", Vector2(16, 12), largura - 32, 22, C_TINTA if certo else C_TEXTO), "negrito")
+	if not certo and certa != "":
+		_rotulo(p, "A certa (em verde): " + certa, Vector2(16, 52), largura - 32, 18, C_TEXTO)
+	return p
+
+
+## Etiqueta no canto de uma opção já respondida: "✓ certa", "✓ sua resposta" ou "✗ sua resposta".
+func _etiqueta_opcao(bt: Button, texto: String, cor_txt: Color) -> void:
+	_rotulo(bt, texto, Vector2(10, 4), bt.size.x - 20, 15, cor_txt)
+
+
 ## Selo "100%" (certo de primeira) ou "CORRIGIDO!" (certo depois de corrigir).
 func _selo(texto: String, pos: Vector2) -> Control:
 	var p := _painel(tela, pos, Vector2(160, 56), C_OK, 8, C_TINTA)
@@ -943,7 +964,7 @@ func _salvar() -> void:
 		"versao": 1, "fase": _fase, "dia": dia, "cartoes": cartoes, "historico": historico,
 		"tipos_vistos": tipos_vistos, "final_info": final_info, "intro_vista": intro_vista,
 		"manual_visto": manual_visto, "tutorial_visto": tutorial_visto, "pc_visto": pc_visto,
-		"proximo_id": proximo_id, "proxima_entrega": proxima_entrega
+		"proximo_id": proximo_id, "proxima_entrega": proxima_entrega, "dificuldade": dificuldade
 	})
 
 
@@ -974,6 +995,7 @@ func _carregar_save() -> bool:
 	pc_visto = d["pc_visto"]
 	proximo_id = d["proximo_id"]
 	proxima_entrega = d["proxima_entrega"]
+	dificuldade = int(d.get("dificuldade", 0))
 	quiz = {}
 	retorno_manual = {}
 	return true
@@ -1042,6 +1064,12 @@ func _tela_titulo() -> void:
 		todos.append(k)
 	_player(tela, Vector2(W - 330, H - 199), Vector2(300, 169), todos, 12)
 	_botao_musica(tela, Vector2(24, 650))
+	# Dificuldade do próximo Novo jogo (o jogo em andamento continua com a dele).
+	var bd := _botao(tela, "", Vector2(256, 650), Vector2(240, 44), func() -> void: pass, "normal", 17)
+	bd.text = "Dificuldade: " + NOMES_DIFICULDADE[dificuldade]
+	bd.pressed.connect(func() -> void:
+		dificuldade = 1 if dificuldade == 0 else (-1 if dificuldade == 1 else 0)
+		bd.text = "Dificuldade: " + NOMES_DIFICULDADE[dificuldade])
 
 
 func _tela_creditos() -> void:
@@ -1084,9 +1112,11 @@ class ObjetoPixel extends Button:
 
 ## CelFolha: quadro montado em camadas (Base de papel + uma folha de celuloide por quadro).
 class CenaCel extends Control:
+	const REF := Vector2(520, 300)   # desenha em 520 x 300 e escala para o tamanho real
 	var camadas: Array = []
 	var quadro := 0
 	var tocando := false
+	var fixo := -1   # >= 0: mostra só este quadro, parado (tira "quadro a quadro")
 	var timer: Timer
 
 	func _ready() -> void:
@@ -1095,7 +1125,7 @@ class CenaCel extends Control:
 		timer.wait_time = 0.3
 		add_child(timer)
 		timer.timeout.connect(_passo)
-		if tocando:
+		if tocando and fixo < 0:
 			timer.start()
 
 	func _passo() -> void:
@@ -1113,8 +1143,8 @@ class CenaCel extends Control:
 		queue_redraw()
 
 	func _cenario(d: Vector2, tom: float) -> void:
-		var w := size.x
-		var h := size.y
+		var w := REF.x
+		var h := REF.y
 		draw_rect(Rect2(d, Vector2(w, h * 0.72)), Color("8fc6e8").darkened(tom))
 		draw_rect(Rect2(d + Vector2(0, h * 0.72), Vector2(w, h * 0.28)), Color("6aa84f").darkened(tom))
 		draw_circle(d + Vector2(w * 0.86, h * 0.18), h * 0.08, Color("ffd166"))
@@ -1123,9 +1153,9 @@ class CenaCel extends Control:
 		draw_rect(Rect2(d + Vector2(w * 0.62, h * 0.46), Vector2(w * 0.16, h * 0.26)), Color("e8c4a8").darkened(tom))
 		draw_colored_polygon(PackedVector2Array([d + Vector2(w * 0.6, h * 0.46), d + Vector2(w * 0.7, h * 0.33), d + Vector2(w * 0.8, h * 0.46)]), Color("b33a3e"))
 
-	func _personagem(k: int, alfa: float) -> void:
-		var x := size.x * (0.22 + 0.17 * k)
-		var y := size.y * 0.74 - (12.0 if k % 2 == 1 else 0.0)
+	func _personagem(k: int, alfa: float, x_fixo: float = -1.0) -> void:
+		var x := REF.x * (0.22 + 0.17 * k) if x_fixo < 0.0 else REF.x * x_fixo
+		var y := REF.y * 0.74 - (12.0 if k % 2 == 1 and x_fixo < 0.0 else 0.0)
 		var cor := Color(1.0, 0.54, 0.24, alfa)
 		var tinta := Color(0.08, 0.1, 0.15, alfa)
 		draw_rect(Rect2(x - 14, y - 62, 28, 44), cor)
@@ -1137,18 +1167,27 @@ class CenaCel extends Control:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("141a26"))
 		if camadas.size() < 5:
 			return
+		var q := quadro if fixo < 0 else fixo
+		draw_set_transform(Vector2.ZERO, 0.0, size / REF)
 		var base: Dictionary = camadas[0]
 		if base["c"]:
 			_cenario(Vector2.ZERO, 0.0)
 		if base["p"]:
-			_personagem(0, 0.6)
-		var folha: Dictionary = camadas[quadro + 1]
+			# Personagem desenhado na Base: fica parado em todos os quadros (um clone congelado).
+			_personagem(0, 1.0, 0.9)
+		var folha: Dictionary = camadas[q + 1]
 		if folha["c"]:
-			# Cenário redesenhado à mão em cada folha: nunca fica igual, a cena treme.
-			_cenario(Vector2(((quadro * 7) % 5) - 2, ((quadro * 3) % 5) - 2) * 4.0, 0.08 * (quadro % 2))
+			# Cenário redesenhado à mão em cada folha: nunca fica igual, a cena treme e muda de tom.
+			_cenario(Vector2([-14, 10, -6, 14][q], [8, -10, 12, -4][q]), [0.0, 0.2, 0.08, 0.26][q])
 		if folha["p"]:
-			_personagem(quadro, 1.0)
-		draw_string(_MONO if _MONO != null else ThemeDB.fallback_font, Vector2(12, 26), "Quadro %d de 4" % (quadro + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
+			_personagem(q, 1.0)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		var f: Font = _MONO if _MONO != null else ThemeDB.fallback_font
+		if fixo < 0:
+			draw_string(f, Vector2(12, 26), "Quadro %d de 4" % (q + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color.WHITE)
+		else:
+			draw_rect(Rect2(0, 0, 22, 20), Color(0, 0, 0, 0.6))
+			draw_string(f, Vector2(6, 15), str(q + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
 
 
 ## Interpola: objeto entre dois quadros-chave; o computador gera os intermediários.
@@ -1158,7 +1197,8 @@ class CenaInterp extends Control:
 	var curva := "reta"
 	var gerado := false
 	var quadro := 0
-	var auto := false
+	var n := 9            # total de quadros (2 chaves + intermediários)
+	var auto := false     # manual: toca sozinho, em loop
 	var timer: Timer
 
 	func _ready() -> void:
@@ -1171,8 +1211,16 @@ class CenaInterp extends Control:
 			timer.start()
 
 	func _passo() -> void:
-		quadro = (quadro + 1) % 9
+		if auto:
+			quadro = (quadro + 1) % n
+		elif quadro < n - 1:
+			quadro += 1
+		else:
+			timer.stop()   # toca uma vez e fica parado no quadro final
 		queue_redraw()
+
+	func terminou() -> bool:
+		return quadro == n - 1 and (timer == null or timer.is_stopped())
 
 	func tocar() -> void:
 		quadro = 0
@@ -1216,14 +1264,21 @@ class CenaInterp extends Control:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("141a26"))
 		if k1.is_empty():
 			return
-		if gerado:
-			for k in range(1, 8):
-				_objeto(pose(k / 8.0), 0.13)
-		if gerado or quadro == 0 or quadro == 8:
-			_objeto(pose(quadro / 8.0), 1.0)
-		else:
-			draw_string(f, Vector2(20, size.y * 0.5), "Quadro %d vazio: gere os intermediários" % (quadro + 1), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color("ff9a9d"))
-		draw_string(f, Vector2(14, 26), "Quadro %d de 9%s" % [quadro + 1, "  (chave)" if quadro == 0 or quadro == 8 else ""], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("aab3cc"))
+		var ult := float(n - 1)
+		if not gerado:
+			# Só as duas chaves: a inicial forte e a final apagada. Sem intermediários não há animação.
+			_objeto(pose(1.0), 0.3)
+			_objeto(pose(0.0), 1.0)
+			draw_string(f, Vector2(14, 26), "Só as 2 chaves (início forte, fim apagado)", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("aab3cc"))
+			draw_string(f, Vector2(14, size.y - 14), "Gere os intermediários para ver a animação.", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("aab3cc"))
+			return
+		for k in range(1, n - 1):
+			_objeto(pose(k / ult), 0.13)
+		_objeto(pose(quadro / ult), 1.0)
+		var chave := quadro == 0 or quadro == n - 1
+		draw_string(f, Vector2(14, 26), "Quadro %d de %d%s" % [quadro + 1, n, "  (chave)" if chave else ""], HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("aab3cc"))
+		if not auto and terminou():
+			draw_string(f, Vector2(14, size.y - 14), "Fim. Clique em Testar para ver de novo.", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("aab3cc"))
 
 
 # ---------------------------------------------------------------- intensivo: dias e cartões
@@ -1284,7 +1339,7 @@ func _sequencia_certa() -> Array:
 
 func _params_montar(nivel: String) -> Dictionary:
 	var n: int = {"facil": 6, "medio": 9, "dificil": 12}.get(nivel, 12)
-	return {"indices": _trecho(n)}
+	return {"indices": _trecho(n), "defeitos": DEFEITOS_NIVEL.get(nivel, [[1]]).pick_random()}
 
 
 func _params_revisar_sm(nivel: String) -> Dictionary:
@@ -1376,13 +1431,24 @@ func _item_orcamento(it: Dictionary) -> Dictionary:
 	return it
 
 
-func _params_orcamento(_nivel: String) -> Dictionary:
-	var itens: Array = [
-		_item_orcamento({"tipo": "imagens", "s": 60, "f": 24}),
-		_item_orcamento({"tipo": "imagens", "s": 2, "f": 12}),
-		_item_orcamento({"tipo": "duracao"}),
-		_item_orcamento({"tipo": "tempo_real", "f": [8, 10, 12, 30, 60].pick_random()})
-	]
+## Fácil: 3 contas curtas; normal: 4 (com 1 minuto e tempo real); difícil: 5 (mais uma conta sorteada).
+func _params_orcamento(nivel: String) -> Dictionary:
+	var itens: Array = []
+	if nivel == "facil":
+		itens = [
+			_item_orcamento({"tipo": "imagens", "s": 2, "f": 12}),
+			_item_orcamento({"tipo": "imagens", "s": 3, "f": [8, 12].pick_random()}),
+			_item_orcamento({"tipo": "duracao"})
+		]
+	else:
+		itens = [
+			_item_orcamento({"tipo": "imagens", "s": 60, "f": 24}),
+			_item_orcamento({"tipo": "imagens", "s": 2, "f": 12}),
+			_item_orcamento({"tipo": "duracao"}),
+			_item_orcamento({"tipo": "tempo_real", "f": [8, 10, 12, 30, 60].pick_random()})
+		]
+		if nivel == "dificil":
+			itens.append(_item_orcamento({"tipo": "imagens", "s": [5, 10, 30].pick_random(), "f": [12, 30].pick_random()}))
 	return {"itens": _embaralhar(itens)}
 
 
@@ -1395,10 +1461,11 @@ func _camadas_certas() -> Array:
 
 func _params_celuloide(nivel: String) -> Dictionary:
 	var cam := _camadas_certas()
-	var correta := randf() < 0.25
+	# Fácil: 1 erro (e a contagem dá a dica); normal: 2; difícil: 3.
+	var correta := nivel != "facil" and randf() < 0.2
 	if not correta:
 		var erros := _embaralhar(["cenario_folha", "personagem_base", "sem_cenario_base", "falta_personagem"])
-		for e in erros.slice(0, 3 if nivel == "dificil" else 2):
+		for e in erros.slice(0, {"facil": 1, "medio": 2}.get(nivel, 3)):
 			match e:
 				"cenario_folha":
 					for k in [1, 2, 3, 4]:
@@ -1433,27 +1500,35 @@ func _pedidos_keyframe() -> Array:
 					{"rotulo": "Quadrado azul", "x": 0.5, "rot": 0.0, "cor": azul, "forma": 1.0},
 					{"rotulo": "Círculo vermelho", "x": 0.5, "rot": 0.0, "cor": verm, "forma": 0.0}],
 		 "certo": {"k1": 0, "k9": 0, "curva": "reta"},
+		 "quadros": 17,
 		 "explica": "Morphing transforma uma imagem em outra por interpolação. E mudar de cor também é animação, mesmo sem movimento."}
 	]
 
 
-func _params_keyframe(_nivel: String) -> Dictionary:
+## Fácil: 1 pedido com no máximo 1 campo errado; normal: 2 pedidos; difícil: 2 pedidos e até 2 campos errados.
+func _params_keyframe(nivel: String) -> Dictionary:
 	var lista := _pedidos_keyframe()
+	if nivel == "facil":
+		lista = [lista.pick_random()]
 	for p in lista:
 		var eq: Dictionary = p["certo"].duplicate()
 		if randf() < 0.75:
-			match ["k1", "k9", "curva"].pick_random():
-				"k1":
-					eq["k1"] = randi_range(1, 2)
-				"k9":
-					eq["k9"] = randi_range(1, 2)
-				_:
-					eq["curva"] = "reta" if eq["curva"] == "suave" else "suave"
+			var campos := _embaralhar(["k1", "k9", "curva"])
+			var qtd := 2 if nivel == "dificil" and randf() < 0.5 else 1
+			for campo in campos.slice(0, qtd):
+				match campo:
+					"k1":
+						eq["k1"] = randi_range(1, 2)
+					"k9":
+						eq["k9"] = randi_range(1, 2)
+					_:
+						eq["curva"] = "reta" if eq["curva"] == "suave" else "suave"
 		p["equipe"] = eq
 	return {"pedidos": lista}
 
 
-func _params_pedidos(lista: String) -> Dictionary:
+## Fácil: 3 clientes; normal: 4; difícil: todos (5).
+func _params_pedidos(lista: String, nivel: String = "dificil") -> Dictionary:
 	var dados: Array = Dados.PEDIDOS[lista]
 	var idx: Array = []
 	var opcoes := {}
@@ -1461,7 +1536,8 @@ func _params_pedidos(lista: String) -> Dictionary:
 		idx.append(k)
 		var d: Dictionary = dados[k]
 		opcoes[str(k)] = _embaralhar(d["etapas"] if d.get("tipo", "") == "ordem" else d["opcoes"])
-	return {"lista": lista, "itens": _embaralhar(idx), "opcoes": opcoes}
+	var qtd: int = mini(dados.size(), {"facil": 3, "medio": 4}.get(nivel, dados.size()))
+	return {"lista": lista, "itens": _embaralhar(idx).slice(0, qtd), "opcoes": opcoes}
 
 
 func _criar_cartao(tipo: String, nivel: String) -> Dictionary:
@@ -1474,8 +1550,8 @@ func _criar_cartao(tipo: String, nivel: String) -> Dictionary:
 		"orcamento": params = _params_orcamento(nivel)
 		"celuloide": params = _params_celuloide(nivel)
 		"keyframe": params = _params_keyframe(nivel)
-		"pedidos_tecnicas": params = _params_pedidos("tecnicas")
-		_: params = _params_pedidos("computador")
+		"pedidos_tecnicas": params = _params_pedidos("tecnicas", nivel)
+		_: params = _params_pedidos("computador", nivel)
 	var c := {"id": proximo_id, "tipo": tipo, "nivel": nivel, "params": params, "status": "afazer", "acertou": null, "dicas": 0}
 	proximo_id += 1
 	return c
@@ -1493,7 +1569,10 @@ func _gerar_cartoes(d: int) -> Array:
 			t = ["revisar_sm", "revisar_fps"].pick_random()
 		if not tipos_vistos.has(t):
 			tipos_vistos.append(t)
-		lista.append(_criar_cartao(t, niveis[mini(k, niveis.size() - 1)]))
+		var nv: String = niveis[mini(k, niveis.size() - 1)]
+		var ordem_niveis := ["facil", "medio", "dificil"]
+		nv = ordem_niveis[clampi(ordem_niveis.find(nv) + dificuldade, 0, 2)]
+		lista.append(_criar_cartao(t, nv))
 	return lista
 
 
@@ -1505,7 +1584,7 @@ func _texto_cartao(c: Dictionary) -> String:
 		"ajustar_fps": return "pedido técnico" if p["tecnico"] else "pedido: %d fps" % p["pedido"]
 		"revisar_fps": return "Entrega " + str(p["entrega"])
 		"orcamento": return "%d pedidos" % p["itens"].size()
-		"keyframe": return "%d pedidos" % p["pedidos"].size()
+		"keyframe": return "1 pedido" if p["pedidos"].size() == 1 else "%d pedidos" % p["pedidos"].size()
 		"pedidos_tecnicas", "pedidos_computador": return "%d clientes" % p["itens"].size()
 	return ""
 
@@ -2113,7 +2192,7 @@ func _carimbo(tipo: String, pos: Vector2) -> void:
 	_sfx("sfx_carimbo")
 
 
-## Miniatura de quadro. Índice >= 100 = a foto tirada com a câmera mexida (torta e deslocada).
+## Miniatura de quadro. Índice >= 100 = foto estragada (o defeito é idx / 100; ver DEFEITOS).
 func _miniatura(pai: Control, pos: Vector2, tam: Vector2, idx: int, borda: Color = Color(0, 0, 0, 0)) -> Panel:
 	var m := _painel(pai, pos, tam, Color.BLACK, 6, borda)
 	m.clip_contents = true
@@ -2123,11 +2202,7 @@ func _miniatura(pai: Control, pos: Vector2, tam: Vector2, idx: int, borda: Color
 	im.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	im.size = tam
 	im.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	if idx >= 100:
-		im.pivot_offset = tam / 2.0
-		im.rotation = deg_to_rad(9)
-		im.scale = Vector2(1.25, 1.25)
-		im.position = Vector2(tam.x * 0.08, -tam.y * 0.06)
+	_aplicar_defeito(im, idx, tam)
 	m.add_child(im)
 	m.move_child(im, 0)
 	return m
@@ -2141,44 +2216,99 @@ func _pct(res: Array) -> int:
 
 # ---------------------------------------------------------------- QuadroShop: montar stop motion
 
+## Fotos estragadas misturadas às boas: índice da foto + 100 × tipo do defeito.
+const DEFEITOS := {
+	1: {"nome": "com a câmera mexida", "erro": "foi tirada com a câmera mexida: a cena inteira treme. No stop motion a câmera fica parada."},
+	2: {"nome": "com as cores invertidas", "erro": "está com as cores invertidas (negativo): esse quadro pisca diferente dos outros."},
+	3: {"nome": "espelhada", "erro": "está espelhada: os dados pulam para o outro lado e voltam."},
+	4: {"nome": "de cabeça para baixo", "erro": "está de cabeça para baixo: a cena vira e desvira."}
+}
+## Defeitos por nível: os do fácil se veem de longe; no difícil são dois, um deles sutil.
+const DEFEITOS_NIVEL := {"facil": [[2], [4]], "medio": [[3], [1]], "dificil": [[1, 3], [1, 2], [1, 4]]}
+var _shader_negativo: Shader
+
+
+## Aplica o defeito da foto (índice >= 100) num TextureRect de tamanho tam; índice < 100 = foto boa.
+func _aplicar_defeito(im: TextureRect, idx: int, tam: Vector2) -> void:
+	im.pivot_offset = tam / 2.0
+	im.rotation = 0.0
+	im.scale = Vector2.ONE
+	im.position = Vector2.ZERO
+	im.flip_h = false
+	im.flip_v = false
+	im.material = null
+	match idx / 100:
+		1:
+			im.rotation = deg_to_rad(9)
+			im.scale = Vector2(1.25, 1.25)
+			im.position = Vector2(tam.x * 0.08, -tam.y * 0.06)
+		2:
+			if _shader_negativo == null:
+				_shader_negativo = Shader.new()
+				_shader_negativo.code = "shader_type canvas_item;\nvoid fragment() {\n\tvec4 c = texture(TEXTURE, UV);\n\tCOLOR = vec4(vec3(1.0) - c.rgb, c.a);\n}\n"
+			var m := ShaderMaterial.new()
+			m.shader = _shader_negativo
+			im.material = m
+		3:
+			im.flip_h = true
+		4:
+			im.flip_v = true
+
+
 func _tarefa_montar(c: Dictionary) -> void:
 	var ordem: Array = c["params"]["indices"].duplicate()
 	var n := ordem.size()
 	if not c.has("progresso"):
-		var tremida: int = int(ordem[randi_range(1, n - 2)]) + 100
-		c["progresso"] = {"seq": [], "mistura": _embaralhar(ordem + [tremida])}
+		var defeitos: Array = c["params"].get("defeitos", [1])
+		var bases := _embaralhar(range(1, n - 1)).slice(0, defeitos.size())
+		var estragadas: Array = []
+		for k in range(defeitos.size()):
+			estragadas.append(int(ordem[bases[k]]) + 100 * int(defeitos[k]))
+		c["progresso"] = {"seq": [], "mistura": _embaralhar(ordem + estragadas)}
 	var st: Dictionary = c["progresso"]
-	var ui := {"concluir": null, "lote": null, "meta": null, "selo": null, "confirmar": null}
+	# Linha do tempo com casas fixas (-1 = vazia), como no termo.ooo: dá para pular uma casa e voltar.
+	var seq: Array = st["seq"]
+	while seq.size() < n:
+		seq.append(-1)
+	if not st.has("sel"):
+		st["sel"] = seq.find(-1)
+	if not st.has("hist"):
+		st["hist"] = []
+	# ui["redesenhar"] fica num dicionário: as funções criadas antes dela a enxergam (variável local seria copiada vazia).
+	var ui := {"concluir": null, "lote": null, "meta": null, "selo": null, "confirmar": null, "marcar": -1, "redesenhar": Callable()}
 	_nova_tela("montar", "liso")
 	_faixa_app("QuadroShop", "Montar stop motion · %d quadros" % n, "◀ Área de trabalho", _tela_computador)
 	var b := _painel_quadrinho(c)
 	var mistura: Array = st["mistura"]
+	var cheias := func() -> int:
+		return seq.filter(func(v): return int(v) >= 0).size()
 	var atualizar_lote := func(resultado: Array) -> void:
 		if ui["lote"] != null:
 			ui["lote"].queue_free()
-		var seq: Array = st["seq"]
 		var est: Array = []
 		for k in range(n):
 			if not resultado.is_empty():
 				est.append(resultado[k])
-			elif k < seq.size():
+			elif int(seq[k]) >= 0:
 				est.append("preenchido")
-			elif k == seq.size():
+			elif k == int(st["sel"]):
 				est.append("atual")
 			else:
 				est.append("pendente")
 		ui["lote"] = _barra_lote(tela, Vector2(24, 666), est, 30.0, 8.0)
-	_rotulo(tela, "Linha do tempo: clique nas fotos abaixo na ordem do movimento.", Vector2(24, 64), 820, 16, C_FRACO)
+	var slot_w := (820.0 - 6.0 * (n - 1)) / float(n)
+	var slot_h := clampf(slot_w * 0.5625, 40.0, 76.0)
+	_rotulo(tela, "Clique numa casa para escolher, numa foto da linha para tirar; arraste para trocar de lugar.", Vector2(24, 60), 820, 16, C_FRACO)
 	var linha := Control.new()
 	linha.name = "Linha"
-	linha.position = Vector2(24, 90)
-	linha.size = Vector2(820, 56)
+	linha.position = Vector2(24, 88)
+	linha.size = Vector2(820, slot_h)
 	linha.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tela.add_child(linha)
-	var linhas_pilha := int(ceil((n + 1) / 4.0))
+	var linhas_pilha := int(ceil(mistura.size() / 4.0))
 	var pilha := Control.new()
 	pilha.name = "Pilha"
-	pilha.position = Vector2(24, 158)
+	pilha.position = Vector2(24, 88 + slot_h + 16)
 	pilha.size = Vector2(818, linhas_pilha * 119 - 8)
 	pilha.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	tela.add_child(pilha)
@@ -2188,61 +2318,153 @@ func _tarefa_montar(c: Dictionary) -> void:
 	tela.add_child(preview)
 	_painel(preview, Vector2.ZERO, Vector2(TW, 200), Color.BLACK, 10)
 	var miniaturas := {}
-	var slot_w := (820.0 - 6.0 * (n - 1)) / float(n)
 
-	var desenhar_linha := func(marcar: int) -> void:
+	# Ações na linha do tempo (todas chamam redesenhar no fim).
+	var proxima_vazia := func(de: int) -> int:
+		for d in range(n):
+			var k := (de + d) % n
+			if int(seq[k]) < 0:
+				return k
+		return -1
+	var tirar := func(k: int) -> void:
+		seq[k] = -1
+		st["sel"] = k
+	var colocar := func(idx: int, k: int) -> void:
+		if seq.has(idx):
+			# Já está na linha: muda de lugar, empurrando as outras.
+			var de := seq.find(idx)
+			seq.remove_at(de)
+			seq.insert(k, idx)
+		elif int(seq[k]) < 0:
+			seq[k] = idx
+		else:
+			# Casa ocupada: abre espaço empurrando até a casa vazia mais próxima.
+			var vazia := seq.find(-1, k)
+			if vazia < 0:
+				vazia = seq.rfind(-1, k)
+			if vazia >= 0:
+				seq.remove_at(vazia)
+				seq.insert(k, idx)
+			else:
+				seq[k] = idx
+		st["hist"].append(idx)
+		st["sel"] = proxima_vazia.call(k)
+	var mover := func(de: int, para: int) -> void:
+		var v = seq[de]
+		seq.remove_at(de)
+		seq.insert(para, v)
+
+	var preview_arraste := func(idx: int) -> Control:
+		var pv := TextureRect.new()
+		pv.texture = _quadro_tex(idx)
+		pv.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		pv.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		pv.size = Vector2(120, 68)
+		_aplicar_defeito(pv, idx, pv.size)
+		pv.modulate.a = 0.85
+		return pv
+
+	var desenhar_linha := func() -> void:
 		for x in linha.get_children():
 			x.queue_free()
-		var seq: Array = st["seq"]
 		for k in range(n):
-			if k < seq.size():
-				_miniatura(linha, Vector2(k * (slot_w + 6), 0), Vector2(slot_w, 56), seq[k], C_ERRO if k == marcar else Color(0, 0, 0, 0))
+			var kk := k
+			var v: int = int(seq[k])
+			var borda := C_DESTAQUE if k == int(st["sel"]) else Color(0, 0, 0, 0)
+			if k == int(ui["marcar"]):
+				borda = C_ERRO
+			var s: Panel
+			if v >= 0:
+				s = _miniatura(linha, Vector2(k * (slot_w + 6), 0), Vector2(slot_w, slot_h), v, borda)
 			else:
-				var s := _painel(linha, Vector2(k * (slot_w + 6), 0), Vector2(slot_w, 56), C_CARTAO_CLARO, 8)
-				_rotulo(s, str(k + 1), Vector2(0, 16), slot_w, 16, C_FRACO, true)
+				s = _painel(linha, Vector2(k * (slot_w + 6), 0), Vector2(slot_w, slot_h), C_CARTAO_CLARO, 8, borda)
+				_rotulo(s, str(k + 1), Vector2(0, slot_h / 2.0 - 10.0), slot_w, 16, C_FRACO, true)
+			var bt := _botao_invisivel(s, Vector2(slot_w, slot_h), func() -> void:
+				_sfx("sfx_clique")
+				if int(seq[kk]) >= 0:
+					tirar.call(kk)
+				else:
+					st["sel"] = kk
+				ui["redesenhar"].call())
+			bt.set_meta("linha_idx", k)
+			var arrastar := func(_p: Vector2) -> Variant:
+				if int(seq[kk]) < 0:
+					return null
+				bt.set_drag_preview(preview_arraste.call(int(seq[kk])))
+				return {"de": "linha", "k": kk}
+			var aceita := func(_p: Vector2, dado: Variant) -> bool:
+				return dado is Dictionary and dado.has("de")
+			var soltar := func(_p: Vector2, dado: Variant) -> void:
+				if dado["de"] == "linha":
+					mover.call(int(dado["k"]), kk)
+				else:
+					colocar.call(int(dado["idx"]), kk)
+				_sfx("sfx_clique")
+				ui["redesenhar"].call()
+			bt.set_drag_forwarding(arrastar, aceita, soltar)
+
+	ui["redesenhar"] = func() -> void:
+		ui["marcar"] = -1
+		desenhar_linha.call()
+		for idx in miniaturas.keys():
+			miniaturas[idx].modulate.a = 0.2 if seq.has(idx) else 1.0
+		atualizar_lote.call([])
 
 	for k in range(mistura.size()):
 		var idx: int = mistura[k]
 		var m := _miniatura(pilha, Vector2((k % 4) * 206, (k / 4) * 119), Vector2(198, 111), idx)
 		m.pivot_offset = Vector2(99, 55)
-		if st["seq"].has(idx):
-			m.modulate.a = 0.2
 		miniaturas[idx] = m
 		var bt := _botao_invisivel(m, Vector2(198, 111), func() -> void:
-			var seq: Array = st["seq"]
-			if seq.size() >= n or m.modulate.a < 0.5:
+			if seq.has(idx):
 				return
-			seq.append(idx)
-			m.modulate.a = 0.2
+			var alvo := int(st["sel"])
+			if alvo < 0:
+				alvo = proxima_vazia.call(0)
+			if alvo < 0:
+				_falar(b, "A linha está cheia. Clique numa foto da linha para tirar ou arraste para trocar de lugar.", "confuso")
+				return
+			colocar.call(idx, alvo)
 			_sfx("sfx_clique")
-			desenhar_linha.call(-1)
-			atualizar_lote.call([]))
+			ui["redesenhar"].call())
 		bt.set_meta("quadro_idx", idx)
 		bt.mouse_entered.connect(func() -> void: _crescer(m, 1.05))
 		bt.mouse_exited.connect(func() -> void: _crescer(m, 1.0))
+		var arrastar_p := func(_p: Vector2) -> Variant:
+			if seq.has(idx):
+				return null
+			bt.set_drag_preview(preview_arraste.call(idx))
+			return {"de": "pilha", "idx": idx}
+		var aceita_p := func(_p: Vector2, dado: Variant) -> bool:
+			return dado is Dictionary and dado.get("de", "") == "linha"
+		var soltar_p := func(_p: Vector2, dado: Variant) -> void:
+			# Foto da linha solta de volta na pilha: sai da linha.
+			tirar.call(int(dado["k"]))
+			ui["redesenhar"].call()
+		bt.set_drag_forwarding(arrastar_p, aceita_p, soltar_p)
 
 	var desfazer := func() -> void:
-		var seq: Array = st["seq"]
-		if seq.is_empty():
-			return
-		miniaturas[seq.pop_back()].modulate.a = 1.0
-		desenhar_linha.call(-1)
-		atualizar_lote.call([])
+		var hist: Array = st["hist"]
+		while not hist.is_empty():
+			var ult: int = hist.pop_back()
+			var k := seq.find(ult)
+			if k >= 0:
+				tirar.call(k)
+				break
+		ui["redesenhar"].call()
 
 	# Testar e Parar só tocam a animação. Quem registra a resposta é o "Confirmar resposta".
 	var testar := func() -> void:
 		for x in preview.get_children():
 			x.queue_free()
-		var seq: Array = st["seq"]
-		if seq.size() < n:
-			_falar(b, "Ainda faltam quadros na linha do tempo: %d." % (n - seq.size()), "confuso")
+		if cheias.call() < n:
+			_falar(b, "Ainda faltam quadros na linha do tempo: %d." % (n - cheias.call()), "confuso")
 			return
 		_player(preview, Vector2.ZERO, Vector2(TW, 200), seq.duplicate(), 8)
 
 	var confirmar := func() -> void:
-		var seq: Array = st["seq"]
-		if seq.size() < n:
-			_falar(b, "Complete a linha do tempo antes de confirmar: faltam %d quadros." % (n - seq.size()), "confuso")
+		if cheias.call() < n:
+			_falar(b, "Complete a linha do tempo antes de confirmar: faltam %d quadros." % (n - cheias.call()), "confuso")
 			return
 		_fim_tutorial(c, b)
 		testar.call()
@@ -2261,12 +2483,14 @@ func _tarefa_montar(c: Dictionary) -> void:
 			ui["selo"].queue_free()
 			ui["selo"] = null
 		var certo: bool = seq == ordem
+		var estragadas: Array = mistura.filter(func(v): return int(v) >= 100)
 		if certo:
 			if primeira:
 				_registrar(c, true)
 			_sfx("sfx_acerto")
+			var fora := " e ".join(estragadas.map(func(v): return "a foto " + str(DEFEITOS[int(v) / 100]["nome"])))
 			if c["acertou"] == true:
-				_falar(b, str(Dados.FALAS["acerto"]["texto"]) + " Sequência perfeita, e você deixou de fora a foto com a câmera mexida.", "feliz", Dados.FALAS["acerto"]["audio"])
+				_falar(b, str(Dados.FALAS["acerto"]["texto"]) + " Sequência perfeita, e você deixou de fora " + fora + ".", "feliz", Dados.FALAS["acerto"]["audio"])
 				ui["selo"] = _selo("100%", Vector2(1090, 76))
 			else:
 				_falar(b, "Agora sim, sequência certa. Mas a primeira resposta já foi registrada como erro.", "feliz")
@@ -2278,9 +2502,10 @@ func _tarefa_montar(c: Dictionary) -> void:
 			while errado < n and seq[errado] == ordem[errado]:
 				errado += 1
 			_sfx("sfx_erro")
-			desenhar_linha.call(errado)
+			ui["marcar"] = errado
+			desenhar_linha.call()
 			if int(seq[errado]) >= 100:
-				_falar(b, _erro_texto() + " A foto da posição %d foi tirada com a câmera mexida: a cena inteira treme. No stop motion a câmera fica parada. O erro foi registrado; corrija e confirme de novo para ver o certo." % (errado + 1), "confuso", Dados.FALAS["erro"]["audio"])
+				_falar(b, _erro_texto() + " A foto da posição %d %s O erro foi registrado; corrija e confirme de novo para ver o certo." % [errado + 1, DEFEITOS[int(seq[errado]) / 100]["erro"]], "confuso", Dados.FALAS["erro"]["audio"])
 			else:
 				_falar(b, _erro_texto() + " A animação dá um pulo: o quadro da posição %d está fora de ordem. O erro foi registrado; corrija e confirme de novo para ver o certo." % (errado + 1), "confuso", Dados.FALAS["erro"]["audio"])
 		# Botões depois da resposta: certo = só Concluir; errado = Confirmar de novo + Concluir.
@@ -2295,18 +2520,20 @@ func _tarefa_montar(c: Dictionary) -> void:
 			bc.size = Vector2(190, 44)
 			ui["concluir"] = _concluir_botao(c, Vector2(TX + 202, 378), 190, 44.0)
 
-	desenhar_linha.call(-1)
-	atualizar_lote.call([])
+	ui["redesenhar"].call()
 	_botao(tela, "Desfazer", Vector2(TX, 276), Vector2(190, 44), desfazer)
 	_botao(tela, "Limpar", Vector2(TX + 202, 276), Vector2(190, 44), func() -> void:
-		while not st["seq"].is_empty():
-			desfazer.call())
+		for k in range(n):
+			seq[k] = -1
+		st["sel"] = 0
+		st["hist"] = []
+		ui["redesenhar"].call())
 	_botao(tela, "Testar animação", Vector2(TX, 328), Vector2(250, 46), testar, "principal")
 	_botao(tela, "Parar", Vector2(TX + 262, 328), Vector2(130, 46), func() -> void:
 		for x in preview.get_children():
 			_parar_player(x))
 	ui["confirmar"] = _botao(tela, "Confirmar resposta", Vector2(TX, 378), Vector2(TW, 44), confirmar, "verde")
-	_iniciar_tutorial(c, b, "As fotos estão embaralhadas. Monte a sequência na linha de cima e deixe de fora a foto com a câmera mexida." if st["seq"].is_empty() else "Continuando de onde você parou.")
+	_iniciar_tutorial(c, b, "As fotos estão embaralhadas. Monte a sequência na linha de cima e deixe de fora as fotos estragadas. Clique numa foto da linha para tirar; arraste para mudar de lugar." if cheias.call() == 0 else "Continuando de onde você parou.")
 
 
 # ---------------------------------------------------------------- QuadroShop: corrigir entrega de stop motion
@@ -2598,7 +2825,7 @@ func _tarefa_orcamento(c: Dictionary) -> void:
 			estados.append("certo" if st["res"][k] else "errado")
 		else:
 			estados.append("atual" if k == i else "pendente")
-	_barra_lote(tela, Vector2(24, 406), estados)
+	var lote_orc := _barra_lote(tela, Vector2(24, 406), estados)
 	var it: Dictionary = itens[mini(i, itens.size() - 1)]
 	var carta := _painel(tela, Vector2(24, 66), Vector2(820, 196), C_PAPEL, 12, Color("c9b892"))
 	carta.name = "Carta"
@@ -2632,6 +2859,12 @@ func _tarefa_orcamento(c: Dictionary) -> void:
 				_estilizar_botao(x, "certo")
 			elif x.get_meta("opcao") == st["escolha"]:
 				_estilizar_botao(x, "errado")
+		var ok_o: bool = st["res"][mini(i, st["res"].size() - 1)]
+		var est_orc: Array = estados.duplicate()
+		est_orc[mini(i, est_orc.size() - 1)] = "certo" if ok_o else "errado"
+		lote_orc.queue_free()
+		_barra_lote(tela, Vector2(24, 406), est_orc)
+		_veredito(tela, Vector2(24, 452), 820, ok_o, "" if ok_o else str(it["certa"]))
 		if i + 1 < itens.size():
 			_botao(tela, "Próximo pedido >", Vector2(TX, 206), Vector2(TW, 60), func() -> void:
 				st["i"] = i + 1
@@ -2646,7 +2879,7 @@ func _tarefa_orcamento(c: Dictionary) -> void:
 			_meta_qualidade(tela, META_POS, pct, TW)
 			if ok:
 				_sfx("sfx_acerto")
-				_selo("CORRIGIDO!" if int(st["corrigiu"]) > 0 else "100%", Vector2(620, 530))
+				_selo("CORRIGIDO!" if int(st["corrigiu"]) > 0 else "100%", Vector2(640, 580))
 			_concluir_botao(c, Vector2(TX, 206), TW)
 
 	var confirmar := func() -> void:
@@ -2694,7 +2927,20 @@ func _tarefa_celuloide(c: Dictionary) -> void:
 	tela.add_child(cena)
 	var cont := _painel(tela, Vector2(556, 66), Vector2(288, 300), C_CARTAO, 12)
 	cont.name = "Contagem"
-	var lbl := _rotulo(cont, "", Vector2(16, 14), 256, 17)
+	var facil: bool = c.get("nivel", "") == "facil"
+	var lbl := _rotulo(cont, "", Vector2(16, 10), 256, 16)
+	_rotulo(cont, "Quadro a quadro:", Vector2(16, 102), 256, 16, C_FRACO)
+	# Tira com os 4 quadros parados: dá para comparar um com o outro sem tocar.
+	var minis: Array = []
+	for q in range(4):
+		var m := CenaCel.new()
+		m.fixo = q
+		m.position = Vector2(16 + (q % 2) * 134, 128 + floori(q / 2.0) * 78)
+		m.size = Vector2(124, 72)
+		m.camadas = st["camadas"]
+		m.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cont.add_child(m)
+		minis.append(m)
 	var atualizar := func() -> void:
 		var cen := 0
 		var per := 0
@@ -2703,9 +2949,14 @@ func _tarefa_celuloide(c: Dictionary) -> void:
 				cen += 1
 			if st["camadas"][k]["p"]:
 				per += 1
-		lbl.text = "Desenhos feitos à mão\n\nCenário: %d\n(o certo é 1, só na Base)\n\nPersonagem: %d\n(o certo é 4, um por folha)" % [cen, per]
+		lbl.text = "Cenário desenhado: %d vez(es)\nPersonagem desenhado: %d vez(es)" % [cen, per]
+		if facil:
+			lbl.text += "\n(o certo: cenário 1, personagem 4)"
 		cena.camadas = st["camadas"]
 		cena.queue_redraw()
+		for m in minis:
+			m.camadas = st["camadas"]
+			m.queue_redraw()
 	var tab := Control.new()
 	tab.name = "Camadas"
 	tab.position = Vector2(24, 378)
@@ -2726,10 +2977,11 @@ func _tarefa_celuloide(c: Dictionary) -> void:
 			bt.set_meta("cel", "%d:%s" % [r, campo])
 			var pintar := func() -> void:
 				var on: bool = st["camadas"][rr][cc]
-				bt.text = ("Cenário" if cc == "c" else "Personagem") + (": sim" if on else ": não")
-				_estilizar_botao(bt, "verde" if on else "normal")
+				bt.text = "Desenhado" if on else "Vazio"
+				_estilizar_botao(bt, "normal" if on else "discreto", on)
 			pintar.call()
 			ui["botoes"].append(bt)
+			ui["cel_" + str(r) + cc] = bt
 			bt.pressed.connect(func() -> void:
 				st["camadas"][rr][cc] = not st["camadas"][rr][cc]
 				st["modificado"] = true
@@ -2747,8 +2999,15 @@ func _tarefa_celuloide(c: Dictionary) -> void:
 		var iguais := 0
 		for k in range(5):
 			for campo in ["c", "p"]:
-				if st["camadas"][k][campo] == certas[k][campo]:
+				var x: Button = ui["cel_" + str(k) + campo]
+				var on: bool = st["camadas"][k][campo]
+				if on == certas[k][campo]:
 					iguais += 1
+					_estilizar_botao(x, "certo")
+					x.text = ("Desenhado" if on else "Vazio") + " ✓"
+				else:
+					_estilizar_botao(x, "errado")
+					x.text = ("Desenhado" if on else "Vazio") + " ✗"
 		var ok := iguais == 10
 		_registrar(c, ok)
 		cena.tocar(true)
@@ -2760,7 +3019,7 @@ func _tarefa_celuloide(c: Dictionary) -> void:
 			_selo("CORRIGIDO!" if corrigiu else "100%", Vector2(600, 290))
 		else:
 			_sfx("sfx_erro")
-			_falar(b, _erro_texto() + " O certo é o cenário desenhado uma vez, na Base, e o personagem em cada folha de celuloide: só o que muda é redesenhado.", "confuso", Dados.FALAS["erro"]["audio"])
+			_falar(b, _erro_texto() + " As casas em vermelho estavam erradas. O certo é o cenário desenhado uma vez, na Base, e o personagem em cada folha de celuloide: só o que muda é redesenhado.", "confuso", Dados.FALAS["erro"]["audio"])
 		_meta_qualidade(tela, META_POS, roundi(10.0 * iguais), TW)
 		_concluir_botao(c, Vector2(TX, 132), TW, 64.0), "verde"))
 	_iniciar_tutorial(c, b, "Confira as camadas da entrega: cenário só na Base, personagem em cada folha. Corrija e aprove.")
@@ -2792,10 +3051,12 @@ func _tarefa_keyframe(c: Dictionary) -> void:
 	var b := _painel_quadrinho(c)
 	var lp := _rotulo(tela, "Pedido: " + str(ped["texto"]), Vector2(24, 62), 820, 17, C_DESTAQUE)
 	lp.name = "Pedido"
+	var nq: int = int(ped.get("quadros", 9))
 	var cena := CenaInterp.new()
 	cena.name = "Cena"
 	cena.position = Vector2(24, 132)
 	cena.size = Vector2(820, 232)
+	cena.n = nq
 	tela.add_child(cena)
 	var linha := Control.new()
 	linha.position = Vector2(24, 372)
@@ -2809,13 +3070,19 @@ func _tarefa_keyframe(c: Dictionary) -> void:
 		cena.curva = st["curva"]
 		cena.gerado = st["gerado"]
 		cena.queue_redraw()
+		if ui.has("testar"):
+			ui["testar"].disabled = not st["gerado"]
 		for x in linha.get_children():
 			x.queue_free()
-		for k in range(9):
-			var chave := k == 0 or k == 8
+		var sw := (820.0 - 6.0 * (nq - 1)) / float(nq)
+		for k in range(nq):
+			var chave := k == 0 or k == nq - 1
 			var cor := C_DESTAQUE if chave else (C_OK if st["gerado"] else C_CARTAO_CLARO)
-			var s := _painel(linha, Vector2(k * 92, 0), Vector2(86, 40), cor, 6)
-			_com_fonte(_rotulo(s, ("CHAVE %d" % (k + 1)) if chave else str(k + 1), Vector2(0, 9), 86, 15, C_TINTA if chave or st["gerado"] else C_FRACO, true), "mono")
+			var s := _painel(linha, Vector2(k * (sw + 6), 0), Vector2(sw, 40), cor, 6)
+			var txt := str(k + 1)
+			if chave:
+				txt = ("CHAVE %d" % (k + 1)) if sw >= 80 else ("C%d" % (k + 1))
+			_com_fonte(_rotulo(s, txt, Vector2(0, 9), sw, 15, C_TINTA if chave or st["gerado"] else C_FRACO, true), "mono")
 	var chaves := Control.new()
 	chaves.name = "Chaves"
 	chaves.position = Vector2(24, 422)
@@ -2831,7 +3098,7 @@ func _tarefa_keyframe(c: Dictionary) -> void:
 			_estilizar_botao(x, "normal", x.get_meta("curva") == st["curva"])
 	for g in ["k1", "k9"]:
 		var y := 0.0 if g == "k1" else 60.0
-		_rotulo(chaves, "Chave 1 (início):" if g == "k1" else "Chave 9 (fim):", Vector2(0, y + 14), 160, 16)
+		_rotulo(chaves, "Chave 1 (início):" if g == "k1" else "Chave %d (fim):" % nq, Vector2(0, y + 14), 160, 16)
 		var poses: Array = ped["poses1"] if g == "k1" else ped["poses9"]
 		for k in range(poses.size()):
 			var gg: String = g
@@ -2846,7 +3113,7 @@ func _tarefa_keyframe(c: Dictionary) -> void:
 				st["gerado"] = false
 				pintar.call()
 				aplicar.call())
-	_rotulo(tela, "Você define 2 quadros-chave; o computador gera os 7 intermediários. Quadro a quadro, seriam 9 desenhos.", Vector2(24, 548), 820, 16, C_FRACO)
+	_rotulo(tela, "Você define 2 quadros-chave; o computador gera os %d intermediários. Quadro a quadro, seriam %d desenhos." % [nq - 2, nq], Vector2(24, 548), 820, 16, C_FRACO)
 	var estados: Array = []
 	for k in range(pedidos.size()):
 		if k < st["res"].size():
@@ -2869,7 +3136,8 @@ func _tarefa_keyframe(c: Dictionary) -> void:
 		st["gerado"] = true
 		aplicar.call()
 		cena.tocar()))
-	ui["botoes"].append(_botao(tela, "Testar", Vector2(TX, 188), Vector2(250, 52), func() -> void: cena.tocar(), "principal"))
+	ui["testar"] = _botao(tela, "Testar", Vector2(TX, 188), Vector2(250, 52), func() -> void: cena.tocar(), "principal")
+	ui["botoes"].append(ui["testar"])
 	ui["botoes"].append(_botao(tela, "Parar", Vector2(TX + 262, 188), Vector2(130, 52), func() -> void: cena.parar()))
 
 	var depois := func() -> void:
@@ -2892,14 +3160,14 @@ func _tarefa_keyframe(c: Dictionary) -> void:
 
 	ui["botoes"].append(_botao(tela, "APROVAR", Vector2(TX, 248), Vector2(TW, 64), func() -> void:
 		if not st["gerado"]:
-			_falar(b, "Faltam os quadros intermediários: clique em Gerar intermediários antes de aprovar. Teste para ver os quadros vazios.", "confuso")
+			_falar(b, "Antes de aprovar, clique em Gerar intermediários e teste a animação.", "confuso")
 			return
 		var certo: Dictionary = ped["certo"]
 		var erros: Array = []
 		if int(st["k1"]) != int(certo["k1"]):
 			erros.append("a Chave 1 não bate com o início do pedido")
 		if int(st["k9"]) != int(certo["k9"]):
-			erros.append("a Chave 9 não bate com o fim do pedido")
+			erros.append("a chave final não bate com o fim do pedido")
 		if st["curva"] != certo["curva"]:
 			erros.append("o caminho devia ser " + ("a curva suave (acelera e freia)" if certo["curva"] == "suave" else "a reta (ritmo constante)"))
 		var ok := erros.is_empty()
@@ -2953,7 +3221,7 @@ func _tarefa_pedidos(c: Dictionary) -> void:
 			estados.append("certo" if st["res"][k] else "errado")
 		else:
 			estados.append("atual" if k == i else "pendente")
-	_barra_lote(tela, Vector2(24, 380), estados)
+	var lote_ped := _barra_lote(tela, Vector2(24, 380), estados)
 	var area := Control.new()
 	area.name = "Carimbos"
 	area.position = Vector2(24, 436)
@@ -2969,9 +3237,25 @@ func _tarefa_pedidos(c: Dictionary) -> void:
 			x.disabled = true
 		if ui["confirmar"] != null and is_instance_valid(ui["confirmar"]):
 			ui["confirmar"].queue_free()
-		var marca := _painel(carta, Vector2(500, 214), Vector2(300, 66), Color(0, 0, 0, 0), 10, C_OK if st["res"][i] else C_ERRO)
+		var ok_i: bool = st["res"][i]
+		# A bolinha do pedido respondido já fica verde ou vermelha.
+		var est_ped: Array = estados.duplicate()
+		est_ped[i] = "certo" if ok_i else "errado"
+		lote_ped.queue_free()
+		_barra_lote(tela, Vector2(24, 380), est_ped)
+		var marca := _painel(carta, Vector2(560, 214), Vector2(236, 66), Color(0, 0, 0, 0), 10, C_OK.darkened(0.3) if ok_i else C_ERRO)
 		marca.rotation = deg_to_rad(-6)
-		_rotulo(marca, ("ACEITO: " if st["res"][i] else "ERRADO: ") + str(st["escolha"]), Vector2(8, 12), 284, 16, C_OK.darkened(0.3) if st["res"][i] else C_ERRO, true)
+		_com_fonte(_rotulo(marca, "ACEITO" if ok_i else "RECUSADO", Vector2(0, 14), 236, 26, C_OK.darkened(0.3) if ok_i else C_ERRO, true), "titulo")
+		# Opções: a certa fica verde; a sua, se errada, vermelha (como no quiz).
+		if not e_ordem:
+			for x in botoes:
+				if x.get_meta("carimbo") == d["certa"]:
+					_estilizar_botao(x, "certo")
+					_etiqueta_opcao(x, "✓ sua resposta" if ok_i else "✓ certa", C_TINTA)
+				elif x.get_meta("carimbo") == st["escolha"]:
+					_estilizar_botao(x, "errado")
+					_etiqueta_opcao(x, "✗ sua resposta", C_TEXTO)
+		_veredito(tela, Vector2(24, 604), 820, ok_i, "" if ok_i else (" → ".join(d["etapas"]) if e_ordem else str(d["certa"])))
 		if i + 1 < itens.size():
 			_botao(tela, "Próximo pedido >", Vector2(TX, 68), Vector2(TW, 60), func() -> void:
 				st["i"] = i + 1
@@ -3457,7 +3741,6 @@ func _quiz_pergunta() -> void:
 	var st := {"lote": _barra_lote(tela, Vector2((W - largura_lote) / 2.0, 76), estados_quiz.call())}
 	var pq := _painel(tela, Vector2(60, 128), Vector2(1160, 156), C_CARTAO)
 	_rotulo(pq, q["p"], Vector2(24, 24), 1112, 28)
-	var fb := _rotulo(tela, "", Vector2(60, 560), 760, 22)
 	var opcoes := _embaralhar([q["certa"]] + q["erradas"])
 	var botoes: Array = []
 	for k in range(opcoes.size()):
@@ -3491,14 +3774,17 @@ func _quiz_pergunta() -> void:
 			if texto == q["certa"]:
 				quiz["acertos"] = int(quiz["acertos"]) + 1
 				quiz["respostas"].append(true)
-				fb.text = "Correto!"
-				fb.add_theme_color_override("font_color", C_OK)
+				_etiqueta_opcao(bt, "✓ sua resposta", C_TINTA)
+				_veredito(tela, Vector2(60, 532), 760, true)
 				_sfx("sfx_acerto")
 			else:
 				_estilizar_botao(bt, "errado")
 				quiz["respostas"].append(false)
-				fb.text = "Resposta certa: " + str(q["certa"])
-				fb.add_theme_color_override("font_color", Color("ff9a9d"))
+				_etiqueta_opcao(bt, "✗ sua resposta", C_TEXTO)
+				for x in botoes:
+					if x.text == q["certa"]:
+						_etiqueta_opcao(x, "✓ certa", C_TINTA)
+				_veredito(tela, Vector2(60, 532), 760, false, str(q["certa"]))
 				_sfx("sfx_erro")
 			st["lote"].queue_free()
 			var est: Array = estados_quiz.call()
@@ -3928,12 +4214,22 @@ func _fazer_cartao(c: Dictionary, acertar: bool) -> void:
 				if not acertar:
 					curva = "reta" if curva == "suave" else "suave"
 				await _clicar_meta("curva", curva)
+				var testar_ligado := false
+				for x in tela.find_children("*", "Button", true, false):
+					if (x as Button).text == "Testar" and not (x as Button).disabled:
+						testar_ligado = true
+				_conferir(not testar_ligado and _achar_botao("Testar") == null, "Testar devia ficar desligado antes de gerar os intermediários")
 				await _clicar("Gerar intermediários", 0.3)
 				if k == 0:
 					await _captura("31_quadros_chave")
 					await _clicar("Parar", 0.1)
 					var cena_k: Node = tela.find_child("Cena", true, false)
 					_conferir(cena_k != null and cena_k.timer.is_stopped(), "o botão Parar não parou a animação dos quadros-chave")
+				elif int(pedidos[k].get("quadros", 9)) > 9:
+					await _esperar(2.6)
+					var cena_m: Node = tela.find_child("Cena", true, false)
+					_conferir(cena_m != null and cena_m.terminou(), "o morph devia tocar uma vez e parar no quadro final")
+					await _captura("31b_morph_fim")
 				await _clicar("APROVAR", 0.3)
 				if k + 1 < pedidos.size():
 					await _clicar("Próximo pedido >", 0.2)
@@ -3963,6 +4259,8 @@ func _fazer_cartao(c: Dictionary, acertar: bool) -> void:
 					await _clicar_meta("carimbo", v2)
 					_conferir(c["progresso"]["res"].size() == k, "o carimbo foi enviado sem confirmar")
 					await _clicar("Confirmar resposta", 0.2)
+					if k == 0:
+						await _captura("32b_pedidos_resposta_" + str(p["lista"]))
 				if k + 1 < itens2.size():
 					await _clicar("Próximo pedido >", 0.1)
 	if acertar:
@@ -4007,6 +4305,16 @@ func _rodar_teste() -> void:
 	await _esperar(0.5)
 	await _captura("01_titulo")
 	_conferir(_achar_botao("Continuar") == null, "sem save não deveria aparecer Continuar")
+	# Seletor de dificuldade: Normal → Difícil → Fácil → Normal.
+	var bt_dif := _achar_botao("Dificuldade")
+	_conferir(bt_dif != null and bt_dif.text == "Dificuldade: Normal", "a tela inicial devia mostrar Dificuldade: Normal")
+	if bt_dif != null:
+		bt_dif.pressed.emit()
+		_conferir(dificuldade == 1 and bt_dif.text == "Dificuldade: Difícil", "o seletor de dificuldade não passou para Difícil")
+		bt_dif.pressed.emit()
+		bt_dif.pressed.emit()
+		_conferir(dificuldade == 0, "o seletor de dificuldade não voltou para Normal")
+	_conferir(_params_pedidos("tecnicas", "facil")["itens"].size() == 3 and _params_orcamento("dificil")["itens"].size() == 5 and _params_keyframe("facil")["pedidos"].size() == 1, "os níveis fácil/difícil não mudaram a quantidade de itens")
 	await _clicar("Novo jogo", 0.6)
 	await _captura("02_dialogo_gerente")
 	await _continuar_dialogos()
@@ -4152,6 +4460,12 @@ func _rodar_teste() -> void:
 			await _captura("22_final_nao_foi")
 	await _clicar("Refazer a avaliação final", 0.3)
 	_conferir(tela_atual == "quiz", "refazer a avaliação não abriu o quiz")
+	# Resposta errada: faixa "Você errou." e a certa marcada em verde.
+	var qe: Dictionary = quiz["lista"][quiz["i"]]
+	await _clicar(qe["erradas"][0], 0.1)
+	await _clicar("Confirmar resposta", 0.15)
+	_conferir(tela.find_child("Veredito", true, false) != null, "quiz sem a faixa de resultado")
+	await _captura("13b_quiz_erro")
 
 	# Atalho de apresentação (simula a tecla P).
 	var ev := InputEventKey.new()

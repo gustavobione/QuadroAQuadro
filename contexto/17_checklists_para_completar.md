@@ -12,7 +12,7 @@ Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Co
 - [x] 21 das 28 falas da Gabriela tocam (resultados de stop motion e FPS ligados). Teste: `falas=21 de 21`. Não usadas: `sequencia_perfeita` e `24fps_mais_suave` (mandam "revisar as entregas", fora do fluxo), `quadro_fora_de_ordem` (diz "N"), `assista_e_carimbe` (não há DEVOLVIDO), `gerente_quer_falar` ("a gerente"), `tarefas_concluidas` e `certo_6fps_travado`.
 - [x] Tela inicial com o escritório completo escurecido 30%; post-its do quadro rolam (param antes do fim da divisória); barra de meta sempre no mesmo lugar (coluna da direita); "Concluir tarefa" aparece no lugar do botão de confirmar; fonte mínima 16 no computador; barra de rolagem grossa no Manual.
 - [ ] **Voz do gerente** (Gustavo grava): roteiro e nomes em `21_falas_do_gerente.md`; o jogo e o script já aceitam `gerente_*.m4a`.
-- [ ] Drive (conferido 03/12): faltam a foto 72 (`IMG_1089.HEIC`, só 71 lá), a pasta `Voz/Gerente` (vazia), o logo SVG e os prints do processo; o arquivo `.aseprite` do cenário e dos personagens ajuda como bruto; ainda não há `midias_editadas`, relatório (PDF e DOCX) nem slides lá.
+- [ ] Drive (conferido 03/12): as 71 fotos originais estão lá (a 72ª local, `72_IMG_1089.HEIC`, é cópia idêntica da `IMG_1088`, repetida para fechar 3 s a 24 qps; não precisa subir). Faltam a pasta `Voz/Gerente` (vazia), o logo SVG e os prints do processo; o arquivo `.aseprite` do cenário e dos personagens ajuda como bruto; ainda não há `midias_editadas`, relatório (PDF e DOCX) nem slides lá.
 
 ## 0a. Estado em 02/12
 
