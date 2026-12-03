@@ -2,7 +2,6 @@
 paths:
   - "jogo/js/dados.js"
   - "contexto/05_manual_e_quiz.md"
-  - "jogo_godot_rascunho/scripts/dados.gd"
 ---
 
 # Conteúdo do manual e do quiz

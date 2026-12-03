@@ -12,6 +12,6 @@ paths:
 - **Só fatos verdadeiros.** Ferramenta, equipamento, modelo do celular, como cada mídia foi feita: confirme com o Gustavo ou deixe `______`. Se a mídia real mudou (ex.: robô em PNG, sem vídeo), corrija o texto do gerador antes de gerar.
 - O Claude aparece só como "Claude (assistente de IA): apoio na programação". Primeira pessoa: "por mim".
 - Turma e modelo do celular vêm de `ferramentas/cfg.json` (copiar de `cfg_exemplo.json`).
-- Plataforma no texto tem que bater com a entregue (HTML hoje). Se migrar para Godot, reescreva as linhas de plataforma, MIDI e problemas.
+- Plataforma no texto tem que bater com a entregue (Godot 4.7.2, `.exe` Windows).
 - Slides: 13, com notas para a amiga apresentar em 15 min; mesmas cores do jogo. Não prometer no slide o que o jogo não faz.
 - Entrega: relatório em PDF **e** documento de texto (.docx ou Google Docs) e slides em .pptx, soltos no Drive.

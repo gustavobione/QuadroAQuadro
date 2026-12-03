@@ -1,17 +1,29 @@
-# Quadro a Quadro: o que NÃO vai para o GitHub (tudo isto se gera de novo).
-# As mídias (midias_brutas, midias_editadas, jogo_godot/assets) VÃO, para o jogo rodar logo depois do clone.
+# Quadro a Quadro: no GitHub fica só o jogo (jogo_godot/), as ferramentas, o conteúdo
+# (jogo/js/dados.js) e os arquivos do Claude (CLAUDE.md, AGENTS.md, .claude/, contexto/).
+# O resto continua no PC e no Drive, mas não vai para o GitHub (decisão de 03/12).
 
-# Vídeos brutos: grandes demais para o GitHub (limite de 100 MB por arquivo). Os originais vão para o Drive;
-# o vídeo tratado (jogo_godot/assets/video, midias_editadas) vai para o GitHub.
-midias_brutas/video/
+# Mídias originais e tratadas: ficam no PC e no Drive (entrega). O jogo já tem as dele em jogo_godot/assets/.
+midias_brutas/
+midias_editadas/
+relatorio_imagens/
+
+# Entrega (relatório, slides, .exe): vai para o Drive, não para o GitHub. O .exe passa de 100 MB.
+entrega/
+
+# HTML abandonado em 30/11: só o dados.js (fonte dos textos) continua no GitHub.
+# processar_midias.py ainda grava em jogo/assets/ e jogo/js/ (pasta intermediária no PC).
+jogo/*
+!jogo/js/
+jogo/js/*
+!jogo/js/dados.js
+
+# Versões antigas, nunca usadas no jogo final
+jogo_v1/
+jogo_godot_rascunho/
 
 # Godot: cache de importação (refeito ao abrir o projeto)
 jogo_godot/.godot/
 *.tmp
-
-# .exe exportado: passa de 100 MB (limite do GitHub). Exporte de novo; para a entrega, ele vai para o Drive.
-entrega/*.exe
-entrega/*.pck
 
 # Node (ferramentas): reinstalar com "npm install" dentro de ferramentas/
 node_modules/

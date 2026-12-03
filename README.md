@@ -61,12 +61,11 @@ Para exportar o `.exe`, que não vai para o GitHub porque passa de 100 MB:
 | --- | --- |
 | `jogo_godot/` | O jogo (Godot 4.7.2, GDScript) |
 | `jogo/js/dados.js` | Textos do jogo: falas, manual, quiz, tarefas. O `jogo_godot/scripts/dados.gd` é gerado dele com `node ferramentas/gerar_dados_godot.js` |
-| `midias_brutas/` | Originais, sem edição (não apagar) |
-| `midias_editadas/` | Mídias tratadas pelo script |
 | `ferramentas/` | Scripts de mídia, teste, relatório e slides |
-| `contexto/` | Decisões, roteiro, requisitos e checklists |
-| `entrega/` | Onde o `.exe` é exportado |
+| `contexto/`, `.claude/`, `CLAUDE.md`, `AGENTS.md` | Decisões, roteiro, requisitos e instruções para o Claude |
 
-O HTML em `jogo/` foi o protótipo inicial e não é mais mantido. A pasta fica só porque o `dados.js` e os scripts de mídia ainda usam esse caminho.
+Fora do GitHub (ficam no PC e no Drive da entrega): `midias_brutas/` (originais, sem edição), `midias_editadas/`, `relatorio_imagens/`, `entrega/` (relatório, slides e `.exe`). O jogo não precisa delas para rodar: as mídias dele já estão em `jogo_godot/assets/`. Para tratar mídias de novo, copie `midias_brutas/` do Drive para a raiz.
+
+O HTML em `jogo/` foi o protótipo inicial e saiu do GitHub; só o `jogo/js/dados.js` ficou, porque é a fonte dos textos. Os scripts de mídia ainda gravam em `jogo/assets/` (pasta intermediária, criada no PC).
 
 Licenças de terceiros: as fontes em `jogo_godot/assets/fontes/` são SIL Open Font License (arquivos `OFL_*.txt` na mesma pasta).

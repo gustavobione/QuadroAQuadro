@@ -24,13 +24,14 @@
 | Pasta | O que é |
 | --- | --- |
 | `jogo_godot/` | O jogo (Godot 4.7.2) |
-| `jogo/` | HTML abandonado; só `jogo/js/dados.js` (textos) continua em uso |
+| `jogo/` | HTML abandonado (fora do GitHub desde 03/12); só `jogo/js/dados.js` (textos) continua em uso e no GitHub |
 | `jogo/js/dados.js` | Falas, manual (7 páginas) e banco de 30 perguntas |
 | `jogo_godot/scripts/main.gd` | Telas e lógica do jogo; `midi_synth.gd`: leitor de MIDI + sintetizador |
 | `ferramentas/` | `processar_midias.py`, `testar_jogo.js`, `gerar_relatorio.py`, `gerar_slides.js` |
 | `midias_brutas/` | Originais do Gustavo, sem edição (não apagar) |
 | `midias_editadas/`, `relatorio_imagens/` | Gerados pelo script de mídias |
-| `jogo_godot_rascunho/` | Godot 4 de 28/11, escopo antigo, nunca executado |
+| `jogo_godot_rascunho/`, `jogo_v1/` | Versões antigas, só no PC (fora do GitHub); não usar |
+| `midias_brutas/`, `midias_editadas/`, `entrega/`, `relatorio_imagens/` | No PC e no Drive, fora do GitHub (decisão de 03/12) |
 | `contexto/` | Tudo o que foi decidido na conversa do Claude (Cowork) |
 
 Documento de planejamento no Claude: https://claude.ai/artifact/1we6rfSoV6vkdmt1HqSRJ9

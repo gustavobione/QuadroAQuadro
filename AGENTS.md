@@ -17,7 +17,7 @@ Instruções para qualquer agente de IA que trabalhe nesta pasta (Claude Code, C
 | Estado, próximos passos, regras | `contexto/00_LEIA_PRIMEIRO.md` |
 | O que o professor exige | `contexto/01_enunciado_e_requisitos.md` (e o PDF do enunciado, se estiver na pasta) |
 | O que foi prometido na proposta | `contexto/02_proposta_enviada.md` |
-| Comportamento do jogo | `jogo/js/jogo.js` (código) > `contexto/03_escopo_do_jogo.md` |
+| Comportamento do jogo | `jogo_godot/scripts/main.gd` (código) > `contexto/03_escopo_do_jogo.md` |
 | Falas, manual, quiz | `jogo/js/dados.js` (código) > `contexto/04_*.md` e `05_*.md` |
 | Mídias e tratamento | `ferramentas/processar_midias.py` > `contexto/07_midias_e_pipeline.md` |
 | Por que algo foi decidido | `contexto/10_historico_de_decisoes.md` |
@@ -39,7 +39,7 @@ Quando o código e um arquivo de contexto discordarem, **o código manda**; avis
 6. O quiz precisa continuar com: banco ≥ 15 (hoje 30), sorteio ≥ 5 (hoje 10) diferente a cada partida, percentual no fim.
 7. Godot: para a apresentação precisa de um `.exe` exportado e testado em outro PC (export templates instalados). O `.exe` não vai para o GitHub (passa de 100 MB): exportar de novo em cada PC.
 8. Não editar à mão `jogo/js/manifesto.js` e `jogo/js/trilha_midi.js` (gerados pelo script).
-9. Nunca apagar nem sobrescrever nada em `midias_brutas/` (é o "material não editado" da entrega).
+9. Nunca apagar nem sobrescrever nada em `midias_brutas/` (é o "material não editado" da entrega). Desde 03/12 ela, `midias_editadas/`, `relatorio_imagens/` e `entrega/` ficam só no PC e no Drive, fora do GitHub.
 10. Não colocar e-mails pessoais nem dados privados em arquivos.
 11. **Pixel art do amigo do Gustavo** (artista de fora do grupo, Aseprite) é só para o jogo continuar depois da nota. Não conta como mídia; se entrar no que for entregue, vai nos créditos e no relatório como arte de apoio de terceiro.
 12. Direção de arte: mundo em pixel art 320 × 180 ×4, interface em vetor, paleta única de 18 cores e grade de 4 px (ver `.claude/rules/60-direcao-de-arte.md`).
