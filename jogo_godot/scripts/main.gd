@@ -168,6 +168,9 @@ func _ready() -> void:
 	_tela_titulo()
 	if OS.get_cmdline_user_args().has("--teste"):
 		_rodar_teste.call_deferred()
+	elif OS.get_cmdline_user_args().has("--teste-erros"):
+		_teste_erros = load("res://scripts/teste_erros.gd").new(self)
+		_teste_erros.rodar.call_deferred()
 
 
 func _process(_delta: float) -> void:
@@ -959,7 +962,8 @@ var _fase := "escritorio"   # escritorio | avaliacao | final
 
 
 func _arquivo_save() -> String:
-	return "user://save_teste.dat" if OS.get_cmdline_user_args().has("--teste") else "user://save.dat"
+	var args := OS.get_cmdline_user_args()
+	return "user://save_teste.dat" if args.has("--teste") or args.has("--teste-erros") else "user://save.dat"
 
 
 func _tem_save() -> bool:
@@ -2019,7 +2023,8 @@ func _painel_quadrinho(c: Variant, pos: Vector2 = Vector2(TX, 478), tam: Vector2
 	var r := _robo_img(caixa, Vector2(10, 12), Vector2(56, 74))
 	_com_fonte(_rotulo(caixa, Dados.ROBO + " · IA do estúdio", Vector2(76, 8), tam.x - 90, 17, C_DESTAQUE), "pc")
 	var lbl := _rotulo(caixa, "", Vector2(76, 34), tam.x - 86, 18)
-	var bm := _botao(caixa, "Manual", Vector2(tam.x - 132, tam.y - 48), Vector2(120, 38), func() -> void:
+	lbl.name = "TextoQuadrinho"
+	var bm :=_botao(caixa, "Manual", Vector2(tam.x - 132, tam.y - 48), Vector2(120, 38), func() -> void:
 		if c is Dictionary:
 			_perguntar_quadrinho(c)
 		else:
@@ -2134,9 +2139,11 @@ func _modal_exemplo(tipo: String, ao_fechar: Callable) -> void:
 			st["i"] = int(st["i"]) + 1
 			mostrar.call()
 		else:
-			_fechar_menu()
-			ao_fechar.call())
+			_fechar_menu()   # chama ao_fechar (guardado em _ao_fechar_modal)
+	)
 	mostrar.call()
+	# Fechar com Esc (ou P) também continua o tutorial, senão ele ficaria parado no passo 0.
+	_ao_fechar_modal = ao_fechar
 
 
 func _passo_tutorial(c: Dictionary, b: Dictionary) -> void:
@@ -2509,6 +2516,7 @@ func _tarefa_montar(c: Dictionary) -> void:
 				_sfx("sfx_clique")
 				ui["redesenhar"].call()
 			bt.set_drag_forwarding(arrastar, aceita, soltar)
+			bt.set_meta("teste_soltar", soltar)   # o teste de erros solta fotos aqui sem mouse
 
 	ui["redesenhar"] = func() -> void:
 		ui["marcar"] = -1
@@ -2549,6 +2557,7 @@ func _tarefa_montar(c: Dictionary) -> void:
 			tirar.call(int(dado["k"]))
 			ui["redesenhar"].call()
 		bt.set_drag_forwarding(arrastar_p, aceita_p, soltar_p)
+		bt.set_meta("teste_soltar", soltar_p)
 
 	var desfazer := func() -> void:
 		var hist: Array = st["hist"]
@@ -2624,6 +2633,7 @@ func _tarefa_montar(c: Dictionary) -> void:
 			ui["concluir"] = _concluir_botao(c, Vector2(TX, 378), TW, 44.0)
 		else:
 			bc.text = "Confirmar de novo"
+			bc.add_theme_font_size_override("font_size", 16)   # cabe em 190 px sem encostar no Concluir
 			bc.size = Vector2(190, 44)
 			ui["concluir"] = _concluir_botao(c, Vector2(TX + 202, 378), 190, 44.0)
 
@@ -2806,10 +2816,24 @@ func _tarefa_revisar_sm(c: Dictionary) -> void:
 			_selo("CORRIGIDO!" if corrigiu else "100%", Vector2(600, 300))
 		else:
 			_sfx("sfx_erro")
-			if p["certa"] == "devolvido" and ["distantes", "vizinhos"].has(str(p.get("erro", ""))):
+			if not st["modificado"] and p["certa"] == "devolvido" and ["distantes", "vizinhos"].has(str(p.get("erro", ""))):
 				_falar(b, "Não, dois quadros estão trocados. A entrega foi aprovada com erro. " + str(p["motivo"]), "confuso", "fala_nao_quadros_trocados")
+			elif not st["modificado"]:
+				_falar(b, _erro_texto() + " A entrega foi aprovada com erro. " + str(p["motivo"]), "confuso", Dados.FALAS["erro"]["audio"])
 			else:
-				_falar(b, _erro_texto() + " A entrega foi aprovada com erro. " + (str(p["motivo"]) if p["certa"] == "devolvido" else "Ela estava certa, mas foi alterada."), "confuso", Dados.FALAS["erro"]["audio"])
+				# Mexeu e ainda ficou errado: explica o problema da linha como ela está agora.
+				var problema := ""
+				var dif := absi(seq.size() - certa.size())
+				if seq.size() < certa.size():
+					problema = ("falta 1 quadro" if dif == 1 else "faltam %d quadros" % dif) + ", e o objeto salta no meio do movimento."
+				elif seq.size() > certa.size():
+					problema = ("sobra 1 quadro repetido" if dif == 1 else "sobram %d quadros repetidos" % dif) + ", e o movimento trava."
+				else:
+					var k_err := 0
+					while k_err < seq.size() and seq[k_err] == certa[k_err]:
+						k_err += 1
+					problema = "o quadro da posição %d está fora de ordem, e o movimento pula." % (k_err + 1)
+				_falar(b, _erro_texto() + " A entrega foi aprovada com erro: " + problema + (" Ela estava certa e foi alterada." if p["certa"] == "aprovado" else ""), "confuso", Dados.FALAS["erro"]["audio"])
 		var certos := 0
 		for k in range(mini(seq.size(), certa.size())):
 			if seq[k] == certa[k]:
@@ -4154,11 +4178,18 @@ func _marcar_dia_medio() -> void:
 		cartoes[0]["dicas"] = max(1, int(cartoes[0]["dicas"]))
 
 
+var _ao_fechar_modal := Callable()
+
+
 func _fechar_menu() -> void:
 	camada_menu.visible = false
 	for c in camada_menu.get_children():
 		camada_menu.remove_child(c)
 		c.queue_free()
+	if _ao_fechar_modal.is_valid():
+		var f := _ao_fechar_modal
+		_ao_fechar_modal = Callable()
+		f.call()
 
 
 func _abrir_menu_apresentacao() -> void:
@@ -4202,6 +4233,7 @@ func _abrir_menu_apresentacao() -> void:
 
 var _falhas: Array = []
 var _pasta_capturas := ""
+var _teste_erros: RefCounted = null   # teste de erros (scripts/teste_erros.gd), só com -- --teste-erros
 
 
 func _conferir(ok: bool, msg: String) -> void:

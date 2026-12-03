@@ -47,7 +47,7 @@ Quando o código e um arquivo de contexto discordarem, **o código manda**; avis
 ## Antes de dizer "funciona"
 
 - Script de mídias: rodar e conferir que `jogo/js/manifesto.js` listou as mídias esperadas.
-- Godot: `powershell -ExecutionPolicy Bypass -File ferramentas	estar_godot.ps1` (executa o Godot de verdade, joga os 2 dias, confere os 3 finais e a tecla P) precisa terminar com `PASSOU` e sem `SCRIPT ERROR`. Alternativa: Godot MCP (`run_project` → `get_debug_output` → `stop_project`). Sem execução, diga "não testado".
+- Godot: `powershell -ExecutionPolicy Bypass -File ferramentas\testar_godot.ps1` precisa terminar com `PASSOU` e sem `SCRIPT ERROR`. Ele roda dois testes no Godot de verdade: `--teste` (joga os 2 dias, confere os 3 finais e a tecla P) e `--teste-erros` (`jogo_godot/scripts/teste_erros.gd`: erra de propósito em cada tarefa e nível, clica antes da hora, sai e volta, salva e carrega, cliques aleatórios; grava o que o jogo respondeu em `<capturas>/erros/feedback_erros.txt`). Alternativa: Godot MCP (`run_project` → `get_debug_output` → `stop_project`). Sem execução, diga "não testado".
 - Sintaxe não é teste. Se não conseguiu executar, diga exatamente o que não foi verificado.
 
 ## Estilo de trabalho com o Gustavo

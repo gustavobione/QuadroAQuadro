@@ -17,6 +17,6 @@ paths:
 - `jogo_godot/scripts/dados.gd` é **gerado** de `jogo/js/dados.js` por `node ferramentas/gerar_dados_godot.js`: não editar à mão.
 - Godot 4.7: num `Label` com quebra de linha, ligar `autowrap_mode` **antes** de definir texto e tamanho (senão ele cresce para a largura do texto).
 - SVG é rasterizado na importação: entregar os `.svg` originais e dizer isso no relatório.
-- Teste obrigatório executando o Godot: `ferramentas/testar_godot.ps1` (roda `jogo_godot` com `-- --teste`, que joga tudo e imprime `OK`/`FALHAS`) ou o Godot MCP (`run_project` → `get_debug_output` → `stop_project`). Sem erros no output antes de dizer que funciona. Sem execução, diga "não testado".
+- Teste obrigatório executando o Godot: `ferramentas/testar_godot.ps1` (roda `jogo_godot` com `-- --teste`, que joga tudo, e `-- --teste-erros`, que erra, sai e volta em todas as tarefas; os dois imprimem `OK`/`FALHAS`) ou o Godot MCP (`run_project` → `get_debug_output` → `stop_project`). Sem erros no output antes de dizer que funciona. Sem execução, diga "não testado".
 - Para apresentar: exportar `.exe` Windows (precisa dos export templates instalados). Teste o `.exe`, não só o editor.
 - Não apague `jogo/` (HTML): é o plano B entregável.
