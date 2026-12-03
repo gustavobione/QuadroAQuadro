@@ -26,7 +26,7 @@ const THEME = {
 const pres = new pptxgen();
 pres.layout = "LAYOUT_WIDE"; // 13.33 x 7.5 pol
 pres.title = "Quadro a Quadro";
-pres.author = "Gustavo Teixeira Bione";
+pres.author = "Gustavo Teixeira Bione e Gabriela Caetano Correa";
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 const C = pres.SchemeColor;
 
@@ -95,7 +95,7 @@ s.addText([
   { text: "Sistemas Multimídia · Protótipo da Unidade 2", options: {} }
 ], { placeholder: "body" });
 imagem(s, shot("01_titulo.png"), 7.3, 1.45, 5.4, 3.04, "captura_titulo");
-s.addNotes("Apresentar o projeto: Quadro a Quadro é um jogo educativo, feito no Godot, que ensina animação para sistemas multimídia. A equipe é Gustavo Teixeira Bione e Gabriela Caetano Correa; as mídias foram produzidas pelo Gustavo. Em 15 minutos: a ideia, como o jogo funciona, como cada mídia foi produzida e uma demonstração.");
+s.addNotes("Apresentar o projeto: Quadro a Quadro é um jogo educativo, feito no Godot, que ensina animação para sistemas multimídia. A equipe é Gustavo Teixeira Bione e Gabriela Caetano Correa. Eu fiz a programação, com apoio de IA, as fotos, o cenário, o vídeo e os efeitos sonoros; a Gabriela gravou as falas do Quadrinho e desenhou o Quadrinho e o gerente em pixel art. Em 15 minutos: a ideia, como o jogo funciona, como cada mídia foi produzida e uma demonstração.");
 
 // ---------------------------------------------------------------- 2. ideia
 pres.addSection({ title: "O protótipo" });
@@ -104,7 +104,7 @@ s.addText("Um candidato disputa uma vaga no estúdio", { placeholder: "title" })
 const ideia = [
   ["Tema", "Animação como recurso para Sistemas Multimídia (1ª opção da proposta)"],
   ["História", "Intensivo de 2 dias no Estúdio Lanterna Mágica: 4 candidatos, 2 vagas na animação"],
-  ["Guia", "A gerente Helena dá as tarefas e o retorno; o Quadrinho, a IA do estúdio, ajuda com texto e som de digitação"],
+  ["Guia", "O gerente Henrique dá as tarefas e o retorno; o Quadrinho, a IA do estúdio, ajuda com texto e voz"],
   ["Objetivo", "Cumprir as tarefas do quadro e ficar entre os 2 primeiros no ranking da avaliação final"]
 ];
 ideia.forEach(([r, t], i) => {
@@ -113,8 +113,8 @@ ideia.forEach(([r, t], i) => {
   texto(s, t, { x: 1.35, y: 1.95 + i * 1.25, w: 4.7, h: 0.75, fontSize: 15, color: C.text2 });
 });
 imagem(s, shot("03b_escritorio.png"), 6.4, 1.55, 6.3, 3.55, "captura_mesa");
-texto(s, "O escritório: quadro kanban, computador e gerente", { x: 6.4, y: 5.2, w: 6.3, h: 0.4, fontSize: 12, color: C.accent6, italic: true });
-s.addNotes("A história: o jogador é um dos 4 candidatos de um intensivo de 2 dias num estúdio de jogos que tem só 2 vagas. A gerente prende as tarefas no quadro kanban e, na manhã seguinte, comenta o resultado. O robô Quadrinho é a IA do estúdio: ajuda a pesquisar, mas quem decide é o jogador. No fim do 2º dia, a avaliação final gera um ranking e os 2 primeiros são contratados.");
+texto(s, "O escritório: quadro kanban, computador e elevador", { x: 6.4, y: 5.2, w: 6.3, h: 0.4, fontSize: 12, color: C.accent6, italic: true });
+s.addNotes("A história: o jogador é um dos 4 candidatos de um intensivo de 2 dias num estúdio de jogos que tem só 2 vagas. O gerente prende as tarefas no quadro kanban e, na manhã seguinte, comenta o resultado. O robô Quadrinho é a IA do estúdio: ajuda a pesquisar, mas quem decide é o jogador. No fim do 2º dia, a avaliação final gera um ranking e os 2 primeiros são contratados.");
 
 // ---------------------------------------------------------------- 3. proposta revisada
 s = slide("CONTEUDO", "O protótipo");
@@ -123,7 +123,7 @@ const linhas = [
   ["Plataforma", "Godot Engine 4", "Godot Engine 4.7 (mantido)"],
   ["Música MIDI", "Addon do Godot", "Leitor de MIDI e sintetizador próprios em GDScript"],
   ["Minigames", "Stop Motion, FPS e outros", "Stop Motion e FPS: fazer e corrigir"],
-  ["Personagens", "Gerente e robô", "Gerente (texto) e robô Quadrinho, a IA"],
+  ["Personagens", "Gerente e robô", "Gerente e robô Quadrinho em pixel art"],
   ["Estrutura", "Semana de treinamento", "Intensivo de 2 dias com ranking"],
   ["Quiz", "10 de 30 perguntas", "10 de 30 perguntas, com percentual"]
 ];
@@ -145,7 +145,7 @@ s = slide("CONTEUDO", "O protótipo");
 s.addText("Navegação não-linear: o escritório é o centro", { placeholder: "title" });
 imagem(s, NAV, 0.6, 1.4, 12.1, 5.0, "mapa_navegacao");
 texto(s, "O jogador escolhe a ordem das tarefas e, no computador, consulta o manual, o vídeo e o Quadrinho a qualquer momento. Todas as telas voltam ao escritório.", { x: 0.6, y: 6.5, w: 11.6, h: 0.5, fontSize: 15, color: C.text2 });
-s.addNotes("Este é o mapa de navegação. Depois da apresentação da gerente, tudo parte do escritório: o quadro kanban e o computador (com seis programas de tarefa, o manual e o vídeo de bastidores) abrem em qualquer ordem, e dá para sair de uma tarefa no meio. Com o quadro vazio, a seta Finalizar o dia leva ao painel do elevador, que encerra o dia; na manhã do dia 2 a gerente dá o retorno e, no fim do dia 2, vem a avaliação final com o ranking. É uma navegação não-linear, como no material interativo do EAD.");
+s.addNotes("Este é o mapa de navegação. Depois da apresentação do gerente, tudo parte do escritório: o quadro kanban e o computador (com seis programas de tarefa, o manual e o vídeo de bastidores) abrem em qualquer ordem, e dá para sair de uma tarefa no meio. Com o quadro vazio, a seta Finalizar o dia leva ao painel do elevador, que encerra o dia; na manhã do dia 2 o gerente dá o retorno e, no fim do dia 2, vem a avaliação final com o ranking. É uma navegação não-linear, como no material interativo do EAD.");
 
 // ---------------------------------------------------------------- 5. minigames
 s = slide("CONTEUDO", "O protótipo");
@@ -174,12 +174,12 @@ s.addNotes("O manual tem 7 páginas com o conteúdo dos slides da disciplina: t�
 // ---------------------------------------------------------------- 7. seis mídias
 pres.addSection({ title: "Produção das mídias" });
 s = slide("CONTEUDO", "Produção das mídias");
-s.addText("As seis mídias, todas produzidas por mim", { placeholder: "title" });
+s.addText("As seis mídias, todas produzidas pela equipe", { placeholder: "title" });
 const midias = [
-  ["Imagem matricial", "72 fotos do stop motion e o cenário em pixel art"],
-  ["Imagem vetorial", "Robô Quadrinho e logo, desenhados no Figma"],
-  ["Áudio digitalizado", "5 efeitos gravados: carimbo, caneta, copo, bzzz e digitação"],
-  ["Música (MIDI)", "Trilha composta no Signal e tocada pelo sintetizador do jogo"],
+  ["Imagem matricial", "72 fotos do stop motion, cenário e personagens em pixel art"],
+  ["Imagem vetorial", "Logo do jogo, desenhado no Figma"],
+  ["Áudio digitalizado", "Falas do Quadrinho (Gabriela) e 5 efeitos sonoros (Gustavo)"],
+  ["Música (MIDI)", "Trilha composta no BandLab e tocada pelo sintetizador do jogo"],
   ["Vídeo", "Time-lapse do cenário sendo desenhado (150×), no computador do jogo"],
   ["Animação", "Stop motion quadro a quadro e animações por interpolação"]
 ];
@@ -190,7 +190,7 @@ midias.forEach(([t, d], i) => {
   texto(s, t, { x: x + 0.95, y: y + 0.27, w: 2.8, h: 0.5, bold: true, fontSize: 19 });
   texto(s, d, { x: x + 0.25, y: y + 1.0, w: 3.4, h: 1.2, fontSize: 15, color: C.text2 });
 });
-s.addNotes("O enunciado pede as seis mídias, todas originais. As fotos do stop motion, os desenhos do robô e do logo, as gravações dos efeitos sonoros, a música MIDI e o vídeo de bastidores foram feitos pelo Gustavo. A animação aparece no stop motion e nas animações por interpolação do jogo.");
+s.addNotes("O enunciado pede as seis mídias, todas originais. Eu fiz as fotos do stop motion, o cenário, os efeitos sonoros, o vídeo de bastidores, o logo e a música MIDI; a Gabriela gravou as falas do Quadrinho e desenhou o Quadrinho e o gerente em pixel art. A animação aparece no stop motion e nas animações por interpolação do jogo.");
 
 // ---------------------------------------------------------------- 8. imagens
 s = slide("CONTEUDO", "Produção das mídias");
@@ -199,26 +199,26 @@ imagem(s, path.join(REL, "antes_depois_foto.jpg"), 0.6, 1.45, 7.4, 3.6, "antes_d
 imagem(s, path.join(REL, "stopmotion_quadros.jpg"), 8.3, 1.45, 4.4, 3.6, "folha_quadros");
 texto(s, [
   { text: "Fotos: recorte 16:9, redimensionamento para 960 × 540, correção de contraste e nitidez, JPEG qualidade 85", options: { bullet: true, breakLine: true } },
-  { text: "Desenhos vetoriais: formas geométricas no Figma, exportadas em SVG (ampliam sem perder qualidade)", options: { bullet: true } }
+  { text: "Logo vetorial: desenhado no Figma a partir do meu esboço a lápis, exportado em SVG (amplia sem perder qualidade)", options: { bullet: true } }
 ], { x: 0.6, y: 5.3, w: 12.1, h: 1.4, fontSize: 15, paraSpaceAfter: 6 });
-s.addNotes("As fotos saíram do celular em alta resolução. Um script em Python recortou na proporção 16:9, reduziu para 960 por 540, corrigiu o contraste e aplicou nitidez. À direita estão os 12 quadros do stop motion. O robô e o logo foram desenhados no Figma com formas simples e exportados em SVG.");
+s.addNotes("As fotos saíram do celular em alta resolução. Um script em Python recortou na proporção 16:9, reduziu para 960 por 540, corrigiu o contraste e aplicou nitidez. À direita estão os 12 quadros do stop motion. O logo foi desenhado no Figma a partir de um esboço meu a lápis e exportado em SVG.");
 
 // ---------------------------------------------------------------- 9. áudio e MIDI
 s = slide("CONTEUDO", "Produção das mídias");
 s.addText("Áudio e música MIDI", { placeholder: "title" });
-texto(s, "Carimbo gravado (original)", { x: 0.6, y: 1.45, w: 6.4, h: 0.4, bold: true, fontSize: 16 });
+texto(s, "Fala do Quadrinho gravada (original)", { x: 0.6, y: 1.45, w: 6.4, h: 0.4, bold: true, fontSize: 16 });
 imagem(s, path.join(REL, "onda_antes.png"), 0.6, 1.9, 6.4, 1.15, "onda_antes");
-texto(s, "Depois: silêncio cortado, sem ruído e volume padronizado", { x: 0.6, y: 3.25, w: 6.4, h: 0.4, bold: true, fontSize: 16 });
+texto(s, "Depois: sem ruído, voz robótica e volume padronizado", { x: 0.6, y: 3.25, w: 6.4, h: 0.4, bold: true, fontSize: 16 });
 imagem(s, path.join(REL, "onda_depois.png"), 0.6, 3.7, 6.4, 1.15, "onda_depois");
-texto(s, "Filtro passa-alta de 80 Hz, redução de ruído por FFT, efeito robótico e normalização para −16 LUFS; MP3 128 kbps.", { x: 0.6, y: 5.05, w: 6.4, h: 1.0, fontSize: 15, color: C.text2 });
+texto(s, "Falas: passa-alta de 80 Hz, redução de ruído por FFT, voz robótica (fase zerada) e loudness −16 LUFS. Efeitos: corte do silêncio e pico em −1 dBFS. MP3 128 kbps.", { x: 0.6, y: 5.05, w: 6.4, h: 1.0, fontSize: 15, color: C.text2 });
 cartao(s, 7.4, 1.45, 5.3, 4.6, "cartao_midi", C.text1);
 texto(s, "Música MIDI", { x: 7.65, y: 1.65, w: 4.8, h: 0.5, bold: true, fontSize: 20, color: C.accent1 });
 texto(s, [
-  { text: "Composta no editor Signal e exportada em .mid", options: { bullet: true, breakLine: true } },
+  { text: "Composta no BandLab, nota por nota, e exportada em .mid", options: { bullet: true, breakLine: true } },
   { text: "O Godot não toca MIDI: o jogo lê o arquivo (notas, tempo, instrumentos)", options: { bullet: true, breakLine: true } },
   { text: "Um sintetizador gera ondas quadrada, triangular e dente de serra, e ruído para a percussão", options: { bullet: true } }
 ], { x: 7.65, y: 2.25, w: 4.8, h: 3.6, fontSize: 15, color: C.background1, paraSpaceAfter: 8 });
-s.addNotes("Em vez de gravar a voz do Quadrinho, o Gustavo gravou cinco efeitos: carimbo, clique de caneta, plim no copo, bzzz e digitação. A digitação toca enquanto o texto do Quadrinho aparece. O tratamento cortou o silêncio do começo e do fim, tirou o ruído de fundo e padronizou o volume; dá para ver a diferença nas formas de onda. A música foi composta no Signal e exportada em MIDI. Como o Godot não toca MIDI, o jogo lê o arquivo e sintetiza as notas quando abre.");
+s.addNotes("A Gabriela gravou as falas do Quadrinho; no tratamento, o ruído foi reduzido, a voz ganhou um efeito robótico e o volume foi padronizado, e dá para ver a diferença nas formas de onda. Eu gravei cinco efeitos: carimbo, clique de caneta, plim no copo, bzzz e digitação, que toca quando uma fala não tem voz gravada. Nos efeitos, o silêncio do começo e do fim foi cortado. A música foi composta no BandLab e exportada em MIDI. Como o Godot não toca MIDI, o jogo lê o arquivo e sintetiza as notas quando abre.");
 
 // ---------------------------------------------------------------- 10. vídeo e animação
 s = slide("CONTEUDO", "Produção das mídias");
@@ -238,16 +238,16 @@ anim.forEach(([t, d], i) => {
   texto(s, t, { x: 7.45, y: y + 0.12, w: 5.0, h: 0.4, bold: true, fontSize: 17, color: C.accent1 });
   texto(s, d, { x: 7.45, y: y + 0.52, w: 5.0, h: 0.45, fontSize: 15 });
 });
-s.addNotes("O vídeo é a gravação da tela enquanto o Gustavo desenhava o cenário: três partes, 3 horas e 38 minutos. Elas foram juntadas sem som com o FFmpeg e aceleradas 150 vezes, virando um time-lapse de 87 segundos, convertido depois para OGV, o formato que o Godot reproduz. As animações usam três técnicas da disciplina: o stop motion quadro a quadro, a interpolação entre quadros-chave nas animações da interface e a animação por quadros gerada em código no minigame de FPS. Tudo roda em tempo real.");
+s.addNotes("O vídeo é a gravação da tela enquanto eu desenhava o cenário: três partes, 3 horas e 38 minutos. Elas foram juntadas sem som com o FFmpeg e aceleradas 150 vezes, virando um time-lapse de 87 segundos, convertido depois para OGV, o formato que o Godot reproduz. As animações usam três técnicas da disciplina: o stop motion quadro a quadro, a interpolação entre quadros-chave nas animações da interface e a animação por quadros gerada em código no minigame de FPS. Tudo roda em tempo real.");
 
 // ---------------------------------------------------------------- 11. ferramentas
 s = slide("CONTEUDO", "Produção das mídias");
 s.addText("Ferramentas e equipamentos", { placeholder: "title" });
 const ferr = [
-  ["Godot Engine 4.7", "autoria do jogo"], ["GDScript", "telas, música e animação"],
-  ["Figma", "desenhos vetoriais"], ["Signal", "música MIDI"],
-  ["Python + Pillow", "tratamento das fotos"], ["FFmpeg", "áudio e vídeo"],
-  ["Google Docs e Slides", "relatório e apresentação"], ["Claude (IA)", "apoio na programação"]
+  ["Godot 4.7 + GDScript", "autoria do jogo"], ["Aseprite", "cenário em pixel art"],
+  ["Figma", "logo vetorial"], ["BandLab", "música MIDI"],
+  ["Audacity e OBS", "gravação do áudio e da tela"], ["Python + FFmpeg", "tratamento de fotos, áudio e vídeo"],
+  ["Claude (IA)", "apoio na programação"]
 ];
 ferr.forEach(([t, d], i) => {
   const x = 0.6 + (i % 2) * 4.0, y = 1.5 + Math.floor(i / 2) * 1.2;
@@ -257,11 +257,12 @@ ferr.forEach(([t, d], i) => {
 cartao(s, 8.9, 1.5, 3.8, 4.6, "cartao_equip", C.text1);
 texto(s, "Equipamentos", { x: 9.15, y: 1.7, w: 3.3, h: 0.5, bold: true, fontSize: 20, color: C.accent1 });
 texto(s, [
-  { text: (CFG.celular || "Celular") + ": câmera e microfone", options: { bullet: true, breakLine: true } },
+  { text: (CFG.celular || "Celular") + ": câmera das fotos", options: { bullet: true, breakLine: true } },
+  { text: "Headset Redragon Zeus Pro: microfone dos sons", options: { bullet: true, breakLine: true } },
   { text: "Pilha de livros como suporte fixo", options: { bullet: true, breakLine: true } },
   { text: "Computador com Windows", options: { bullet: true } }
 ], { x: 9.15, y: 2.3, w: 3.3, h: 3.6, fontSize: 15, color: C.background1, paraSpaceAfter: 8 });
-s.addNotes("Estas foram as ferramentas usadas, todas gratuitas: o jogo no Godot, programado em GDScript; o Figma para os desenhos; o Signal para a música; um script em Python com FFmpeg para tratar fotos, áudio e vídeo. A captura foi feita com o celular, usando uma pilha de livros para deixar a câmera parada.");
+s.addNotes("Estas foram as ferramentas usadas, todas gratuitas: o jogo no Godot, programado em GDScript; o Aseprite para o cenário em pixel art; o Figma para o logo; o BandLab para a música; o Audacity para gravar os sons, com o microfone do headset Redragon Zeus Pro; o OBS para gravar a tela; e um script em Python com FFmpeg para tratar fotos, áudio e vídeo. As fotos foram feitas com o celular, usando uma pilha de livros para deixar a câmera parada.");
 
 // ---------------------------------------------------------------- 12. problemas
 s = slide("CONTEUDO", "Produção das mídias");

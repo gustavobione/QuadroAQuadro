@@ -14,9 +14,9 @@ Jogo educativo **"Quadro a Quadro"** sobre *Animação como recurso para Sistema
 | Disciplina | Sistemas Multimídia, Unidade 2 (precisa tirar 10) |
 | Entrega no Drive | **segunda, 30/11/2026** |
 | Prova | 07/12/2026 |
-| Apresentação | 15 min, feita por uma amiga do Gustavo (precisa abrir em qualquer PC) |
+| Apresentação | 15 min, feita pelo próprio Gustavo (precisa abrir em qualquer PC) |
 | Turma | **falta confirmar** (NA ou NB) |
-| Grupo | Proposta enviada só com o Gustavo; em 29/11 ele disse que a amiga que apresenta "está no grupo": **confirmar nome e matrícula dela** e se o professor foi avisado |
+| Grupo | Gustavo Teixeira Bione (01250733) e Gabriela Caetano Correa (01701267). Ela saiu em 30/11 e voltou em 02/12 (falas gravadas do Quadrinho, pixel art do Quadrinho e do gerente) |
 | Modelo do celular | **falta confirmar** (vai no relatório, item equipamentos) |
 
 ## Arquivos desta pasta
@@ -39,6 +39,8 @@ Jogo educativo **"Quadro a Quadro"** sobre *Animação como recurso para Sistema
 | `13_mundo_e_roteiro.md` | Worldbuilding e roteiro **v2**: intensivo de 2 dias, quadro kanban, retorno da gerente, avaliação final, ranking (top 2 de 4 é contratado), falas principais |
 | `15_kit_de_hud.md` | Os 19 componentes de interface que o Gustavo desenha no Figma (tamanhos, estados, prioridade) e como o código usa |
 | `14_especificacao_v2_intensivo.md` | Como implementar a v2 no HTML: estado, geração de cartões, dificuldade, retorno, ranking, finais, atalho de apresentação, critérios de pronto |
+| `19_guia_trilha_bandlab.md` | Como compor a trilha MIDI no BandLab: vibe, referências, receita de 16 compassos, exportar .mid por trilha |
+| `20_guia_personagens_e_logo.md` | Logo (vetor), Quadrinho (vetor) e gerente (pixel): paleta tirada do cenário, tamanhos, referências e ideias |
 | `doc_brainstorm_completo.md` | Exportação do documento "Brainstorm do Protótipo" (planejamento antigo + atual; partes sobre Godot e MuseScore estão desatualizadas) |
 | `doc_producao_e_roteiro.md` | Exportação da aba "Produção e roteiro" do mesmo documento |
 
@@ -65,7 +67,7 @@ Documento original no Claude: https://claude.ai/artifact/1we6rfSoV6vkdmt1HqSRJ9
 - [x] `entrega/QuadroAQuadro.exe` exportado e testado (o teste completo roda dentro do .exe; com mídias sintéticas, quadros, SVG, áudio e MIDI vão embutidos)
 - [ ] Reexportar o .exe depois das mídias reais (Godot → Projeto → Exportar, ou `--export-release "Windows Desktop"`)
 - [ ] Tirar as capturas (`ferramentas/testar_godot.ps1`) e gerar relatório (.docx + .pdf) e slides (.pptx)
-- [ ] Organizar o Drive (sem compactar) e passar o roteiro para a amiga
+- [ ] Organizar o Drive (sem compactar) e ensaiar com o roteiro dos slides
 
 ## Versão do jogo
 
@@ -92,7 +94,7 @@ Documento original no Claude: https://claude.ai/artifact/1we6rfSoV6vkdmt1HqSRJ9
 4. Instalar os export templates (Godot → Editor → Gerenciar modelos de exportação → Baixar) e exportar o .exe (Projeto → Exportar → Windows Desktop). Testar o .exe.
 5. Informar turma e modelo do celular em `ferramentas/cfg.json`.
 6. Gerar capturas, relatório e slides (`09_relatorio_e_slides.md`).
-7. Converter o relatório para PDF; subir tudo no Drive solto; mandar os slides com as notas para a amiga.
+7. Converter o relatório para PDF; subir tudo no Drive solto; ensaiar com as notas dos slides.
 
 ## Arte
 

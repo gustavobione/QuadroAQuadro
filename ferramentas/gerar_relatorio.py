@@ -132,9 +132,9 @@ quebra()
 
 # ------------------------------------------------------------------ 1. proposta revisada
 doc.add_heading("1. Versão revisada da proposta", 1)
-p("Tema: Animação como recurso para Sistemas Multimídia (1ª opção da proposta). Trabalho individual.")
+p("Tema: Animação como recurso para Sistemas Multimídia (1ª opção da proposta). Equipe: Gustavo Teixeira Bione e Gabriela Caetano Correa.")
 p("O protótipo é o jogo educativo Quadro a Quadro. O jogador é um candidato no intensivo de 2 dias do Estúdio Lanterna Mágica, "
-  "um estúdio de jogos que tem 2 vagas no setor de animação para 4 candidatos. A gerente Helena Reynaud prende as tarefas no "
+  "um estúdio de jogos que tem 2 vagas no setor de animação para 4 candidatos. O gerente Henrique Reynaud prende as tarefas no "
   "quadro kanban e dá o retorno na manhã seguinte; o Quadrinho, a IA do estúdio, ajuda a pesquisar. No fim do 2º dia, "
   "a avaliação final gera um ranking: quem fica entre os 2 primeiros é contratado.")
 doc.add_heading("Mudanças em relação à proposta enviada", 2)
@@ -142,24 +142,24 @@ tabela(["Item", "Proposta inicial", "Versão final", "Motivo"], [
     ["Plataforma", "Godot Engine 4 (GDScript)", "Godot Engine 4.7 (GDScript), exportado como .exe para Windows", "Mantido"],
     ["Música MIDI", "Addon Godot MIDI Player", "Leitor de MIDI e sintetizador próprios em GDScript", "Sem depender de addon de terceiros; o arquivo .mid é lido e sintetizado quando o jogo abre"],
     ["Minigames", "Stop Motion, FPS e outros em ideação", "Stop Motion e FPS: fazer a animação e corrigir entregas da equipe antes de aprovar", "O jogador aprende fazendo e consertando; os demais conteúdos estão no manual"],
-    ["Personagens", "Gerente e robô", "Gerente Helena Reynaud (só texto) e o robô Quadrinho, a IA do estúdio; 3 rivais aparecem só no ranking", "A gerente organiza o intensivo e dá o retorno; o robô ajuda sem competir"],
-    ["Estrutura", "Semana de treinamento de um estagiário, com avaliação surpresa", "Intensivo de 2 dias de um candidato, com quadro kanban, retorno da gerente e avaliação final com ranking (top 2 contratado)", "Dá ritmo de jogo (rotina, retorno, comparação com rivais) sem aumentar o conteúdo"],
+    ["Personagens", "Gerente e robô", "Gerente Henrique Reynaud e o robô Quadrinho, a IA do estúdio, em pixel art desenhada pela Gabriela (o Quadrinho com 4 expressões); 3 rivais aparecem só no ranking", "O gerente organiza o intensivo e dá o retorno; o robô ajuda sem competir"],
+    ["Estrutura", "Semana de treinamento de um estagiário, com avaliação surpresa", "Intensivo de 2 dias de um candidato, com quadro kanban, retorno do gerente e avaliação final com ranking (top 2 contratado)", "Dá ritmo de jogo (rotina, retorno, comparação com rivais) sem aumentar o conteúdo"],
     ["Quiz", "10 perguntas de 30", "10 perguntas sorteadas de 30, com percentual", "Mantido"],
-    ["Ferramentas", "Figma, Audacity, MuseScore, CapCut, FFmpeg, OBS", "Figma, editor MIDI Signal, Python (Pillow) e FFmpeg", "Tratamento das mídias automatizado por script, com o antes e depois registrado"],
+    ["Ferramentas", "Figma, Audacity, MuseScore, CapCut, FFmpeg, OBS", "Aseprite, Figma, Audacity, OBS Studio, BandLab (MIDI), Python (Pillow) e FFmpeg", "Tratamento das mídias automatizado por script, com o antes e depois registrado"],
 ], [2.6, 3.6, 4.0, 6.4], tam=8.5)
 
 # ------------------------------------------------------------------ 2. descrição
 doc.add_heading("2. Descrição do protótipo", 1)
 p("O jogo foi feito no Godot Engine 4.7 e exportado como QuadroAQuadro.exe para Windows: abre com dois cliques, sem instalação e sem internet. A tela tem 1280 × 720 pixels e se ajusta ao tamanho da janela. Todas as telas são montadas por código (GDScript).")
 doc.add_heading("Estrutura de navegação (não-linear)", 2)
-p("O escritório é a tela central: no meio da parede fica o quadro kanban com as tarefas do dia, à direita o computador, à esquerda a gerente e, embaixo à direita, a seta Finalizar o dia. "
+p("O escritório é a tela central: no meio da parede fica o quadro kanban com as tarefas do dia, à direita o computador, à esquerda o elevador e, sobre a mesa, o recado do gerente. "
   "O usuário escolhe livremente a ordem das tarefas, pode sair de uma tarefa no meio (ela fica em Fazendo, com o progresso guardado) e, dentro do computador, "
   "consulta o manual, o vídeo de bastidores e o Quadrinho a qualquer momento, como no Material Didático Interativo das disciplinas DOL/EAD. O botão de voltar fica sempre no canto de cima, à esquerda.")
 figura(AQUI / "navegacao.png", "Mapa de navegação do protótipo", 16.5)
 doc.add_heading("Telas e funcionalidades", 2)
 item("logo, botões Começar e Créditos, controle da música e um flipbook com o stop motion tocando.", "Tela inicial:")
-item("a gerente apresenta o intensivo; na primeira vez no computador, o Quadrinho se apresenta com texto animado (efeito máquina de escrever, com o som de digitação gravado por mim) e dá a definição clássica de animação. O Quadrinho só existe dentro do computador.", "Abertura:")
-item("cenário provisório com o quadro kanban no meio da parede, o computador à direita e a gerente à esquerda; só o quadro e o computador são clicáveis (contorno laranja e etiqueta ao passar o mouse).", "Escritório:")
+item("o gerente apresenta o intensivo; na primeira vez no computador, o Quadrinho se apresenta com texto animado (efeito máquina de escrever) e a voz gravada pela Gabriela, com efeito de voz robótica, e dá a definição clássica de animação. Nas falas sem gravação, toca o som de digitação gravado por mim. O Quadrinho muda de expressão (normal, acerto, confuso e erro) conforme a resposta e só existe dentro do computador.", "Abertura:")
+item("cenário em pixel art desenhado por mim, com o quadro kanban no meio da parede, o computador à direita e o elevador à esquerda; os três são clicáveis (contorno laranja e etiqueta ao passar o mouse).", "Escritório:")
 item("colunas A fazer, Fazendo e Feito, 4 cartões por dia, escolhidos para que todo o conteúdo da avaliação seja ensinado nos 2 dias; o cartão escolhido vai para o computador com uma transição.", "Quadro kanban:")
 item("área de trabalho com seis programas de tarefa (QuadroShop, VelociPlayer, Calculadora de Quadros 98, CelFolha, Interpola e Pedidos.exe), o Manual, o vídeo de Bastidores e a lista de tarefas em andamento. Todo programa tem o mesmo layout: área de trabalho à esquerda, ferramentas à direita, lote, meta de qualidade e o painel do Quadrinho.", "Computador:")
 item("cartão Montar: um trecho do stop motion (6 fotos no dia 1, pulando quadros para o movimento ficar claro) aparece embaralhado, junto com uma foto de câmera mexida que deve ficar de fora; o jogador monta a linha do tempo e testa a animação a 8 quadros por segundo. Cartão Corrigir: a equipe manda uma animação; se estiver errada, o jogador conserta na linha do tempo (move quadros trocados, exclui o repetido, insere o que falta da biblioteca) e depois aprova; no dia 2 os erros são mais sutis.", "Minigame Stop Motion:")
@@ -168,57 +168,63 @@ item("o jogador confere e corrige contas de imagens (1 minuto a 24 qps = 1.440),
 item("monta o quadro em camadas: cenário desenhado uma vez na base e o personagem em cada folha de celuloide; corrige entregas com cenário redesenhado ou personagem preso na base.", "CelFolha:")
 item("o jogador define os quadros-chave e o caminho (reta ou curva suave) e o computador gera os quadros intermediários; cobre interpolação, translação, rotação, morphing e mudança de cor.", "Interpola:")
 item("pedidos de clientes, um por vez: o jogador carimba a técnica certa (pixilation, rotoscopia, película, areia, limited animation, sistema de pintura, edição não-linear, mocap, 3D) e ordena as etapas do 3D.", "Pedidos.exe:")
-item("na primeira vez de cada tarefa, o Quadrinho pede para abrir o Manual e depois acompanha passo a passo, destacando o botão da vez; nas seguintes, lembra de consultar o Manual. Ao concluir cada tarefa ele conta um Você sabia?. O uso do Manual é contado e comentado pela gerente.", "Quadrinho (tutorial):")
-item("com o quadro vazio, o jogador usa a seta Finalizar o dia, escolhe o térreo no painel do elevador, encerra o dia e vê o resumo (tarefas, acertos, consultas à IA). Na manhã do dia 2, a gerente comenta o resultado do dia anterior com uma de quatro falas, conforme o percentual.", "Fim do dia e retorno:")
+item("na primeira vez de cada tarefa, o Quadrinho pede para abrir o Manual e depois acompanha passo a passo, destacando o botão da vez; nas seguintes, lembra de consultar o Manual. Ao concluir cada tarefa ele conta um Você sabia?. O uso do Manual é contado e comentado pelo gerente.", "Quadrinho (tutorial):")
+item("com o quadro vazio, o jogador usa a seta Finalizar o dia, escolhe o térreo no painel do elevador, encerra o dia e vê o resumo (tarefas, acertos, consultas à IA). Na manhã do dia 2, o gerente comenta o resultado do dia anterior com uma de quatro falas, conforme o percentual.", "Fim do dia e retorno:")
 item("programa do computador com tópicos clicáveis, como um livro de regras: 11 tópicos de como fazer, cada um com passo a passo, um exemplo animado e a teoria por trás da tarefa, e 7 páginas com o conteúdo da disciplina (definição, técnicas, animação convencional e stop motion, quadros por segundo e tempo real, animação assistida por computador, 2D e 3D, aplicações), em qualquer ordem.", "Manual do Estagiário:")
 item("programa do computador que toca o time-lapse do cenário sendo desenhado (3 h 38 min de gravação em 87 s).", "Bastidores:")
-item("painel de botões redondos com o número do andar e o nome à direita: Música e voz e Vídeo trancados (expansão do jogo completo), Animação (onde o jogador está) e Térreo, que encerra o dia.", "Elevador:")
+item("painel de botões redondos com o número do andar e o nome à direita: Música e voz e Vídeo trancados (expansão do jogo completo), Animação (onde o jogador está) e Térreo, que encerra o dia. A voz do Quadrinho anuncia os setores e avisa quando um andar está trancado.", "Elevador:")
 item("no fim do dia 2, 10 perguntas sorteadas de um banco de 30 (pelo menos uma de cada minigame), com alternativas embaralhadas, retorno imediato e sons de acerto e erro. O sistema mostra o percentual de acerto e o ranking com os 3 rivais (notas sorteadas perto de 85%, 68% e 52%).", "Avaliação final (quiz):")
 item("1º ou 2º lugar: contratado; 3º: lista de espera; 4º: não foi desta vez. Nos dois últimos, o jogador pode refazer a avaliação (novo sorteio) ou recomeçar o intensivo.", "Finais:")
 item("a tecla P abre um menu que pula para o dia 2 ou para a avaliação final, para caber na apresentação.", "Modo apresentação:")
 
-shots = [("01_titulo.png", "Tela inicial"), ("03b_escritorio.png", "Escritório: quadro kanban, computador e gerente"), ("03_mesa.png", "Quadro kanban"), ("26_computador.png", "Computador com os programas"), ("05_stopmotion_certo.png", "Minigame Stop Motion"),
+shots = [("01_titulo.png", "Tela inicial"), ("03b_escritorio.png", "Escritório: quadro kanban, computador e elevador"), ("03_mesa.png", "Quadro kanban"), ("26_computador.png", "Computador com os programas"), ("05_stopmotion_certo.png", "Minigame Stop Motion"),
          ("07_carimbo.png", "Entrega corrigida e aprovada"), ("09_fps.png", "Minigame FPS"), ("10_dica_manual.png", "Quadrinho abre o manual da tarefa"), ("04b_tutorial_passo.png", "Tutorial do Quadrinho na primeira tarefa"), ("28_orcamento.png", "Calculadora de Quadros 98"), ("29_celuloide.png", "CelFolha: camadas de celuloide"), ("31_quadros_chave.png", "Interpola: quadros-chave"), ("32_pedidos_tecnicas.png", "Pedidos.exe"), ("27_elevador.png", "Painel do elevador"),
-         ("12_manha_gerente.png", "Retorno da gerente na manhã do dia 2"), ("13_quiz_feedback.png", "Avaliação final com retorno imediato"),
+         ("12_manha_gerente.png", "Retorno do gerente na manhã do dia 2"), ("13_quiz_feedback.png", "Avaliação final com retorno imediato"),
          ("14_resultado.png", "Percentual de acerto e ranking"), ("20_final_contratado.png", "Final: contratado")]
 for arq, leg in shots:
     figura(SHOTS / arq, leg, 14)
 
 # ------------------------------------------------------------------ 3. mídias
 doc.add_heading("3. As seis mídias do protótipo", 1)
-p("Todas as mídias foram produzidas por mim. Os arquivos originais, sem edição, estão na pasta midias_brutas e as versões tratadas em midias_editadas e jogo/assets.")
+p("Todas as mídias foram produzidas pela equipe: eu fiz as fotos do stop motion, o cenário, o vídeo e os efeitos sonoros; a Gabriela gravou as falas do Quadrinho e desenhou o Quadrinho e o gerente em pixel art. Os arquivos originais, sem edição, estão na pasta midias_brutas e as versões tratadas em midias_editadas e jogo/assets.")
 tabela(["Mídia", "Onde aparece no jogo", "Como foi produzida", "Formato final"], [
-    ["Imagem matricial", "Quadros do stop motion (minigame, flipbook, manual) e cenário em pixel art (escritório, elevador, quadro de tarefas, monitor, painel do elevador)", "72 fotos com o celular parado, movendo os dados entre cada foto (3 s a 24 qps; 6 s a 12 qps). Cenário desenhado por mim em pixel art, 640 × 360, no ______, com os objetos clicáveis em camadas separadas", "Fotos: HEIC 4032 × 3024 → JPEG 960 × 540 (640 × 360 no Godot). Cenário: PNG 640 × 360 com transparência, ampliado 2× sem suavização"],
-    ["Imagem vetorial", "Robô Quadrinho e logo do jogo", "Desenho com formas geométricas no Figma", "SVG"],
-    ["Áudio digitalizado", "5 efeitos sonoros: carimbo, clique de caneta, plim no copo (acerto), bzzz (erro) e digitação (texto do Quadrinho aparecendo)", "Gravação com ______ e tratamento com filtros", "MP3 128 kbps, mono, 44,1 kHz"],
-    ["Música (MIDI)", "Trilha de fundo em loop", "Composição no editor MIDI Signal (signalmidi.app)", ".mid lido e sintetizado pelo jogo"],
-    ["Vídeo", "Programa Bastidores, no computador", "Gravação da tela enquanto desenhei o cenário em pixel art: 3 partes, 3 h 38 min, 1920 × 1080 a 60 qps, gravadas com o ______", "Juntado sem som e acelerado 150× (time-lapse de 87 s, H.264 1280 × 720 a 30 qps); no Godot, OGV (Theora)"],
+    ["Imagem matricial", "Quadros do stop motion (minigame, flipbook, manual), cenário em pixel art (escritório, elevador, quadro de tarefas, monitor, painel do elevador) e personagens (Quadrinho e gerente)", "72 fotos com o celular parado, movendo os dados entre cada foto (3 s a 24 qps; 6 s a 12 qps). Cenário desenhado por mim em pixel art, 640 × 360, no Aseprite, com os objetos clicáveis em camadas separadas. Personagens desenhados pela Gabriela em pixel art 120 × 160 no ______: o Quadrinho com 4 expressões e o gerente", "Fotos: HEIC 4032 × 3024 → JPEG 960 × 540 (640 × 360 no Godot). Cenário: PNG 640 × 360 com transparência, ampliado 2× sem suavização. Personagens: PNG 120 × 160, ampliados 2× nos diálogos"],
+    ["Imagem vetorial", "Logo do jogo (tela inicial)", "Desenhado no Figma a partir de um esboço meu a lápis", "SVG"],
+    ["Áudio digitalizado", "5 efeitos sonoros (carimbo, clique de caneta, plim no copo, bzzz e digitação) e as falas do Quadrinho: 28 gravadas, 14 usadas nesta versão (abertura, tarefas, acerto, erro, avaliação, manual, contratado e elevador)", "Efeitos: gravados por mim no Audacity com o microfone do headset Redragon Zeus Pro. Falas: gravadas pela Gabriela em M4A, com ______. Tratamento com filtros (FFmpeg)", "MP3 128 kbps, mono, 44,1 kHz"],
+    ["Música (MIDI)", "Trilha de fundo em loop", "Composição nota por nota no piano roll do BandLab, exportada em .mid", ".mid lido e sintetizado pelo jogo"],
+    ["Vídeo", "Programa Bastidores, no computador", "Gravação da tela enquanto desenhei o cenário em pixel art: 3 partes, 3 h 38 min, 1920 × 1080 a 60 qps, gravadas com o OBS Studio", "Juntado sem som e acelerado 150× (time-lapse de 87 s, H.264 1280 × 720 a 30 qps); no Godot, OGV (Theora)"],
     ["Animação", "Stop motion, bola do FPS, carimbos, robô, botões", "Stop motion fotografado quadro a quadro; animações por interpolação (Tween do Godot) e por quadros desenhados em código em tempo real", "Código + JPEG"],
 ], [3.0, 4.4, 5.6, 3.6], tam=8.5)
 
 # ------------------------------------------------------------------ 4. técnicas
 doc.add_heading("4. Técnicas utilizadas", 1)
 item("recorte central na proporção 16:9, redimensionamento para 960 × 540 com filtro Lanczos, correção automática de contraste (1% de corte) e máscara de nitidez; compressão JPEG com qualidade 85.", "Imagens matriciais:")
-item("desenho vetorial com formas simples (retângulos, círculos) e exportação em SVG, que pode ser ampliado sem perder qualidade.", "Imagens vetoriais:")
-item("filtro passa-alta de 80 Hz, redução de ruído por FFT (afftdn), corte do silêncio do começo (a partir do primeiro pico acima de −40 dB) e do fim (abaixo de −60 dB, para não perder a ressonância do copo), fade-out de 30 ms e normalização pelo pico para −1 dBFS. Os arquivos brutos tinham de 1,3 a 5,8 s, quase tudo silêncio; os tratados têm de 0,2 a 3,8 s, para o som sair junto com o clique. No jogo, a digitação toca enquanto o texto aparece e para quando ele termina.", "Áudio:")
+item("logo desenhado no Figma a partir de um esboço meu a lápis, com formas vetoriais e texto convertido em contorno (Outline text), exportado em SVG, que pode ser ampliado sem perder qualidade.", "Imagens vetoriais:")
+item("filtro passa-alta de 80 Hz, redução de ruído por FFT (afftdn), corte do silêncio do começo (a partir do primeiro pico acima de −40 dB) e do fim (abaixo de −60 dB, para não perder a ressonância do copo), fade-out de 30 ms e normalização pelo pico para −1 dBFS. Os arquivos brutos tinham de 1,3 a 5,8 s, quase tudo silêncio; os tratados têm de 0,2 a 3,8 s, para o som sair junto com o clique. Falas: filtro passa-alta de 80 Hz, redução de ruído por FFT, efeito de voz robótica (a fase de cada frequência é zerada na transformada de Fourier, com o filtro afftfilt) e normalização de loudness para −16 LUFS (loudnorm). No jogo, a voz toca quando o texto da fala aparece; nas falas sem gravação, toca a digitação, que para quando o texto termina.", "Áudio:")
 item("composição em piano roll, exportação em Standard MIDI File; no jogo, um leitor em GDScript interpreta o arquivo (cabeçalho MThd, trilhas MTrk, tempo e notas) e um sintetizador gera ondas quadrada, triangular e dente de serra, com envelope de volume, e ruído para a percussão; o áudio é gerado em segundo plano (thread) quando o jogo abre e tocado em loop.", "Música MIDI:")
 item("as 3 gravações foram juntadas com o FFmpeg sem recodificar e sem o áudio (concat com cópia do fluxo de vídeo: mesma qualidade, 9,9 GB, guardado no Drive). O time-lapse usa só os quadros-chave (um a cada 2 s), muda o tempo de cada quadro para 1/150 (setpts=PTS/150), fixa 30 qps e reduz para 1280 × 720 com filtro Lanczos; H.264 CRF 21, 87,5 s e 6,7 MB. Para o Godot, conversão para OGV (Theora), o formato que o motor reproduz. Script: ferramentas/fazer_timelapse.py.", "Vídeo:")
 item("stop motion exibido quadro a quadro a 8 qps (Timer trocando a textura); interpolação com Tween do Godot no robô, nos botões, nos cartões e nos carimbos; animação por quadros desenhada em código (_draw) no minigame de FPS; tudo gerado em tempo real.", "Animação:")
 
 # ------------------------------------------------------------------ 5. equipamentos e software
 doc.add_heading("5. Equipamentos de captura", 1)
-item(CFG.get("celular", "celular") + ": câmera para as fotos do stop motion. Os efeitos sonoros foram gravados com ______. O vídeo é uma gravação da tela do computador.", "Celular")
+item(CFG.get("celular", "celular") + ": câmera para as fotos do stop motion.", "Celular")
+item("microfone do headset Redragon Zeus Pro, ligado ao computador, para gravar os 5 efeitos sonoros no Audacity. As falas do Quadrinho foram gravadas pela Gabriela com ______.", "Microfone:")
+item("o vídeo é uma gravação da tela do computador com o OBS Studio, enquanto eu desenhava o cenário no Aseprite.", "Tela:")
 item("apoio improvisado (pilha de livros) para manter a câmera parada.", "Suporte:")
 item("computador pessoal com Windows para desenho, tratamento e desenvolvimento.", "Computador:")
 doc.add_heading("6. Software e ferramentas", 1)
 tabela(["Software", "Uso"], [
     ["Godot Engine 4.7 (GDScript)", "Autoria do protótipo (telas, navegação, quiz, animações, síntese da música MIDI) e exportação do .exe"],
     ["Fontes Bungee, Atkinson Hyperlegible, Patrick Hand, Overpass, VT323, Pixelify Sans e IBM Plex Mono (Google Fonts, licença SIL OFL)", "Tipografia do jogo, uma fonte por papel: títulos, texto corrido (escolhida pela legibilidade), post-its, painel do elevador, visor, computador e números. Material de terceiros, gratuito e citado nos créditos"],
-    ["Figma", "Desenho vetorial do robô e do logo"],
-    ["Signal (signalmidi.app)", "Composição e exportação da música em MIDI"],
+    ["Figma", "Desenho vetorial do logo"],
+    ["BandLab (bandlab.com)", "Composição e exportação da música em MIDI"],
     ["Python 3 + Pillow", "Script de tratamento das fotos e montagem das comparações"],
     ["FFmpeg", "Tratamento do áudio e conversão do vídeo"],
-    ["Google Docs e Google Slides", "Relatório e apresentação"],
+    ["Aseprite", "Cenário em pixel art (640 × 360, em camadas)"],
+    ["______", "Pixel art dos personagens (Gabriela) e gravação das falas"],
+    ["Audacity", "Gravação dos efeitos sonoros"],
+    ["OBS Studio", "Gravação da tela enquanto desenhei o cenário (vídeo)"],
+    ["python-docx, PptxGenJS e LibreOffice", "Geração do relatório (.docx e .pdf) e dos slides (.pptx)"],
     ["Claude (assistente de IA)", "Apoio na programação"],
 ], [6.0, 10.6])
 
@@ -231,6 +237,8 @@ tabela(["Problema", "Solução"], [
     ["O arquivo .mid não é um recurso que o Godot importa", "Incluir *.mid no filtro de exportação para ele ir dentro do .exe"],
     ["Gravação do cenário com 3 h 38 min e 9,9 GB, grande demais para o jogo e para o GitHub", "Juntada sem recodificar (original no Drive) e time-lapse 150× a partir dos quadros-chave: 87 s e 6,7 MB"],
     ["Ruído de fundo nas gravações", "Filtro passa-alta, redução de ruído e normalização de volume"],
+    ["Parte das falas foi gravada para um roteiro anterior do jogo", "Só as falas que batem com o texto atual tocam; o jogo acha a voz pelo começo do texto e, sem voz, usa o som de digitação"],
+    ["Personagens em pixel art pequenos (120 × 160) ficariam borrados ampliados", "Ampliação inteira (2×) sem suavização nos diálogos; nos painéis menores, redução com suavização"],
     ["Garantir que o quiz cubra os minigames", "Sorteio com pelo menos uma pergunta de cada minigame"],
 ], [7.6, 9.0])
 
@@ -238,8 +246,8 @@ tabela(["Problema", "Solução"], [
 doc.add_heading("8. Material antes e depois do tratamento", 1)
 figura(REL / "antes_depois_foto.jpg", "Foto do stop motion: original do celular e tratada", 16)
 figura(REL / "stopmotion_quadros.jpg", "Os 72 quadros do stop motion tratados", 15)
-figura(REL / "onda_antes.png", "Forma de onda do carimbo original (2,3 s, quase tudo silêncio)", 15)
-figura(REL / "onda_depois.png", "Forma de onda do carimbo tratado (silêncio cortado, ruído reduzido e volume normalizado)", 15)
+figura(REL / "onda_antes.png", "Forma de onda da fala de abertura do Quadrinho, original", 15)
+figura(REL / "onda_depois.png", "Forma de onda da fala de abertura tratada (ruído reduzido, voz robótica e volume normalizado)", 15)
 if (REL / "video_antes.jpg").exists() and (REL / "video_depois.jpg").exists():
     par = doc.add_paragraph(); par.alignment = WD_ALIGN_PARAGRAPH.CENTER
     par.add_run().add_picture(str(REL / "video_antes.jpg"), height=Cm(6))

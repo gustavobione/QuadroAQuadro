@@ -12,7 +12,7 @@ Responda com base em arquivos, não de memória.
    - `midias_brutas/`: `fotos/` (72 HEIC), `audio/`, `figma/` (`logo.svg`, `robo.svg`, `hud/`), `prints/`, algum `*.mid`. Os vídeos brutos ficam fora do projeto (Downloads e Drive).
    - `jogo_godot/assets/`: `stopmotion/` (72), `cenario/`, `video/bastidores.ogv`, `img/` (logo, robo, gerente_*), `audio/`, `music/trilha.mid`.
    - Linha `MIDIAS:` do teste (`ferramentas/testar_godot.ps1`, ou `Godot_console --headless --path jogo_godot -- --teste`): diz o que ainda está "provisorio".
-   - `ferramentas/cfg.json`: turma, celular, matrícula da Gabriela.
+   - `ferramentas/cfg.json`: turma e celular.
    - `entrega/`: `.exe`, e depois `.docx`, `.pdf`, `.pptx`.
 3. Responda em no máximo 12 linhas:
    - o que está pronto;

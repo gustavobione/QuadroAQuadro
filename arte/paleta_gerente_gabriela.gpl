@@ -1,0 +1,19 @@
+GIMP Palette
+Name: Gerente (pixel art da Gabriela, 02/12)
+Columns: 5
+#
+255 208 170	#ffd0aa pele (luz)
+237 153 131	#ed9983 pele (meio)
+255 158 133	#ff9e85 pele (rosado)
+217 131 118	#d98376 pele (sombra)
+207 118  96	#cf7660 pele (sombra escura)
+ 45  45  43	#2d2d2b cabelo e barba
+ 62  62  60	#3e3e3c cabelo (luz)
+ 44  57  66	#2c3942 armacao dos oculos
+136  47  47	#882f2f paleto vinho
+  8 117 136	#087588 camisa (luz)
+  2 105 123	#02697b camisa
+  8  76  88	#084c58 camisa (sombra)
+  8  61  70	#083d46 camisa (sombra escura)
+242 235 235	#f2ebeb dentes e brilho
+233 219 219	#e9dbdb dentes (sombra)

@@ -1,5 +1,10 @@
 ; Engine configuration file.
-; Quadro a Quadro - demo educativa sobre Animação (Sistemas Multimídia), versão 2 (intensivo de 2 dias)
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 
@@ -16,7 +21,6 @@ config/icon="res://icon.svg"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
 
 [rendering]
 

@@ -1,0 +1,23 @@
+GIMP Palette
+Name: Quadrinho (pixel art da Gabriela, 02/12)
+Columns: 4
+#
+185 170 154	#b9aa9a carcaca bege (luz)
+196 178 158	#c4b29e carcaca bege (realce)
+167 120 107	#a7726b carcaca (sombra)
+167 132 117	#a78475 carcaca (sombra clara)
+136  93  74	#885d4a antena e lateral
+ 72  29  38	#481d26 contorno e boca
+ 75  57  67	#4b3943 contorno claro
+ 42  20  32	#2a1420 contorno escuro
+ 57  37  48	#392530 olhos
+ 17 174  43	#11ae2b tela verde
+ 16 171  43	#10ab2b tela verde (sombra)
+  3 185  36	#03b924 tela verde (luz)
+106 190  48	#6abe30 simbolo de certo
+251 242  54	#fbf236 plaquinha amarela
+193   0   3	#c10003 gravata (sombra)
+221  22  25	#dd1619 gravata
+172  50  50	#ac3232 X de erro
+ 10 246 246	#0af6f6 base flutuante (ciano)
+  0   0   0	#000000 detalhes

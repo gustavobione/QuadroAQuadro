@@ -211,6 +211,10 @@ def nomear_audios(brutos):
     pares, usados, falas, resto = [], set(), 0, []
     for p in brutos:
         baixo = p.name.lower()
+        # Falas da Gabriela (02/12): o nome do arquivo já é o nome usado no jogo (fala_abertura.m4a).
+        if baixo.startswith("fala_") and not p.stem[5:].isdigit():
+            pares.append((p, p.stem.lower()))
+            continue
         nome = next((n for n, chaves in SONS_POR_NOME if n not in usados and any(c in baixo for c in chaves)), None)
         if nome is None and "fala" in baixo and falas < FALAS:
             falas += 1
@@ -233,7 +237,7 @@ def tratar_audio():
     (ASSETS / "audio").mkdir(parents=True, exist_ok=True)
     mapa = {}
     pares = nomear_audios(brutos)
-    exemplo = next((n for _, n in pares if n == "fala_01"), None) or next((n for _, n in pares if n == "sfx_carimbo"), pares[0][1])
+    exemplo = next((n for _, n in pares if n in ("fala_abertura", "fala_01")), None) or next((n for _, n in pares if n == "sfx_carimbo"), pares[0][1])
     for p, nome in pares:
         filtros = [FILTRO_LIMPEZA]
         if nome.startswith("fala"):
@@ -347,6 +351,27 @@ def tratar_desenhos():
     return img
 
 
+def tratar_personagens():
+    """Pixel art dos personagens (Gabriela, Aseprite/02-12): robo_<expressão>.png e gerente.png.
+    São imagens matriciais pequenas (120 × 160); o jogo amplia sem suavizar. Só copia."""
+    pasta = BRUTAS / "personagens"
+    if not pasta.exists():
+        return {}
+    (ASSETS / "img").mkdir(parents=True, exist_ok=True)
+    (EDITADAS / "personagens").mkdir(parents=True, exist_ok=True)
+    img = {}
+    for p in sorted(pasta.glob("*.png")):
+        nome = p.stem.lower().replace(" ", "_")
+        (ASSETS / "img" / (nome + ".png")).write_bytes(p.read_bytes())
+        (EDITADAS / "personagens" / (nome + ".png")).write_bytes(p.read_bytes())
+        with Image.open(p) as im:
+            info["desenhos"].append({"arquivo": p.name, "kb": kb(p), "usado_como": nome + ".png",
+                                     "res": "%dx%d" % im.size, "tipo": "pixel art (matricial)"})
+        img[nome] = "assets/img/" + nome + ".png"
+    print("personagens:", list(img))
+    return img
+
+
 def main():
     RELAT.mkdir(parents=True, exist_ok=True)
     manifesto = {"quadros": [], "img": {}, "audio": {}, "video": None}
@@ -355,6 +380,7 @@ def main():
     manifesto["audio"] = tratar_audio()
     manifesto["video"] = tratar_video()
     manifesto["img"] = tratar_desenhos()
+    manifesto["img"].update(tratar_personagens())
     tratar_midi()
     antigo.write_text("// Gerado automaticamente por processar_midias.py (mídias disponíveis).\n"
                       "window.MANIFESTO = %s;\n" % json.dumps(manifesto, ensure_ascii=False, indent=2), encoding="utf-8")

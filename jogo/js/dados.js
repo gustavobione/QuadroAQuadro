@@ -6,17 +6,17 @@ window.DADOS = {
   ROBO: "Quadrinho",
 
   FALAS: {
-    abertura:   { audio: "fala_01", texto: "Olá! Eu sou o Quadrinho, a IA do estúdio. Eu pesquiso e te ajudo, mas quem decide é você. Escolha uma tarefa no quadro." },
-    stopmotion: { audio: "fala_02", texto: "Animação é uma sequência de quadros. No stop motion, cada foto é um quadro. Coloque as fotos na ordem certa." },
-    fps:        { audio: "fala_03", texto: "FPS são quadros por segundo. Com poucos quadros, a cena trava. Teste e veja a diferença." },
-    acerto:     { audio: "fala_04", texto: "Processando... aprovado! Você aprende rápido, para um humano." },
-    erro:       { audio: "fala_05", texto: "Erro detectado. Tente de novo." },
-    avaliacao:  { audio: "fala_06", texto: "Dia de avaliação! A gerente preparou as perguntas. Boa sorte." },
-    manual:     { audio: "",        texto: "Este é o Manual do Estagiário. Consulte quando quiser, em qualquer ordem. Eu não conto para a gerente." },
+    abertura:   { audio: "fala_abertura", texto: "Olá! Eu sou o Quadrinho, a IA do estúdio. Eu pesquiso e te ajudo, mas quem decide é você. Escolha uma tarefa no quadro." },
+    stopmotion: { audio: "fala_stopmotion", texto: "Animação é uma sequência de quadros. No stop motion, cada foto é um quadro. Coloque as fotos na ordem certa." },
+    fps:        { audio: "fala_fps", texto: "FPS são quadros por segundo. Com poucos quadros, a cena trava. Teste e veja a diferença." },
+    acerto:     { audio: "fala_aprovado", texto: "Processando... aprovado! Você aprende rápido, para um humano." },
+    erro:       { audio: "fala_erro", texto: "Erro detectado. Tente de novo." },
+    avaliacao:  { audio: "fala_avaliacao", texto: "Dia de avaliação! O gerente preparou as perguntas. Boa sorte." },
+    manual:     { audio: "fala_manual", texto: "Este é o Manual do Estagiário. Consulte quando quiser, em qualquer ordem. Eu não conto para o gerente." },
     // v2 (intensivo de 2 dias): falas do Quadrinho só em texto
     dica:       { audio: "",        texto: "Pesquisei para você: a resposta está na página {n} do manual. Abri ela aí." },
     fimDia:     { audio: "",        texto: "Quadro limpo! Dia {d} concluído. Até amanhã." },
-    contratado: { audio: "fala_04", texto: "Processando... contratado! Agora somos colegas de estúdio." },
+    contratado: { audio: "fala_contratado", texto: "Contratado! O gerente gostou do que viu. Bem-vindo à equipe de animação!" },
     consolo:    { audio: "",        texto: "Da próxima vez, pergunte mais para mim." },
     // Godot: o Quadrinho só existe dentro do computador
     definicao:  { audio: "",        texto: "Antes de tudo, a definição clássica: animação é a ilusão de movimento criada por uma série de imagens em quadros sucessivos, exibidas a uma certa taxa de quadros por segundo." },
@@ -26,7 +26,7 @@ window.DADOS = {
   // ---------------------------------------------------------------- v2: intensivo
   // História e falas: contexto/13_mundo_e_roteiro.md · regras: contexto/14_especificacao_v2_intensivo.md
 
-  GERENTE: "Helena Reynaud",
+  GERENTE: "Henrique Reynaud",
 
   FALAS_GERENTE: {
     chegada: "Bem-vindo ao intensivo do Lanterna Mágica. São 2 dias, 4 candidatos e 2 vagas. Hoje e amanhã você recebe tarefas no quadro, e eu reviso tudo à noite. No fim de amanhã tem a avaliação final.",
@@ -64,7 +64,7 @@ window.DADOS = {
     { cartoes: ["revisao", "celuloide", "keyframe", "pedidos_computador"], nivel: ["dificil", "dificil", "dificil", "dificil"], avaliacaoFinal: true }
   ],
 
-  // app/tema: usados só no Godot (nome do programa no computador e tema citado pela gerente).
+  // app/tema: usados só no Godot (nome do programa no computador e tema citado pelo gerente).
   CARTOES: {
     montar_sm:   { nome: "Montar stop motion", minigame: "sm",  revisao: false, app: "QuadroShop", tema: "stop motion" },
     revisar_sm:  { nome: "Revisar stop motion", minigame: "sm",  revisao: true, app: "QuadroShop", tema: "stop motion" },

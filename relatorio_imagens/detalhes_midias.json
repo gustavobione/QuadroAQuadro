@@ -579,6 +579,33 @@
   ],
   "audio": [
     {
+      "bruto": "03_Plin Copo.wav",
+      "bruto_kb": 171.2,
+      "bruto_dur": 1.99,
+      "editado": "sfx_acerto.mp3",
+      "editado_kb": 5.3,
+      "editado_dur": 0.27,
+      "robo": false
+    },
+    {
+      "bruto": "05_Typing.wav",
+      "bruto_kb": 502.3,
+      "bruto_dur": 5.83,
+      "editado": "sfx_digitando.mp3",
+      "editado_kb": 60.5,
+      "editado_dur": 3.81,
+      "robo": false
+    },
+    {
+      "bruto": "04_Bzzz.wav",
+      "bruto_kb": 115.2,
+      "bruto_dur": 1.34,
+      "editado": "sfx_erro.mp3",
+      "editado_kb": 7.0,
+      "editado_dur": 0.38,
+      "robo": false
+    },
+    {
       "bruto": "01_Carimbo.wav",
       "bruto_kb": 200.9,
       "bruto_dur": 2.33,
@@ -597,31 +624,256 @@
       "robo": false
     },
     {
-      "bruto": "03_Plin Copo.wav",
-      "bruto_kb": 171.2,
-      "bruto_dur": 1.99,
-      "editado": "sfx_acerto.mp3",
-      "editado_kb": 5.3,
-      "editado_dur": 0.27,
-      "robo": false
+      "bruto": "fala_nao_quadros_trocados.m4a",
+      "bruto_kb": 111.4,
+      "bruto_dur": 4.44,
+      "editado": "fala_nao_quadros_trocados.mp3",
+      "editado_kb": 70.2,
+      "editado_dur": 4.44,
+      "robo": true
     },
     {
-      "bruto": "04_Bzzz.wav",
-      "bruto_kb": 115.2,
-      "bruto_dur": 1.34,
-      "editado": "sfx_erro.mp3",
-      "editado_kb": 7.0,
-      "editado_dur": 0.38,
-      "robo": false
+      "bruto": "fala_certo_ordem_certa.m4a",
+      "bruto_kb": 112.5,
+      "bruto_dur": 4.48,
+      "editado": "fala_certo_ordem_certa.mp3",
+      "editado_kb": 71.1,
+      "editado_dur": 4.48,
+      "robo": true
     },
     {
-      "bruto": "05_Typing.wav",
-      "bruto_kb": 502.3,
-      "bruto_dur": 5.83,
-      "editado": "sfx_digitando.mp3",
-      "editado_kb": 60.5,
-      "editado_dur": 3.81,
-      "robo": false
+      "bruto": "fala_teste_3_valores.m4a",
+      "bruto_kb": 89.5,
+      "bruto_dur": 3.54,
+      "editado": "fala_teste_3_valores.mp3",
+      "editado_kb": 56.4,
+      "editado_dur": 3.54,
+      "robo": true
+    },
+    {
+      "bruto": "fala_certo_6fps_travado.m4a",
+      "bruto_kb": 147.3,
+      "bruto_dur": 5.89,
+      "editado": "fala_certo_6fps_travado.mp3",
+      "editado_kb": 93.1,
+      "editado_dur": 5.89,
+      "robo": true
+    },
+    {
+      "bruto": "fala_nao_6fps.m4a",
+      "bruto_kb": 101.0,
+      "bruto_dur": 4.01,
+      "editado": "fala_nao_6fps.mp3",
+      "editado_kb": 63.7,
+      "editado_dur": 4.01,
+      "robo": true
+    },
+    {
+      "bruto": "fala_certo_24fps_suave.m4a",
+      "bruto_kb": 139.3,
+      "bruto_dur": 5.57,
+      "editado": "fala_certo_24fps_suave.mp3",
+      "editado_kb": 88.2,
+      "editado_dur": 5.57,
+      "robo": true
+    },
+    {
+      "bruto": "fala_nao_24fps.m4a",
+      "bruto_kb": 105.7,
+      "bruto_dur": 4.2,
+      "editado": "fala_nao_24fps.mp3",
+      "editado_kb": 66.6,
+      "editado_dur": 4.2,
+      "robo": true
+    },
+    {
+      "bruto": "fala_tarefa_concluida.m4a",
+      "bruto_kb": 83.3,
+      "bruto_dur": 3.31,
+      "editado": "fala_tarefa_concluida.mp3",
+      "editado_kb": 52.7,
+      "editado_dur": 3.31,
+      "robo": true
+    },
+    {
+      "bruto": "fala_manual.m4a",
+      "bruto_kb": 159.1,
+      "bruto_dur": 6.36,
+      "editado": "fala_manual.mp3",
+      "editado_kb": 100.5,
+      "editado_dur": 6.36,
+      "robo": true
+    },
+    {
+      "bruto": "fala_elevador.m4a",
+      "bruto_kb": 79.1,
+      "bruto_dur": 3.14,
+      "editado": "fala_elevador.mp3",
+      "editado_kb": 50.2,
+      "editado_dur": 3.14,
+      "robo": true
+    },
+    {
+      "bruto": "fala_ja_no_setor.m4a",
+      "bruto_kb": 113.6,
+      "bruto_dur": 4.52,
+      "editado": "fala_ja_no_setor.mp3",
+      "editado_kb": 71.9,
+      "editado_dur": 4.52,
+      "robo": true
+    },
+    {
+      "bruto": "fala_setor_trancado.m4a",
+      "bruto_kb": 127.8,
+      "bruto_dur": 5.1,
+      "editado": "fala_setor_trancado.mp3",
+      "editado_kb": 80.9,
+      "editado_dur": 5.1,
+      "robo": true
+    },
+    {
+      "bruto": "fala_abertura.m4a",
+      "bruto_kb": 198.5,
+      "bruto_dur": 7.96,
+      "editado": "fala_abertura.mp3",
+      "editado_kb": 125.3,
+      "editado_dur": 7.96,
+      "robo": true
+    },
+    {
+      "bruto": "fala_stopmotion.m4a",
+      "bruto_kb": 173.9,
+      "bruto_dur": 6.95,
+      "editado": "fala_stopmotion.mp3",
+      "editado_kb": 109.8,
+      "editado_dur": 6.95,
+      "robo": true
+    },
+    {
+      "bruto": "fala_fps.m4a",
+      "bruto_kb": 170.7,
+      "bruto_dur": 6.83,
+      "editado": "fala_fps.mp3",
+      "editado_kb": 107.8,
+      "editado_dur": 6.83,
+      "robo": true
+    },
+    {
+      "bruto": "fala_aprovado.m4a",
+      "bruto_kb": 138.4,
+      "bruto_dur": 5.53,
+      "editado": "fala_aprovado.mp3",
+      "editado_kb": 87.4,
+      "editado_dur": 5.53,
+      "robo": true
+    },
+    {
+      "bruto": "fala_sequencia_perfeita.m4a",
+      "bruto_kb": 97.7,
+      "bruto_dur": 3.88,
+      "editado": "fala_sequencia_perfeita.mp3",
+      "editado_kb": 61.7,
+      "editado_dur": 3.88,
+      "robo": true
+    },
+    {
+      "bruto": "fala_24fps_mais_suave.m4a",
+      "bruto_kb": 136.8,
+      "bruto_dur": 5.46,
+      "editado": "fala_24fps_mais_suave.mp3",
+      "editado_kb": 86.6,
+      "editado_dur": 5.46,
+      "robo": true
+    },
+    {
+      "bruto": "fala_contratado.m4a",
+      "bruto_kb": 122.0,
+      "bruto_dur": 4.86,
+      "editado": "fala_contratado.mp3",
+      "editado_kb": 77.2,
+      "editado_dur": 4.86,
+      "robo": true
+    },
+    {
+      "bruto": "fala_erro.m4a",
+      "bruto_kb": 104.7,
+      "bruto_dur": 4.16,
+      "editado": "fala_erro.mp3",
+      "editado_kb": 66.2,
+      "editado_dur": 4.16,
+      "robo": true
+    },
+    {
+      "bruto": "fala_quadro_fora_de_ordem.m4a",
+      "bruto_kb": 152.1,
+      "bruto_dur": 6.08,
+      "editado": "fala_quadro_fora_de_ordem.mp3",
+      "editado_kb": 96.0,
+      "editado_dur": 6.08,
+      "robo": true
+    },
+    {
+      "bruto": "fala_avaliacao.m4a",
+      "bruto_kb": 114.9,
+      "bruto_dur": 4.59,
+      "editado": "fala_avaliacao.mp3",
+      "editado_kb": 72.7,
+      "editado_dur": 4.59,
+      "robo": true
+    },
+    {
+      "bruto": "fala_tarefas_concluidas.m4a",
+      "bruto_kb": 119.8,
+      "bruto_dur": 4.78,
+      "editado": "fala_tarefas_concluidas.mp3",
+      "editado_kb": 75.6,
+      "editado_dur": 4.78,
+      "robo": true
+    },
+    {
+      "bruto": "fala_fotos_embaralhadas.m4a",
+      "bruto_kb": 92.3,
+      "bruto_dur": 3.67,
+      "editado": "fala_fotos_embaralhadas.mp3",
+      "editado_kb": 58.4,
+      "editado_dur": 3.67,
+      "robo": true
+    },
+    {
+      "bruto": "fala_gerente_quer_falar.m4a",
+      "bruto_kb": 87.0,
+      "bruto_dur": 3.46,
+      "editado": "fala_gerente_quer_falar.mp3",
+      "editado_kb": 55.1,
+      "editado_dur": 3.46,
+      "robo": true
+    },
+    {
+      "bruto": "fala_faltam_quadros.m4a",
+      "bruto_kb": 103.4,
+      "bruto_dur": 4.12,
+      "editado": "fala_faltam_quadros.mp3",
+      "editado_kb": 65.3,
+      "editado_dur": 4.12,
+      "robo": true
+    },
+    {
+      "bruto": "fala_assista_e_carimbe.m4a",
+      "bruto_kb": 91.8,
+      "bruto_dur": 3.65,
+      "editado": "fala_assista_e_carimbe.mp3",
+      "editado_kb": 58.0,
+      "editado_dur": 3.65,
+      "robo": true
+    },
+    {
+      "bruto": "fala_certo_quadros_trocados.m4a",
+      "bruto_kb": 121.2,
+      "bruto_dur": 4.82,
+      "editado": "fala_certo_quadros_trocados.mp3",
+      "editado_kb": 76.4,
+      "editado_dur": 4.82,
+      "robo": true
     }
   ],
   "video": [
@@ -636,6 +888,42 @@
       "editado_dur": 87.5
     }
   ],
-  "desenhos": [],
+  "desenhos": [
+    {
+      "arquivo": "gerente.png",
+      "kb": 2.9,
+      "usado_como": "gerente.png",
+      "res": "120x160",
+      "tipo": "pixel art (matricial)"
+    },
+    {
+      "arquivo": "robo_acerto.png",
+      "kb": 4.6,
+      "usado_como": "robo_acerto.png",
+      "res": "120x160",
+      "tipo": "pixel art (matricial)"
+    },
+    {
+      "arquivo": "robo_confuso.png",
+      "kb": 4.5,
+      "usado_como": "robo_confuso.png",
+      "res": "120x160",
+      "tipo": "pixel art (matricial)"
+    },
+    {
+      "arquivo": "robo_erro.png",
+      "kb": 4.6,
+      "usado_como": "robo_erro.png",
+      "res": "120x160",
+      "tipo": "pixel art (matricial)"
+    },
+    {
+      "arquivo": "robo_normal.png",
+      "kb": 4.6,
+      "usado_como": "robo_normal.png",
+      "res": "120x160",
+      "tipo": "pixel art (matricial)"
+    }
+  ],
   "midi": []
 }

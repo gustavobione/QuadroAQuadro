@@ -2,11 +2,20 @@
 
 Escrito em 30/11/2026, dia da entrega. Situação: o jogo Godot está pronto e testado. **Atualização 30/11, madrugada:** as 72 fotos do stop motion chegaram e já estão no jogo. Combinado: áudio hoje, logo amanhã, vídeo em time-lapse (o Gustavo manda). Antes disso, não existia nenhuma mídia real (`midias_brutas/` está vazia). Tudo o que aparece hoje é provisório feito em código. As 6 mídias são o que falta para a nota.
 
-Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Correa** (matrícula 01701267). O amigo pixel artist é de fora do grupo.
+Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Correa** (matrícula 01701267); ela saiu em 30/11 e voltou em 02/12. O amigo pixel artist é de fora do grupo.
 
 ---
 
-## 0. Estado em 30/11, madrugada (leia isto primeiro)
+## 0. Estado em 02/12 (leia isto primeiro; a apresentação foi adiada para 03/12)
+
+- [x] Gabriela voltou: 28 falas do Quadrinho (14 tocam no jogo) e pixel art do Quadrinho (4 expressões) e do gerente, que agora é homem (Henrique Reynaud). Teste: `robo=real gerente=real efeitos=5 de 5 falas=14 de 14`.
+- [x] Desenhos provisórios feitos em código (robô e gerente em SVG, ícone de carimbo) apagados.
+- [ ] **Logo vetorial (SVG do Figma)**: única mídia obrigatória que falta. Sem ele, a "imagem vetorial" não existe.
+- [ ] **Música MIDI**: o `.mid` do AnimaLab da Gabriela toca no jogo (testado), mas só entra se ela confirmar que compôs; senão, fazer no BandLab (`19_guia_trilha_bandlab.md`).
+- [ ] Gabriela regravar 4 falas que dizem "a gerente": `fala_contratado`, `fala_avaliacao`, `fala_manual` e `fala_gerente_quer_falar` (esta última não é usada).
+- [ ] Relatório: com que programa a Gabriela desenhou e com que microfone/programa gravou as falas (hoje `______`).
+
+## 0b. Estado em 30/11, madrugada (histórico)
 
 ### Feito
 
@@ -24,19 +33,20 @@ Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Co
 
 ### Falta: mídias obrigatórias
 
+- [ ] **Guia: `20_guia_personagens_e_logo.md`** (paleta `arte/paleta_personagens.gpl`).
 - [ ] **Imagem vetorial (sem isto falta 1 das 6 mídias):** `logo.svg` (Figma, 860 × 270) e `robo.svg` (Quadrinho, 280 × 380) → `midias_brutas/figma/`.
 - [x] **Áudio digitalizado (30/11):** 5 efeitos gravados pelo Gustavo em `midias_brutas/audio/` (`01_Carimbo`, `02_Clique Caneta`, `03_Plin Copo`, `04_Bzzz`, `05_Typing`, WAV 44,1 kHz mono). Sem falas: a digitação toca enquanto o texto aparece. Tratados e no jogo (teste: `efeitos=5 de 5`). Falta dizer **com que aparelho/programa gravou** (relatório: `______`).
-- [ ] **Música MIDI:** `trilha.mid` (Signal, ou BandLab se exportar .mid; sem loops prontos) → `midias_brutas/`.
+- [ ] **Música MIDI:** no BandLab, seguindo `19_guia_trilha_bandlab.md` (16 compassos, 100 BPM, Dó maior, sem loops nem SongStarter). Um .mid por trilha + MP3 da mixagem → `midias_brutas/musica/`; o Claude junta os .mid.
 - [ ] Prints do processo → `midias_brutas/prints/` (Figma, Signal, Aseprite, foto do celular montado para o stop motion).
 
 ### Falta: informações
 
-- [x] Matrícula da Gabriela: 01701267 (nome completo: Gabriela Caetano Correa).
+- [x] Gabriela voltou ao grupo (02/12): créditos, relatório e slides com os dois.
 - [ ] Programa usado para gravar a tela, e confirmar se o cenário foi feito no Aseprite (relatório).
 
 ### Falta: arte (o jogo funciona sem, mas aparece "provisório")
 
-- [ ] Gerente Helena: retrato nas expressões normal, satisfeita, séria, preocupada e sorrindo (`gerente_<expressão>.png` ou um só `gerente.png`). Hoje é um desenho provisório em código.
+- [ ] Gerente Helena em pixel art (Aseprite), 96 × 128, 5 expressões: `gerente_normal`, `_satisfeita`, `_seria`, `_preocupada`, `_sorrindo` → `midias_brutas/pixel/gerente/`. Hoje é um desenho provisório em código.
 - [ ] Quadrinho: vem do `robo.svg` acima.
 - [ ] (opcional) Arte da tela inicial atrás do logo.
 
@@ -68,7 +78,7 @@ Exportar em SVG para `midias_brutas/figma/hud/`; depois o Claude troca o que est
    - `midias_editadas`, incluindo os vídeos do stop motion e o time-lapse;
    - pasta do jogo e o `.exe`;
    - relatório PDF + DOCX e slides PPTX.
-5. Gabriela ensaiar com as notas dos slides (15 min); pedir HDMI e caixa de som; conferir a leitura dos textos do computador no projetor (o programa aparece em 83,5% dentro da moldura).
+5. Ensaiar com as notas dos slides (15 min); pedir HDMI e caixa de som; conferir a leitura dos textos do computador no projetor (o programa aparece em 83,5% dentro da moldura).
 
 ---
 
@@ -184,8 +194,6 @@ O que saber:
 
 - [x] Turma: 6NA
 - [x] Modelo do celular: iPhone 11 Pro Max (lido do EXIF das fotos; confirme)
-- [x] Matrícula da Gabriela: 01701267
-- [x] Professor avisado de que a Gabriela está no grupo
 
 ### Fechamento
 
@@ -195,7 +203,7 @@ O que saber:
 - [ ] Reexportar `entrega/QuadroAQuadro.exe` (pedir ao Claude Code) e **testar o .exe em outro PC**
 - [ ] Gerar relatório (.docx + .pdf) e slides (.pptx): skill `gerar-entrega`
 - [ ] Organizar o Drive, tudo solto, sem compactar: `midias_brutas`, `midias_editadas`, pasta do jogo + `.exe`, relatório PDF e DOCX, slides PPTX
-- [ ] Gabriela ensaiar com as notas dos slides (15 min). Pedir HDMI e caixa de som antes, se for preciso.
+- [ ] Ensaiar com as notas dos slides (15 min). Pedir HDMI e caixa de som antes, se for preciso.
 
 ### Kit de HUD no Figma (opcional, não dá nota extra obrigatória)
 
@@ -252,7 +260,7 @@ Não conta como mídia. Recomendado entrar só na versão que continua depois da
 
 | Requisito | Situação | Onde / o que falta |
 | --- | --- | --- |
-| Proposta enviada | ✅ Feito | `02_proposta_enviada.md` (só com o Gustavo; avisar sobre a Gabriela) |
+| Proposta enviada | ✅ Feito | `02_proposta_enviada.md` (só com o Gustavo; avisar o professor de que a Gabriela está no grupo) |
 | Software educacional sobre Animação | ✅ Feito | Jogo Godot, `entrega/QuadroAQuadro.exe` |
 | Navegação não-linear | ✅ Feito | Escritório → kanban/computador em qualquer ordem, sair no meio, manual sempre aberto |
 | Feito com programação | ✅ Feito | Godot 4.7 + GDScript |
@@ -266,9 +274,9 @@ Não conta como mídia. Recomendado entrar só na versão que continua depois da
 | Animação | ⚠️ Parcial | Código pronto (interpolação, quadros-chave, camadas, bola de FPS); o stop motion real depende das fotos |
 | Material editado e não editado | ❌ Falta | Gerados pelo script depois das mídias |
 | Antes e depois | ❌ Falta | Gerado pelo script (`relatorio_imagens/`) |
-| Relatório PDF + texto | ⚠️ Gerador pronto | Gerar depois das mídias; preencher turma, celular e matrícula da Gabriela |
+| Relatório PDF + texto | ⚠️ Gerador pronto | Gerar depois das mídias; turma e celular já em cfg.json |
 | Slides PowerPoint | ⚠️ Gerador pronto | Gerar depois das mídias (capturas reais) |
-| Apresentação 15 min | ⚠️ Notas prontas | Gabriela ensaiar; testar o `.exe` no PC da sala; pedir HDMI e som |
+| Apresentação 15 min | ⚠️ Notas prontas | Gustavo ensaiar; testar o `.exe` no PC da sala; pedir HDMI e som |
 | Equipe nos créditos | ✅ Feito | Jogo (Godot e HTML), capa do relatório e slides |
 
 ---

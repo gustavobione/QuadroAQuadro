@@ -26,22 +26,23 @@ const C_PAPEL := Color("f3ead8")
 const C_SM := Color("7fa7d9")
 const C_FPS := Color("ffd166")
 
-const ROBO_SVG := '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160"><rect x="56" y="4" width="8" height="18" fill="#aab3cc"/><circle cx="60" cy="6" r="6" fill="#ff8a3d"/><rect x="14" y="22" width="92" height="70" rx="14" fill="#aab3cc"/><rect x="24" y="32" width="72" height="50" rx="8" fill="#141a26"/><circle cx="46" cy="55" r="7" fill="#7fe3ff"/><circle cx="74" cy="55" r="7" fill="#7fe3ff"/><rect x="30" y="98" width="60" height="50" rx="10" fill="#8a93ad"/></svg>'
-
-const BOCAS := {
-	"normal": '<path d="M48 106 Q60 112 72 106" stroke="#141a26" stroke-width="4" fill="none" stroke-linecap="round"/>',
-	"satisfeita": '<path d="M44 104 Q60 118 76 104" stroke="#141a26" stroke-width="4" fill="none" stroke-linecap="round"/>',
-	"sorrindo": '<path d="M42 102 Q60 124 78 102 Z" fill="#141a26"/>',
-	"seria": '<line x1="46" y1="108" x2="74" y2="108" stroke="#141a26" stroke-width="4" stroke-linecap="round"/>',
-	"preocupada": '<path d="M44 112 Q60 100 76 112" stroke="#141a26" stroke-width="4" fill="none" stroke-linecap="round"/><line x1="38" y1="70" x2="52" y2="76" stroke="#141a26" stroke-width="3"/><line x1="82" y1="70" x2="68" y2="76" stroke="#141a26" stroke-width="3"/>'
+# Falas gravadas pela Gabriela (02/12) que não estão em Dados.FALAS: quando o Quadrinho
+# diz um texto que começa com a frase gravada, a voz toca junto (no lugar do som de digitação).
+const VOZ_POR_INICIO := {
+	"Ainda faltam quadros na linha do tempo": "fala_faltam_quadros",
+	"As fotos estão embaralhadas. Monte a sequência na linha de cima": "fala_fotos_embaralhadas",
+	"Concluída! Volte para a mesa e escolha a próxima.": "fala_tarefa_concluida",
+	"Esse elevador leva aos outros setores do estúdio.": "fala_elevador",
+	"Você já está no setor de Animação.": "fala_ja_no_setor",
+	"Trancado: esse setor só abre no jogo completo": "fala_setor_trancado"
 }
 
-const ICONES := {
-	"manual": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 26 C38 18 22 18 12 22 V82 C22 78 38 78 50 86 C62 78 78 78 88 82 V22 C78 18 62 18 50 26Z" fill="#f3ead8"/><path d="M50 26 V86" stroke="#c9b892" stroke-width="3"/><g stroke="#c9b892" stroke-width="3"><line x1="20" y1="36" x2="42" y2="36"/><line x1="20" y1="48" x2="42" y2="48"/><line x1="58" y1="36" x2="80" y2="36"/><line x1="58" y1="48" x2="80" y2="48"/></g></svg>',
-	"tv": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="10" y="22" width="80" height="54" rx="8" fill="#3a4566"/><rect x="17" y="29" width="66" height="40" rx="4" fill="#141a26"/><polygon points="44,40 44,58 60,49" fill="#ff8a3d"/><rect x="38" y="78" width="24" height="6" fill="#aab3cc"/></svg>',
-	"elevador": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="22" y="12" width="56" height="78" rx="6" fill="#3a4566"/><rect x="28" y="22" width="20" height="62" fill="#141a26"/><rect x="52" y="22" width="20" height="62" fill="#141a26"/><polygon points="50,4 44,10 56,10" fill="#ff8a3d"/><circle cx="84" cy="44" r="5" fill="#ff8a3d"/><circle cx="84" cy="58" r="5" fill="#aab3cc"/></svg>',
-	"carimbo": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect x="15" y="4" width="10" height="16" rx="3" fill="#141a26"/><rect x="7" y="20" width="26" height="8" rx="2" fill="#141a26"/><rect x="5" y="31" width="30" height="5" rx="1" fill="#141a26"/></svg>'
-}
+
+func _voz_do_texto(texto: String) -> String:
+	for k in VOZ_POR_INICIO.keys():
+		if texto.begins_with(k):
+			return VOZ_POR_INICIO[k]
+	return ""
 
 # ---------------------------------------------------------------- estado
 
@@ -255,7 +256,7 @@ func _tocar_voz(nome: String) -> void:
 
 ## Mostra o texto letra por letra com o som de digitação (gravado pelo Gustavo) tocando
 ## até o texto terminar de aparecer.
-func _digitar(lbl: Label, texto: String) -> void:
+func _digitar(lbl: Label, texto: String, com_som: bool = true) -> void:
 	if lbl.has_meta("tw_digitar"):
 		var antigo: Tween = lbl.get_meta("tw_digitar")
 		if antigo != null and antigo.is_valid():
@@ -264,8 +265,10 @@ func _digitar(lbl: Label, texto: String) -> void:
 	var tw := lbl.create_tween()
 	tw.tween_property(lbl, "visible_ratio", 1.0, clampf(texto.length() * 0.015, 0.3, 2.5))
 	lbl.set_meta("tw_digitar", tw)
+	digitando.stop()
 	var s := _audio("sfx_digitando")
-	if s == null:
+	# Quando há voz gravada, ela toca no lugar da digitação.
+	if s == null or not com_som:
 		return
 	digitando.stream = s
 	digitando.play()
@@ -342,24 +345,23 @@ func _gerar_quadros_provisorios(qtd: int) -> Array:
 	return lista
 
 
-func _robo_tex() -> Texture2D:
-	var t := _tex_primeira("res://assets/img/robo")
-	return t if t != null else _svg_tex(ROBO_SVG, 3.0)
+## Quadrinho em pixel art (Gabriela): robo_normal, robo_acerto, robo_confuso, robo_erro (120 × 160).
+func _robo_tex(expr: String = "normal") -> Texture2D:
+	for nome in ["robo_" + expr, "robo_normal", "robo"]:
+		var t := _tex_primeira("res://assets/img/" + nome)
+		if t != null:
+			return t
+	return null
 
 
+## Gerente em pixel art (Gabriela): um desenho só (gerente.png); gerente_<expressão> se existir.
 func _gerente_tex(expr: String) -> Texture2D:
 	var t := _tex_primeira("res://assets/img/gerente_" + expr)
-	if t == null:
-		t = _tex_primeira("res://assets/img/gerente")
-	if t != null:
-		return t
-	var boca: String = BOCAS.get(expr, BOCAS["seria"])
-	var svg := '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160"><rect x="20" y="118" width="80" height="42" rx="14" fill="#5b6b8f"/><circle cx="60" cy="82" r="38" fill="#e8c4a8"/><path d="M22 80 Q24 36 60 38 Q96 36 98 80 Q90 54 60 52 Q30 54 22 80Z" fill="#9a9aa6"/><rect x="36" y="76" width="20" height="14" rx="3" fill="none" stroke="#141a26" stroke-width="3"/><rect x="64" y="76" width="20" height="14" rx="3" fill="none" stroke="#141a26" stroke-width="3"/><circle cx="46" cy="84" r="3" fill="#141a26"/><circle cx="74" cy="84" r="3" fill="#141a26"/>' + boca + '</svg>'
-	return _svg_tex(svg, 3.0)
+	return t if t != null else _tex_primeira("res://assets/img/gerente")
 
 
 func _e_provisorio(base: String) -> bool:
-	return _tex_primeira(base) == null
+	return _tex_primeira(base) == null and _tex_primeira(base + "_normal") == null
 
 
 ## Imagem com rótulo "provisório" por cima quando ainda não há a mídia real.
@@ -373,6 +375,9 @@ func _imagem(pai: Control, t: Texture2D, pos: Vector2, tam: Vector2, provisorio:
 	tr.pivot_offset = tam / 2.0
 	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pai.add_child(tr)
+	# Pixel art ampliada 2× ou mais: sem suavizar. Reduzida: suaviza, para não sumir pixel.
+	if t != null and tam.x >= t.get_width() * 2 and tam.y >= t.get_height() * 2:
+		tr.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	if provisorio:
 		var l := _rotulo(tr, "provisório", Vector2(0, tam.y - 24), tam.x, 13 if tam.x >= 90 else 9, C_TEXTO, true)
 		l.add_theme_color_override("font_outline_color", C_TINTA)
@@ -380,8 +385,16 @@ func _imagem(pai: Control, t: Texture2D, pos: Vector2, tam: Vector2, provisorio:
 	return tr
 
 
-func _robo_img(pai: Control, pos: Vector2, tam: Vector2) -> TextureRect:
-	return _imagem(pai, _robo_tex(), pos, tam, _e_provisorio("res://assets/img/robo"))
+func _robo_img(pai: Control, pos: Vector2, tam: Vector2, expr: String = "normal") -> TextureRect:
+	return _imagem(pai, _robo_tex(expr), pos, tam, _e_provisorio("res://assets/img/robo"))
+
+
+## Retrato do gerente num quadro 256 × 336 (o desenho é um busto: sem o quadro, ele parece cortado).
+func _retrato_gerente(pai: Control, expr: String, pos: Vector2) -> Panel:
+	var q := _painel(pai, pos, Vector2(256, 336), C_CARTAO, 16, C_TINTA)
+	q.clip_contents = true
+	_gerente_img(q, expr, Vector2(8, 16), Vector2(240, 320))
+	return q
 
 
 func _gerente_img(pai: Control, expr: String, pos: Vector2, tam: Vector2) -> TextureRect:
@@ -573,7 +586,7 @@ func _arte(nome: String, pai: Control) -> TextureRect:
 
 
 const FUNDOS_ARTE := {
-	"mesa": "escritorio_completo",      # diálogos da gerente: o escritório inteiro
+	"mesa": "escritorio_completo",      # diálogos do gerente: o escritório inteiro
 	"escritorio": "escritorio_fundo",   # escritório jogável: sem os objetos clicáveis
 	"quadro": "tela_quadro",            # quadro kanban de perto
 	"elevador": "tela_elevador",        # painel de botões do elevador
@@ -708,8 +721,22 @@ func _balao(pos: Vector2, largura: float, altura: float = 150.0) -> Dictionary:
 func _falar(b: Dictionary, texto: String, humor: String = "", aud: String = "") -> void:
 	var lbl: Label = b["texto"]
 	lbl.text = texto
-	_digitar(lbl, texto)
+	if aud == "":
+		aud = _voz_do_texto(texto)
+	_digitar(lbl, texto, aud == "" or _audio(aud) == null)
 	var r: TextureRect = b["robo"]
+	if is_instance_valid(r):
+		# Expressão desenhada pela Gabriela: acerto, confuso ou erro.
+		var expr := "normal"
+		if aud == str(Dados.FALAS["erro"]["audio"]) or texto.begins_with(_erro_texto()):
+			expr = "erro"
+		elif humor == "feliz":
+			expr = "acerto"
+		elif humor == "confuso":
+			expr = "confuso"
+		var t := _robo_tex(expr)
+		if t != null:
+			r.texture = t
 	if is_instance_valid(r) and humor != "":
 		var tw := r.create_tween()
 		if humor == "feliz":
@@ -837,19 +864,23 @@ func _dialogo_passo(falas: Array, i: int, ao_fim: Callable) -> void:
 	veu.mouse_filter = Control.MOUSE_FILTER_STOP
 	camada_dialogo.add_child(veu)
 	var gerente: bool = f.get("quem", "") == "gerente"
+	# Retratos 120 × 160 ampliados 2× (240 × 320), apoiados na base da tela.
 	if gerente:
-		_gerente_img(camada_dialogo, str(f.get("expr", "normal")), Vector2(100, H - 296), Vector2(256, 256))
+		_gerente_img(camada_dialogo, str(f.get("expr", "normal")), Vector2(116, H - 340), Vector2(240, 320))
 	else:
-		var r := _robo_img(camada_dialogo, Vector2(100, H - 296), Vector2(256, 256))
+		var r := _robo_img(camada_dialogo, Vector2(116, H - 340), Vector2(240, 320), str(f.get("expr", "normal")))
 		_flutuar(r)
 	var caixa := _painel(camada_dialogo, Vector2(380, H - 280), Vector2(860, 240), C_CARTAO)
 	_rotulo(caixa, (Dados.GERENTE + " · gerente") if gerente else Dados.ROBO, Vector2(26, 16), 600, 24, C_DESTAQUE)
 	var texto: String = f["texto"]
 	var lbl := _rotulo(caixa, texto, Vector2(26, 56), 808, 23)
-	_digitar(lbl, texto)
+	var aud: String = "" if gerente else str(f.get("audio", ""))
+	if aud == "" and not gerente:
+		aud = _voz_do_texto(texto)
+	_digitar(lbl, texto, aud == "" or _audio(aud) == null)
 	var b := _botao(caixa, "Continuar >", Vector2(640, 168), Vector2(196, 56), func() -> void: _dialogo_passo(falas, i + 1, ao_fim), "principal")
 	b.grab_focus()
-	_tocar_voz("" if gerente else str(f.get("audio", "")))
+	_tocar_voz(aud)
 
 
 # ---------------------------------------------------------------- save automático
@@ -986,8 +1017,9 @@ func _tela_creditos() -> void:
 		"Quadro a Quadro",
 		"Demo educativa sobre Animação como recurso para Sistemas Multimídia",
 		"",
-		"Equipe: Gustavo Teixeira Bione (matrícula 01250733) e\nGabriela Caetano Correa (matrícula 01701267)",
-		"Fotos, cenário em pixel art, vídeo, sons, desenhos e música: Gustavo Teixeira Bione",
+		"Gustavo Teixeira Bione (01250733) e Gabriela Caetano Correa (01701267) · turma 6NA",
+		"Gustavo: fotos do stop motion, cenário em pixel art, vídeo e efeitos sonoros",
+		"Gabriela: falas gravadas do Quadrinho e pixel art do Quadrinho e do gerente",
 		"Feito em Godot Engine 4 (GDScript)",
 		"Apoio na programação: Claude (assistente de IA)",
 		"Fontes (SIL Open Font License): Bungee, Atkinson Hyperlegible, Patrick Hand,
@@ -995,8 +1027,8 @@ Overpass, VT323, Pixelify Sans e IBM Plex Mono",
 		"",
 		"Sistemas Multimídia, 2026"
 	]
-	_rotulo(tela, "\n".join(linhas), Vector2(140, 130), W - 280, 25, C_TEXTO, true)
-	_botao(tela, "Voltar", Vector2(530, 610), Vector2(220, 56), _tela_titulo, "principal")
+	_rotulo(tela, "\n".join(linhas), Vector2(100, 110), W - 200, 23, C_TEXTO, true)
+	_voltar("◀ Voltar ao menu", _tela_titulo)
 	_botao(tela, "Modo apresentação (P)", Vector2(1010, 660), Vector2(250, 44), _abrir_menu_apresentacao, "discreto", 15)
 
 
@@ -1581,14 +1613,14 @@ func _tela_escritorio() -> void:
 	cal.name = "Calendario"
 	_com_fonte(_rotulo(cal, "Dia %d de %d" % [dia, TOTAL_DIAS], Vector2(0, 3), 150, 20, C_TINTA, true), "mao")
 	_barra_lote(tela, Vector2(884, 58), _estados_cartoes(), 30.0, 8.0)
-	_botao(tela, "◀ Menu inicial", Vector2(1076, 10), Vector2(192, 40), func() -> void:
+	_botao(tela, "◀ Menu inicial", Vector2(1076, 8), Vector2(192, 48), func() -> void:
 		_salvar()
 		_tela_titulo(), "normal", 16)
 
-	# Recado da gerente sobre a mesa.
+	# Recado do gerente sobre a mesa.
 	var balao := _painel(tela, Vector2(436, 604), Vector2(420, 104), C_PAPEL, 10, C_TINTA)
 	balao.rotation = deg_to_rad(-1.0)
-	_com_fonte(_rotulo(balao, "Recado de " + Dados.GERENTE, Vector2(14, 6), 392, 15, C_DESTAQUE_ESC), "mao")
+	_com_fonte(_rotulo(balao, "Recado de " + Dados.GERENTE, Vector2(14, 4), 392, 18, Color("8a4b14")), "mao")
 	_lbl_gerente = _rotulo(balao, "", Vector2(14, 28), 392, 18, C_TINTA)
 	_com_fonte(_lbl_gerente, "mao")
 	var pendentes := cartoes.filter(func(c): return c["status"] != "feito").size()
@@ -1621,7 +1653,7 @@ func _tela_kanban() -> void:
 			_desenhar_cartao(tela, lista[k], Vector2(x, 280 + k * 76), larg)
 		if ci == 0 and _ultimo_dia():
 			_cartao_avaliacao(tela, Vector2(x, 280 + lista.size() * 76), larg, pendentes == 0)
-	var dica := "Tudo feito! Volte ao escritório e pegue o elevador para sair." if pendentes == 0 else "Clique num cartão de \"A fazer\" ou \"Em andamento\": ele vai para o computador. Dá para sair no meio e trocar de tarefa."
+	var dica := ("Tudo feito! Clique em Avaliação final, aqui no quadro, ou desça pelo elevador do escritório." if _ultimo_dia() else "Tudo feito! Volte ao escritório e pegue o elevador para sair.") if pendentes == 0 else "Clique num cartão de \"A fazer\" ou \"Em andamento\": ele vai para o computador. Dá para sair no meio e trocar de tarefa."
 	var l := _rotulo(tela, dica, Vector2(60, 672), 1160, 17, C_PAPEL, true)
 	l.add_theme_color_override("font_outline_color", C_TINTA)
 	l.add_theme_constant_override("outline_size", 6)
@@ -1652,8 +1684,6 @@ func _desenhar_cartao(col: Control, c: Dictionary, pos: Vector2, largura: float)
 	if c["status"] == "fazendo":
 		sub += " · em andamento"
 	_rotulo(t, sub, Vector2(12, 40), largura - 50, 14, C_TINTA)
-	if info["revisao"]:
-		_imagem(t, _svg_tex(ICONES["carimbo"], 1.5), Vector2(largura - 38, 8), Vector2(28, 28), false)
 	if c["status"] == "feito":
 		var ok: bool = c["acertou"] == true
 		var m := _painel(t, Vector2(largura - 26, 46), Vector2(36, 36), C_OK if ok else C_ERRO, 18, C_TINTA)
@@ -1768,7 +1798,7 @@ func _faixa_app(app: String, titulo: String, txt_voltar: String = "", acao_volta
 		_voltar(txt_voltar, acao_voltar, f)
 		x = 250.0
 	var icone := _painel(f, Vector2(x, 11), Vector2(36, 36), C_PAPEL, 8, C_TINTA)
-	_rotulo(icone, app.substr(0, 1), Vector2(0, 4), 36, 20, C_TINTA, true)
+	_rotulo(icone, ICONE_APP.get(app, app.substr(0, 1)), Vector2(0, 4), 36, 20 if ICONE_APP.get(app, "x").length() == 1 else 15, C_TINTA, true)
 	_com_fonte(_rotulo(f, app + "  ·  " + titulo, Vector2(x + 48, 14), W - x - 260, 22, C_TINTA), "pc")
 	if iniciado:
 		var cal := _painel(f, Vector2(W - 184, 11), Vector2(150, 36), C_PAPEL, 8, C_TINTA)
@@ -1777,13 +1807,17 @@ func _faixa_app(app: String, titulo: String, txt_voltar: String = "", acao_volta
 	return f
 
 
+## Letra (ou símbolo) do ícone de cada programa: Calculadora e CelFolha não podem ter o mesmo "C".
+const ICONE_APP := {"Calculadora de Quadros 98": "98", "Calculadora 98": "98", "Bastidores": "▶", "Projetor": "▶", "Lanterna OS": "L"}
+
+
 ## Painel do Quadrinho (só existe dentro do computador): ícone, texto, botão Manual e passo do tutorial.
 func _painel_quadrinho(c: Variant, pos: Vector2 = Vector2(TX, 470), tam: Vector2 = Vector2(TW, 236)) -> Dictionary:
 	var caixa := _painel(tela, pos, tam, C_CARTAO, 14, C_CARTAO_CLARO)
 	caixa.name = "PainelQuadrinho"
 	var r := _robo_img(caixa, Vector2(10, 12), Vector2(56, 74))
-	_com_fonte(_rotulo(caixa, Dados.ROBO + " · IA do estúdio", Vector2(76, 8), tam.x - 90, 15, C_DESTAQUE), "pc")
-	var lbl := _rotulo(caixa, "", Vector2(76, 30), tam.x - 86, 15)
+	_com_fonte(_rotulo(caixa, Dados.ROBO + " · IA do estúdio", Vector2(76, 8), tam.x - 90, 17, C_DESTAQUE), "pc")
+	var lbl := _rotulo(caixa, "", Vector2(76, 34), tam.x - 86, 18)
 	var bm := _botao(caixa, "Manual", Vector2(tam.x - 132, tam.y - 48), Vector2(120, 38), func() -> void:
 		if c is Dictionary:
 			_perguntar_quadrinho(c)
@@ -1898,7 +1932,7 @@ func _tela_computador() -> void:
 	_falar(b, "Cada programa abre as tarefas dele que você pegou no quadro. " + str(Dados.FALAS["sempreManual"]["texto"]))
 	var apps := [
 		["QuadroShop", "Stop motion", "sm"], ["VelociPlayer", "Quadros por segundo", "fps"],
-		["Calculadora de Quadros 98", "Orçamento", "calc"], ["CelFolha", "Camadas", "cel"],
+		["Calculadora 98", "Orçamento", "calc"], ["CelFolha", "Camadas", "cel"],
 		["Interpola", "Quadros-chave", "key"], ["Pedidos.exe", "Clientes", "ped"],
 		["Manual", "Quadrinho / Manual", "manual"], ["Bastidores", "Time-lapse do cenário", "video"],
 		["Projetor", "Stop motion completo", "projecao"]
@@ -1910,9 +1944,9 @@ func _tela_computador() -> void:
 		ic.pivot_offset = Vector2(97, 90)
 		var cor := C_PAPEL if tipo == "manual" else (C_CARTAO_CLARO if tipo == "video" or tipo == "projecao" else _cor_mg(tipo))
 		var q := _painel(ic, Vector2(57, 14), Vector2(80, 80), cor, 12, C_TINTA)
-		_rotulo(q, "▶" if tipo == "video" or tipo == "projecao" else a[0].substr(0, 1), Vector2(0, 14), 80, 40, C_TINTA, true)
-		_com_fonte(_rotulo(ic, a[0], Vector2(6, 100), 182, 15, C_TEXTO, true), "pc")
-		_rotulo(ic, a[1], Vector2(6, 152), 182, 13, C_FRACO, true)
+		_rotulo(q, ICONE_APP.get(a[0], a[0].substr(0, 1)), Vector2(0, 14), 80, 40, C_TINTA, true)
+		_com_fonte(_rotulo(ic, a[0], Vector2(6, 100), 182, 17, C_TEXTO, true), "pc")
+		_rotulo(ic, a[1], Vector2(6, 146), 182, 16, C_FRACO, true)
 		var bt := _botao_invisivel(ic, Vector2(194, 180), func() -> void:
 			_sfx("sfx_clique")
 			if tipo == "manual":
@@ -1954,12 +1988,24 @@ func _perguntar_quadrinho(c: Dictionary) -> void:
 
 ## Concluir: o Quadrinho conta um "Você sabia?" e volta ao escritório.
 func _concluir_botao(c: Dictionary, pos: Vector2, largura: float, altura: float = 56.0) -> Button:
+	# Depois de responder, o botão de aprovar/confirmar (já desativado) some: fica só o Concluir.
+	for n in tela.find_children("*", "Button", true, false):
+		var bt := n as Button
+		if bt.disabled and bt.text in ["APROVAR", "Confirmar resposta", "Confirmar entrega", "Confirmar"]:
+			bt.visible = false
 	return _botao(tela, "Concluir tarefa", pos, Vector2(largura, altura), func() -> void:
 		var fato: String = Dados.VOCE_SABIA.get(c["tipo"], "")
 		if fato != "":
-			_dialogo([{"texto": "Você sabia? " + fato}], _sair_do_computador)
+			_dialogo([{"texto": "Você sabia? " + fato}] + _fala_proxima_tarefa(), _sair_do_computador)
 		else:
 			_sair_do_computador(), "principal", 20)
+
+
+## Depois do "Você sabia?": se ainda há tarefa no quadro, o Quadrinho manda escolher a próxima.
+func _fala_proxima_tarefa() -> Array:
+	if cartoes.any(func(x): return x["status"] != "feito"):
+		return [{"texto": "Concluída! Volte para a mesa e escolha a próxima."}]
+	return []
 
 
 func _erro_texto() -> String:
@@ -2110,7 +2156,7 @@ func _tarefa_montar(c: Dictionary) -> void:
 			x.queue_free()
 		var seq: Array = st["seq"]
 		if seq.size() < n:
-			_falar(b, "Ainda faltam %d quadros na linha do tempo." % (n - seq.size()), "confuso")
+			_falar(b, "Ainda faltam quadros na linha do tempo: %d." % (n - seq.size()), "confuso")
 			return
 		_player(preview, Vector2.ZERO, Vector2(TW, 200), seq.duplicate(), 8)
 
@@ -2181,7 +2227,7 @@ func _tarefa_montar(c: Dictionary) -> void:
 		for x in preview.get_children():
 			_parar_player(x))
 	ui["confirmar"] = _botao(tela, "Confirmar resposta", Vector2(TX, 382), Vector2(TW, 44), confirmar, "verde")
-	_iniciar_tutorial(c, b, "As fotos estão embaralhadas. Monte a sequência e deixe de fora a foto com a câmera mexida." if st["seq"].is_empty() else "Continuando de onde você parou.")
+	_iniciar_tutorial(c, b, "As fotos estão embaralhadas. Monte a sequência na linha de cima e deixe de fora a foto com a câmera mexida." if st["seq"].is_empty() else "Continuando de onde você parou.")
 
 
 # ---------------------------------------------------------------- QuadroShop: corrigir entrega de stop motion
@@ -2456,7 +2502,7 @@ func _tarefa_orcamento(c: Dictionary) -> void:
 	carta.name = "Carta"
 	_rotulo(carta, "Pedido %d de %d" % [i + 1, itens.size()], Vector2(20, 12), 400, 16, Color("6b5b45"))
 	_rotulo(carta, it["pergunta"], Vector2(20, 40), 780, 21, C_TINTA)
-	_rotulo(carta, "Valor deixado pela equipe: " + str(it["equipe"]), Vector2(20, 160), 780, 18, C_DESTAQUE_ESC)
+	_rotulo(carta, "Valor deixado pela equipe: " + str(it["equipe"]), Vector2(20, 160), 780, 20, Color("8a4b14"))
 	var op := Control.new()
 	op.name = "Opcoes"
 	op.position = Vector2(TX, 68)
@@ -2935,8 +2981,8 @@ func _tela_fim_dia() -> void:
 		y += 30
 	_barra_lote(p, Vector2(30, y + 6), _estados_cartoes())
 	_meta_qualidade(p, Vector2(30, y + 56), roundi(100.0 * r["acertos"] / max(1, r["total"])), 700)
-	_gerente_img(tela, "satisfeita", Vector2(880, 110), Vector2(320, 380))
-	var av := _aviso(Vector2(60, 540), 760, "À noite, a gerente revisa tudo o que você entregou.")
+	_retrato_gerente(tela, "satisfeita", Vector2(922, 104))
+	var av := _aviso(Vector2(60, 540), 760, "À noite, o gerente revisa tudo o que você entregou.")
 	av.size.y = 60
 	_botao(tela, "Ir para o dia %d >" % (dia + 1), Vector2(860, 600), Vector2(380, 60), _proximo_dia, "principal")
 
@@ -2949,7 +2995,7 @@ func _proximo_dia() -> void:
 	_tela_manha()
 
 
-## Retorno da gerente sobre o dia anterior.
+## Retorno do gerente sobre o dia anterior.
 func _falas_manha() -> Array:
 	var h: Dictionary = historico[historico.size() - 1]
 	var pct: float = 100.0 * h["acertos"] / float(max(1, h["total"]))
@@ -3169,7 +3215,10 @@ func _tela_projecao() -> void:
 	var st := {"player": null}
 	var info := _rotulo(tela, "", Vector2(24, 540), 820, 20, C_FPS)
 	_com_fonte(info, "mono")
+	var botoes_taxa := {}
 	var tocar := func(fps: int) -> void:
+		for t in botoes_taxa.keys():
+			_estilizar_botao(botoes_taxa[t], "principal" if t == fps else "normal", t == fps)
 		if st["player"] != null:
 			tela.remove_child(st["player"])
 			st["player"].queue_free()
@@ -3178,7 +3227,7 @@ func _tela_projecao() -> void:
 		info.text = "%d quadros ÷ %d quadros por segundo = %s segundos" % [quadros.size(), fps, ("%.1f" % (quadros.size() / float(fps))).replace(".", ",")]
 	for k in range(3):
 		var f: int = [24, 12, 8][k]
-		_botao(tela, "Tocar a %d qps" % f, Vector2(TX, 68 + k * 62), Vector2(TW, 54), func() -> void: tocar.call(f), "principal" if f == 24 else "normal")
+		botoes_taxa[f] = _botao(tela, "Tocar a %d qps" % f, Vector2(TX, 68 + k * 62), Vector2(TW, 54), func() -> void: tocar.call(f), "normal")
 	_botao(tela, "Parar", Vector2(TX, 254), Vector2(TW, 54), func() -> void:
 		if st["player"] != null:
 			_parar_player(st["player"]))
@@ -3192,8 +3241,9 @@ func _tela_elevador() -> void:
 	_voltar("◀ Voltar", func() -> void: _transicao(_tela_escritorio), null, 116.0)
 	var vis_t := _rotulo(tela, "ANDAR 1 · ANIMAÇÃO", Vector2(130, 650), 1020, 26, C_DESTAQUE, true)
 	_com_fonte(vis_t, "visor")
-	var vis_m := _rotulo(tela, "Escolha um andar.", Vector2(130, 682), 1020, 20, C_FPS, true)
+	var vis_m := _rotulo(tela, "Esse elevador leva aos outros setores do estúdio.", Vector2(130, 682), 1020, 20, C_FPS, true)
 	_com_fonte(vis_m, "visor")
+	_tocar_voz(_voz_do_texto(vis_m.text))
 	var pendentes := cartoes.filter(func(c): return c["status"] != "feito").size()
 	var ultimo := _ultimo_dia()
 	var andares := [
@@ -3207,7 +3257,7 @@ func _tela_elevador() -> void:
 		var a: Array = andares[k]
 		var cy := 101.0 + k * 160.0
 		var faixa := Control.new()
-		faixa.position = Vector2(440, cy - 38)
+		faixa.position = Vector2(440, cy - 28)
 		faixa.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tela.add_child(faixa)
 		_com_fonte(_rotulo(faixa, a[1], Vector2(0, 0), 640, 28, C_TEXTO), "placa")
@@ -3223,10 +3273,10 @@ func _tela_elevador() -> void:
 		var bt := _botao_invisivel(tela, Vector2(130, 130), func() -> void:
 			if tipo == "trancado":
 				_sfx("sfx_erro")
-				vis_m.text = "Trancado: esse andar abre no jogo completo, depois da contratação."
+				vis_m.text = "Trancado: esse setor só abre no jogo completo, depois que você for contratado."
 			elif tipo == "aqui":
 				_sfx("sfx_clique")
-				vis_m.text = "Você já está no andar da Animação."
+				vis_m.text = "Você já está no setor de Animação. Volte para a mesa e continue o treinamento."
 			elif pendentes > 0:
 				_sfx("sfx_erro")
 				vis_m.text = "Ainda há %d tarefa(s) no quadro. Termine antes de sair." % pendentes
@@ -3247,7 +3297,7 @@ func _avaliacao_final() -> void:
 	_fase = "avaliacao"
 	_salvar()
 	_nova_tela("pre_avaliacao", "liso")
-	_faixa_app("Avaliação", "Avaliação final da gerente")
+	_faixa_app("Avaliação", "Avaliação final do gerente")
 	_dialogo([Dados.FALAS["avaliacao"]], _quiz_iniciar)
 
 
@@ -3448,7 +3498,7 @@ func _tela_final() -> void:
 		titulo = "Não foi desta vez"; fala = G["naoFoi"]; expr = "preocupada"
 	_nova_tela("final")
 	_faixa("Fim do intensivo")
-	_gerente_img(tela, expr, Vector2(110, 90), Vector2(240, 320))
+	_retrato_gerente(tela, expr, Vector2(102, 84))
 	var c := _painel(tela, Vector2(440, 110), Vector2(780, 440), C_CARTAO)
 	var pos_l := _rotulo(c, "%dº lugar" % posicao, Vector2(0, 30), 780, 100, C_DESTAQUE, true)
 	_com_fonte(pos_l, "titulo")
@@ -3461,7 +3511,8 @@ func _tela_final() -> void:
 	var msg := _painel(tela, Vector2(40, 430), Vector2(380, 150), C_CARTAO, 12)
 	_rotulo(msg, "Mensagem do Quadrinho no seu computador:", Vector2(14, 10), 352, 15, C_DESTAQUE)
 	var fala_final: Dictionary = Dados.FALAS["contratado"] if contratado else Dados.FALAS["consolo"]
-	_rotulo(msg, fala_final["texto"], Vector2(14, 36), 352, 18)
+	_robo_img(msg, Vector2(10, 38), Vector2(72, 96), "acerto" if contratado else "confuso")
+	_rotulo(msg, fala_final["texto"], Vector2(92, 36), 274, 18)
 	_tocar_voz(fala_final["audio"])
 	if contratado:
 		_botao(tela, "Créditos", Vector2(460, 600), Vector2(360, 56), _tela_creditos, "principal")
@@ -3952,6 +4003,9 @@ func _rodar_teste() -> void:
 		var b := _achar_botao("Próxima pergunta >")
 		if b == null:
 			b = _achar_botao("Ver resultado")
+		if b == null:
+			_conferir(false, "quiz sem botão de próxima pergunta (pergunta %d)" % (i + 1))
+			break
 		b.pressed.emit()
 		await _esperar(0.15)
 	await _esperar(0.5)
@@ -4023,12 +4077,22 @@ func _rodar_teste() -> void:
 	_conferir(tela.find_child("Calendario", true, false) == null, "calendário aparecendo nos créditos")
 
 	await _esperar(0.5)
-	print("MIDIAS: quadros=%s robo=%s logo=%s musica=%s efeitos=%s video=%s" % [
+	# Toda fala com áudio no texto precisa ter o arquivo (senão o jogador vê texto sem voz).
+	var falas_previstas: Array = VOZ_POR_INICIO.values()
+	for k in Dados.FALAS.keys():
+		if str(Dados.FALAS[k]["audio"]) != "" and not falas_previstas.has(Dados.FALAS[k]["audio"]):
+			falas_previstas.append(Dados.FALAS[k]["audio"])
+	var falas_ok: Array = falas_previstas.filter(func(n) -> bool: return _audio(str(n)) != null)
+	if not falas_ok.is_empty():
+		_conferir(falas_ok.size() == falas_previstas.size(), "falas sem arquivo de áudio: " + str(falas_previstas.filter(func(n) -> bool: return _audio(str(n)) == null)))
+	print("MIDIAS: quadros=%s robo=%s gerente=%s logo=%s musica=%s efeitos=%s falas=%d de %d video=%s" % [
 		"provisorios" if quadros_provisorios else "reais (%d)" % quadros.size(),
 		"provisorio" if _e_provisorio("res://assets/img/robo") else "real",
+		"provisorio" if _e_provisorio("res://assets/img/gerente") else "real",
 		"texto" if _e_provisorio("res://assets/img/logo") else "real",
 		"tocando" if musica.playing else "sem trilha",
 		"%d de 5" % ["sfx_carimbo", "sfx_clique", "sfx_acerto", "sfx_erro", "sfx_digitando"].filter(func(n: String) -> bool: return _audio(n) != null).size(),
+		falas_ok.size(), falas_previstas.size(),
 		"sim" if ResourceLoader.exists("res://assets/video/bastidores.ogv") else "nao"])
 	print("FALHAS: ", JSON.stringify(_falhas))
 	if _falhas.is_empty():

@@ -6,32 +6,32 @@ const ROBO = "Quadrinho"
 
 const FALAS = {
 	"abertura": {
-		"audio": "fala_01",
+		"audio": "fala_abertura",
 		"texto": "Olá! Eu sou o Quadrinho, a IA do estúdio. Eu pesquiso e te ajudo, mas quem decide é você. Escolha uma tarefa no quadro."
 	},
 	"stopmotion": {
-		"audio": "fala_02",
+		"audio": "fala_stopmotion",
 		"texto": "Animação é uma sequência de quadros. No stop motion, cada foto é um quadro. Coloque as fotos na ordem certa."
 	},
 	"fps": {
-		"audio": "fala_03",
+		"audio": "fala_fps",
 		"texto": "FPS são quadros por segundo. Com poucos quadros, a cena trava. Teste e veja a diferença."
 	},
 	"acerto": {
-		"audio": "fala_04",
+		"audio": "fala_aprovado",
 		"texto": "Processando... aprovado! Você aprende rápido, para um humano."
 	},
 	"erro": {
-		"audio": "fala_05",
+		"audio": "fala_erro",
 		"texto": "Erro detectado. Tente de novo."
 	},
 	"avaliacao": {
-		"audio": "fala_06",
-		"texto": "Dia de avaliação! A gerente preparou as perguntas. Boa sorte."
+		"audio": "fala_avaliacao",
+		"texto": "Dia de avaliação! O gerente preparou as perguntas. Boa sorte."
 	},
 	"manual": {
-		"audio": "",
-		"texto": "Este é o Manual do Estagiário. Consulte quando quiser, em qualquer ordem. Eu não conto para a gerente."
+		"audio": "fala_manual",
+		"texto": "Este é o Manual do Estagiário. Consulte quando quiser, em qualquer ordem. Eu não conto para o gerente."
 	},
 	"dica": {
 		"audio": "",
@@ -42,8 +42,8 @@ const FALAS = {
 		"texto": "Quadro limpo! Dia {d} concluído. Até amanhã."
 	},
 	"contratado": {
-		"audio": "fala_04",
-		"texto": "Processando... contratado! Agora somos colegas de estúdio."
+		"audio": "fala_contratado",
+		"texto": "Contratado! O gerente gostou do que viu. Bem-vindo à equipe de animação!"
 	},
 	"consolo": {
 		"audio": "",
@@ -59,7 +59,7 @@ const FALAS = {
 	}
 }
 
-const GERENTE = "Helena Reynaud"
+const GERENTE = "Henrique Reynaud"
 
 const FALAS_GERENTE = {
 	"chegada": "Bem-vindo ao intensivo do Lanterna Mágica. São 2 dias, 4 candidatos e 2 vagas. Hoje e amanhã você recebe tarefas no quadro, e eu reviso tudo à noite. No fim de amanhã tem a avaliação final.",
