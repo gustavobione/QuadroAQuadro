@@ -45,7 +45,7 @@ Formatos aceitos: fotos JPG, PNG, WEBP, HEIC; áudio M4A, MP3, WAV, OGG, OPUS, A
 - **Efeitos**: carimbo = bater a mão na mesa; clique = caneta; acerto = palmas; erro = "bzzz".
 - **Vídeo**: 30 a 60 s de você montando o cenário e fotografando o stop motion; pode ser vertical (o script ajusta).
 - **Figma**: robô com formas geométricas (retângulos, círculos), rosto numa tela; fundo transparente; Export → SVG. Logo com o nome do jogo. Guardar print do Figma aberto.
-- **Signal** (signalmidi.app): piano roll; melodia de 8 a 16 compassos; File → Export MIDI. Guardar print da tela com as notas.
+- **Signal** (signalmidi.app): piano roll; melodia de 8 a 16 compassos; File → Save (o .mid; Export só faz WAV/MP3). Guardar print da tela com as notas.
 
 ## O que o script faz
 

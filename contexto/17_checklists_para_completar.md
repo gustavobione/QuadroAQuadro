@@ -11,6 +11,11 @@ Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Co
 - [x] O professor já sabe que a Gabriela está no grupo.
 - [x] 21 das 28 falas da Gabriela tocam (resultados de stop motion e FPS ligados). Teste: `falas=21 de 21`. Não usadas: `sequencia_perfeita` e `24fps_mais_suave` (mandam "revisar as entregas", fora do fluxo), `quadro_fora_de_ordem` (diz "N"), `assista_e_carimbe` (não há DEVOLVIDO), `gerente_quer_falar` ("a gerente"), `tarefas_concluidas` e `certo_6fps_travado`.
 - [x] Tela inicial com o escritório completo escurecido 30%; post-its do quadro rolam (param antes do fim da divisória); barra de meta sempre no mesmo lugar (coluna da direita); "Concluir tarefa" aparece no lugar do botão de confirmar; fonte mínima 16 no computador; barra de rolagem grossa no Manual.
+- [x] Teste de erros (`--teste-erros`, 94 cenários) e `.exe` reexportado (03/12, 04:39), os dois testes passam dentro do `.exe`. Relatório, slides e `.exe` gerados em `entrega/` e na pasta da área de trabalho. Teste: `logo=texto musica=sem trilha`.
+- [x] **Música MIDI**: o Gustavo confirmou (03/12) que a Gabriela compôs a música do AnimaLab. `midias_brutas/musica/musica_animalab.mid` → `jogo_godot/assets/music/trilha.mid` (2 trilhas, 120 BPM, 8 s em loop). Relatório e slides dizem "composta pela Gabriela"; o programa em que ela compôs está como `______`.
+- [ ] **Logo SVG** continua faltando (ver 0a): é a única mídia obrigatória sem arquivo (`midias_brutas/figma/` não existe). Base pronta no Figma (03/12): https://www.figma.com/design/EZybaUGJ58jYF54T6ECBYI (prancheta `logo` 860 × 270 vazia, 18 estilos de cor, prévia na tela inicial e guia). O desenho é do Gustavo.
+- A MIDI da Gabriela: ela escolheu as notas e a IA só transcreveu para código (resposta dela, 03/12). Fica no jogo; se der tempo, o Gustavo faz uma nova no Signal.
+- [ ] Relatório com 4 lacunas `______` (`gerar_relatorio.py`): programa em que a Gabriela desenhou e com que gravou as falas.
 - [ ] **Voz do gerente** (Gustavo grava): roteiro e nomes em `21_falas_do_gerente.md`; o jogo e o script já aceitam `gerente_*.m4a`.
 - [ ] Drive (conferido 03/12): as 71 fotos originais estão lá (a 72ª local, `72_IMG_1089.HEIC`, é cópia idêntica da `IMG_1088`, repetida para fechar 3 s a 24 qps; não precisa subir). Faltam a pasta `Voz/Gerente` (vazia), o logo SVG e os prints do processo; o arquivo `.aseprite` do cenário e dos personagens ajuda como bruto; ainda não há `midias_editadas`, relatório (PDF e DOCX) nem slides lá.
 
@@ -19,7 +24,7 @@ Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Co
 - [x] Gabriela voltou: 28 falas do Quadrinho (14 tocam no jogo) e pixel art do Quadrinho (4 expressões) e do gerente, que agora é homem (Henrique Reynaud). Teste: `robo=real gerente=real efeitos=5 de 5 falas=14 de 14`.
 - [x] Desenhos provisórios feitos em código (robô e gerente em SVG, ícone de carimbo) apagados.
 - [ ] **Logo vetorial (SVG do Figma)**: única mídia obrigatória que falta. Sem ele, a "imagem vetorial" não existe.
-- [ ] **Música MIDI**: o `.mid` do AnimaLab da Gabriela toca no jogo (testado), mas só entra se ela confirmar que compôs; senão, fazer no BandLab (`19_guia_trilha_bandlab.md`).
+- [x] **Música MIDI** (feito em 03/12, ver seção 0): o `.mid` do AnimaLab da Gabriela toca no jogo (testado), mas só entra se ela confirmar que compôs; senão, fazer no BandLab (`19_guia_trilha_bandlab.md`).
 - [ ] Gabriela regravar 4 falas que dizem "a gerente": `fala_contratado`, `fala_avaliacao`, `fala_manual` e `fala_gerente_quer_falar` (esta última não é usada).
 - [ ] Relatório: com que programa a Gabriela desenhou e com que microfone/programa gravou as falas (hoje `______`).
 
@@ -173,7 +178,7 @@ São só esses 10 sons: o jogo não usa outros. A gerente fala só por texto.
 1. Abra o Signal. Cada **trilha** é um instrumento: clique no nome da trilha e escolha o instrumento na lista (piano, baixo, cordas, flauta…). Para bateria, crie uma trilha no **canal 10**.
 2. Desenhe as notas no *piano roll* com o lápis: 8 a 16 compassos, 1 a 3 trilhas (por exemplo, melodia, baixo e bateria). Toque com espaço para ouvir.
 3. Uma ideia fácil: 4 acordes repetidos no baixo, uma melodia curta por cima e um bumbo nos tempos 1 e 3.
-4. **File → Export MIDI** → salve como `midias_brutas/trilha.mid`. Tire um print da tela com as notas para o relatório.
+4. **File → Save** (salva o .mid; o Export só faz WAV/MP3) → salve como `midias_brutas/trilha.mid`. Tire um print da tela com as notas para o relatório.
 
 O que saber:
 - O arquivo tem de ser **.mid**. MP3 ou WAV não vale como MIDI.
@@ -186,7 +191,7 @@ O que saber:
 - Alternativas: Online Sequencer (onlinesequencer.net, exporta .mid) e MuseScore 4 (programa instalado, em partitura).
 
 
-- [ ] Melodia de 8 a 16 compassos, 1 ou 2 instrumentos, no Signal (signalmidi.app) → File → Export MIDI → `midias_brutas/trilha.mid`
+- [ ] Melodia de 8 a 16 compassos, 1 ou 2 instrumentos, no Signal (signalmidi.app) → File → Save (o .mid; Export só faz WAV/MP3) → `midias_brutas/trilha.mid`
 - [ ] Print da tela com as notas → `midias_brutas/prints/`
 
 ### Vídeo (~30 min)

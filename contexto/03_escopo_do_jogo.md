@@ -106,7 +106,7 @@ flowchart LR
 
 ## Fora da demo (jogo completo, não fazer agora)
 
-Versão de 7 dias (tabela em `14_especificacao_v2_intensivo.md`) · rotina de funcionário com salário e contas · setores de Áudio, Vídeo e Música · cartões de keyframes, rotoscopia e morphing · andar pelo estúdio · gerente desenhada em pixel art · salvar progresso.
+Versão de 7 dias (tabela em `14_especificacao_v2_intensivo.md`) · rotina de funcionário com salário e contas · setores de Áudio, Vídeo e Música · andar pelo estúdio · voz do gerente (opcional) · fala `gerente_quer_falar`. (Já entraram no Godot: keyframes, rotoscopia e morphing no Interpola e no Pedidos.exe, gerente em pixel art da Gabriela e save automático.)
 
 ## Mapa para o Godot (se migrar)
 

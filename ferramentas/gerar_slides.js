@@ -95,7 +95,7 @@ s.addText([
   { text: "Sistemas Multimídia · Protótipo da Unidade 2", options: {} }
 ], { placeholder: "body" });
 imagem(s, shot("01_titulo.png"), 7.3, 1.45, 5.4, 3.04, "captura_titulo");
-s.addNotes("Apresentar o projeto: Quadro a Quadro é um jogo educativo, feito no Godot, que ensina animação para sistemas multimídia. A equipe é Gustavo Teixeira Bione e Gabriela Caetano Correa. Eu fiz a programação, com apoio de IA, as fotos, o cenário, o vídeo e os efeitos sonoros; a Gabriela gravou as falas do Quadrinho e desenhou o Quadrinho e o gerente em pixel art. Em 15 minutos: a ideia, como o jogo funciona, como cada mídia foi produzida e uma demonstração.");
+s.addNotes("Apresentar o projeto: Quadro a Quadro é um jogo educativo, feito no Godot, que ensina animação para sistemas multimídia. A equipe é Gustavo Teixeira Bione e Gabriela Caetano Correa. Eu fiz a programação, com apoio de IA, as fotos, o cenário, o vídeo e os efeitos sonoros; a Gabriela gravou as falas do Quadrinho, desenhou o Quadrinho e o gerente em pixel art e compôs a música. Em 15 minutos: a ideia, como o jogo funciona, como cada mídia foi produzida e uma demonstração.");
 
 // ---------------------------------------------------------------- 2. ideia
 pres.addSection({ title: "O protótipo" });
@@ -122,7 +122,8 @@ s.addText("O que mudou desde a proposta", { placeholder: "title" });
 const linhas = [
   ["Plataforma", "Godot Engine 4", "Godot Engine 4.7 (mantido)"],
   ["Música MIDI", "Addon do Godot", "Leitor de MIDI e sintetizador próprios em GDScript"],
-  ["Minigames", "Stop Motion, FPS e outros", "Stop Motion e FPS: fazer e corrigir"],
+  ["Equipe", "Individual", "Dupla (Gustavo e Gabriela)"],
+  ["Minigames", "Stop Motion, FPS e outros", "6 programas de tarefa: fazer e corrigir"],
   ["Personagens", "Gerente e robô", "Gerente e robô Quadrinho em pixel art"],
   ["Estrutura", "Semana de treinamento", "Intensivo de 2 dias com ranking"],
   ["Quiz", "10 de 30 perguntas", "10 de 30 perguntas, com percentual"]
@@ -149,13 +150,13 @@ s.addNotes("Este é o mapa de navegação. Depois da apresentação do gerente, 
 
 // ---------------------------------------------------------------- 5. minigames
 s = slide("CONTEUDO", "O protótipo");
-s.addText("Dois minigames, cada um com revisão", { placeholder: "title" });
+s.addText("Seis programas de tarefa, cada um com revisão", { placeholder: "title" });
 imagem(s, shot("05_stopmotion_certo.png"), 0.6, 1.45, 5.9, 3.32, "captura_stopmotion");
-imagem(s, shot("09_fps.png"), 6.8, 1.45, 5.9, 3.32, "captura_fps");
-texto(s, "Stop Motion", { x: 0.6, y: 4.9, w: 5.9, h: 0.45, bold: true, fontSize: 20, color: C.accent1 });
-texto(s, "Montar trechos do stop motion de 72 fotos e testar a 8 qps; corrigir entregas da equipe (mover, excluir, inserir quadros) e aprovar.", { x: 0.6, y: 5.35, w: 5.9, h: 1.2, fontSize: 15 });
-texto(s, "FPS", { x: 6.8, y: 4.9, w: 5.9, h: 0.45, bold: true, fontSize: 20, color: C.accent1 });
-texto(s, "Ajustar a taxa que o cliente pediu (6, 12 ou 24 qps) vendo a bola atravessar a tela; reexportar entregas fora da regra e aprovar.", { x: 6.8, y: 5.35, w: 5.9, h: 1.2, fontSize: 15 });
+imagem(s, shot("31_quadros_chave.png"), 6.8, 1.45, 5.9, 3.32, "captura_interpola");
+texto(s, "Stop Motion e FPS", { x: 0.6, y: 4.9, w: 5.9, h: 0.45, bold: true, fontSize: 20, color: C.accent1 });
+texto(s, "QuadroShop: montar e corrigir trechos do stop motion de 72 fotos. VelociPlayer: ajustar a taxa (6, 12 ou 24 qps) e reexportar entregas fora da regra.", { x: 0.6, y: 5.35, w: 5.9, h: 1.2, fontSize: 15 });
+texto(s, "Mais 4 programas", { x: 6.8, y: 4.9, w: 5.9, h: 0.45, bold: true, fontSize: 20, color: C.accent1 });
+texto(s, "Calculadora de Quadros 98 (contas e tempo real), CelFolha (camadas de celuloide), Interpola (quadros-chave e interpolação) e Pedidos.exe (técnicas e etapas do 3D).", { x: 6.8, y: 5.35, w: 5.9, h: 1.2, fontSize: 15 });
 s.addNotes("Cada minigame tem dois tipos de cartão: fazer e corrigir, sempre num programa do computador (QuadroShop e VelociPlayer). No Stop Motion, as fotos aparecem embaralhadas; o jogador monta a linha do tempo e testa. Se errar, o robô aponta o quadro fora de ordem. Na correção ele recebe a animação de um colega, encontra o erro, conserta na linha do tempo e só então carimba APROVADO. No FPS, a bola atravessa a tela em 1 segundo com 6, 12 ou 24 quadros por segundo, mostrando por que poucos quadros travam o movimento. No dia 2 os cartões ficam mais difíceis. Em qualquer tarefa, o botão Quadrinho / Manual abre o tópico que explica como fazer.");
 
 // ---------------------------------------------------------------- 6. manual e quiz
@@ -169,7 +170,7 @@ s.addText("Manual, avaliação final e ranking", { placeholder: "title" });
 });
 imagem(s, shot("13_quiz_feedback.png"), 6.6, 1.55, 6.1, 3.43, "captura_quiz");
 texto(s, "Retorno imediato a cada resposta, percentual de acerto e ranking com 3 rivais; nos finais sem vaga, refazer faz um novo sorteio.", { x: 6.6, y: 5.1, w: 6.1, h: 0.8, fontSize: 15, color: C.text2 });
-s.addNotes("O manual tem 7 páginas com o conteúdo dos slides da disciplina: técnicas de animação, stop motion, quadros por segundo e tempo real, animação assistida por computador, 2D e 3D. A avaliação sorteia 10 perguntas de um banco de 30, com pelo menos uma de cada minigame. No fim aparece o percentual e o ranking com os outros 3 candidatos: 1º ou 2º lugar, contratado; 3º, lista de espera; 4º, não foi desta vez. Para a apresentação, a tecla P pula para o dia 2 ou para a avaliação.");
+s.addNotes("O manual tem 7 páginas com o conteúdo dos slides da disciplina: técnicas de animação, stop motion, quadros por segundo e tempo real, animação assistida por computador, 2D e 3D. A avaliação sorteia 10 perguntas de um banco de 30, com pelo menos uma de stop motion e uma de FPS. No fim aparece o percentual e o ranking com os outros 3 candidatos: 1º ou 2º lugar, contratado; 3º, lista de espera; 4º, não foi desta vez. Para a apresentação, a tecla P pula para o dia 2 ou para a avaliação.");
 
 // ---------------------------------------------------------------- 7. seis mídias
 pres.addSection({ title: "Produção das mídias" });
@@ -179,7 +180,7 @@ const midias = [
   ["Imagem matricial", "72 fotos do stop motion, cenário e personagens em pixel art"],
   ["Imagem vetorial", "Logo do jogo, desenhado no Figma"],
   ["Áudio digitalizado", "Falas do Quadrinho (Gabriela) e 5 efeitos sonoros (Gustavo)"],
-  ["Música (MIDI)", "Trilha composta no BandLab e tocada pelo sintetizador do jogo"],
+  ["Música (MIDI)", "Trilha composta pela Gabriela e tocada pelo sintetizador do jogo"],
   ["Vídeo", "Time-lapse do cenário sendo desenhado (150×), no computador do jogo"],
   ["Animação", "Stop motion quadro a quadro e animações por interpolação"]
 ];
@@ -190,7 +191,7 @@ midias.forEach(([t, d], i) => {
   texto(s, t, { x: x + 0.95, y: y + 0.27, w: 2.8, h: 0.5, bold: true, fontSize: 19 });
   texto(s, d, { x: x + 0.25, y: y + 1.0, w: 3.4, h: 1.2, fontSize: 15, color: C.text2 });
 });
-s.addNotes("O enunciado pede as seis mídias, todas originais. Eu fiz as fotos do stop motion, o cenário, os efeitos sonoros, o vídeo de bastidores, o logo e a música MIDI; a Gabriela gravou as falas do Quadrinho e desenhou o Quadrinho e o gerente em pixel art. A animação aparece no stop motion e nas animações por interpolação do jogo.");
+s.addNotes("O enunciado pede as seis mídias, todas originais. Eu fiz as fotos do stop motion, o cenário, os efeitos sonoros, o vídeo de bastidores e o logo; a Gabriela gravou as falas do Quadrinho, desenhou o Quadrinho e o gerente em pixel art e compôs a música MIDI. A animação aparece no stop motion e nas animações por interpolação do jogo.");
 
 // ---------------------------------------------------------------- 8. imagens
 s = slide("CONTEUDO", "Produção das mídias");
@@ -201,7 +202,7 @@ texto(s, [
   { text: "Fotos: recorte 16:9, redimensionamento para 960 × 540, correção de contraste e nitidez, JPEG qualidade 85", options: { bullet: true, breakLine: true } },
   { text: "Logo vetorial: desenhado no Figma a partir do meu esboço a lápis, exportado em SVG (amplia sem perder qualidade)", options: { bullet: true } }
 ], { x: 0.6, y: 5.3, w: 12.1, h: 1.4, fontSize: 15, paraSpaceAfter: 6 });
-s.addNotes("As fotos saíram do celular em alta resolução. Um script em Python recortou na proporção 16:9, reduziu para 960 por 540, corrigiu o contraste e aplicou nitidez. À direita estão os 12 quadros do stop motion. O logo foi desenhado no Figma a partir de um esboço meu a lápis e exportado em SVG.");
+s.addNotes("As fotos saíram do celular em alta resolução. Um script em Python recortou na proporção 16:9, reduziu para 960 por 540, corrigiu o contraste e aplicou nitidez. À direita estão alguns dos 72 quadros do stop motion. O logo foi desenhado no Figma a partir de um esboço meu a lápis e exportado em SVG.");
 
 // ---------------------------------------------------------------- 9. áudio e MIDI
 s = slide("CONTEUDO", "Produção das mídias");
@@ -214,11 +215,11 @@ texto(s, "Falas: passa-alta de 80 Hz, redução de ruído por FFT, voz robótica
 cartao(s, 7.4, 1.45, 5.3, 4.6, "cartao_midi", C.text1);
 texto(s, "Música MIDI", { x: 7.65, y: 1.65, w: 4.8, h: 0.5, bold: true, fontSize: 20, color: C.accent1 });
 texto(s, [
-  { text: "Composta no BandLab, nota por nota, e exportada em .mid", options: { bullet: true, breakLine: true } },
+  { text: "Composta pela Gabriela: melodia e baixo, 120 BPM, em loop", options: { bullet: true, breakLine: true } },
   { text: "O Godot não toca MIDI: o jogo lê o arquivo (notas, tempo, instrumentos)", options: { bullet: true, breakLine: true } },
   { text: "Um sintetizador gera ondas quadrada, triangular e dente de serra, e ruído para a percussão", options: { bullet: true } }
 ], { x: 7.65, y: 2.25, w: 4.8, h: 3.6, fontSize: 15, color: C.background1, paraSpaceAfter: 8 });
-s.addNotes("A Gabriela gravou as falas do Quadrinho; no tratamento, o ruído foi reduzido, a voz ganhou um efeito robótico e o volume foi padronizado, e dá para ver a diferença nas formas de onda. Eu gravei cinco efeitos: carimbo, clique de caneta, plim no copo, bzzz e digitação, que toca quando uma fala não tem voz gravada. Nos efeitos, o silêncio do começo e do fim foi cortado. A música foi composta no BandLab e exportada em MIDI. Como o Godot não toca MIDI, o jogo lê o arquivo e sintetiza as notas quando abre.");
+s.addNotes("A Gabriela gravou as falas do Quadrinho; no tratamento, o ruído foi reduzido, a voz ganhou um efeito robótico e o volume foi padronizado, e dá para ver a diferença nas formas de onda. Eu gravei cinco efeitos: carimbo, clique de caneta, plim no copo, bzzz e digitação, que toca quando uma fala não tem voz gravada. Nos efeitos, o silêncio do começo e do fim foi cortado. A música MIDI foi composta pela Gabriela, com melodia e baixo. Como o Godot não toca MIDI, o jogo lê o arquivo e sintetiza as notas quando abre.");
 
 // ---------------------------------------------------------------- 10. vídeo e animação
 s = slide("CONTEUDO", "Produção das mídias");
@@ -244,8 +245,8 @@ s.addNotes("O vídeo é a gravação da tela enquanto eu desenhava o cenário: t
 s = slide("CONTEUDO", "Produção das mídias");
 s.addText("Ferramentas e equipamentos", { placeholder: "title" });
 const ferr = [
-  ["Godot 4.7 + GDScript", "autoria do jogo"], ["Aseprite", "cenário em pixel art"],
-  ["Figma", "logo vetorial"], ["BandLab", "música MIDI"],
+  ["Godot 4.7 + GDScript", "autoria do jogo"], ["Aseprite", "cenário (Gustavo) e personagens (Gabriela)"],
+  ["Figma", "logo vetorial"],
   ["Audacity e OBS", "gravação do áudio e da tela"], ["Python + FFmpeg", "tratamento de fotos, áudio e vídeo"],
   ["Claude (IA)", "apoio na programação"]
 ];
@@ -262,7 +263,7 @@ texto(s, [
   { text: "Pilha de livros como suporte fixo", options: { bullet: true, breakLine: true } },
   { text: "Computador com Windows", options: { bullet: true } }
 ], { x: 9.15, y: 2.3, w: 3.3, h: 3.6, fontSize: 15, color: C.background1, paraSpaceAfter: 8 });
-s.addNotes("Estas foram as ferramentas usadas, todas gratuitas: o jogo no Godot, programado em GDScript; o Aseprite para o cenário em pixel art; o Figma para o logo; o BandLab para a música; o Audacity para gravar os sons, com o microfone do headset Redragon Zeus Pro; o OBS para gravar a tela; e um script em Python com FFmpeg para tratar fotos, áudio e vídeo. As fotos foram feitas com o celular, usando uma pilha de livros para deixar a câmera parada.");
+s.addNotes("Estas foram as ferramentas usadas, todas gratuitas: o jogo no Godot, programado em GDScript; o Aseprite para o cenário em pixel art; o Figma para o logo; o Audacity para gravar os sons, com o microfone do headset Redragon Zeus Pro; o OBS para gravar a tela; e um script em Python com FFmpeg para tratar fotos, áudio e vídeo. As fotos foram feitas com o celular, usando uma pilha de livros para deixar a câmera parada.");
 
 // ---------------------------------------------------------------- 12. problemas
 s = slide("CONTEUDO", "Produção das mídias");

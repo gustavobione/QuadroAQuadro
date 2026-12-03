@@ -834,7 +834,7 @@ func _meta_qualidade(pai: Control, pos: Vector2, pct: int, largura: float = 760.
 	h.name = "MetaQualidade"
 	pai.add_child(h)
 	var trilho_w := largura - 76.0
-	_rotulo(h, "meta %d%%" % meta, Vector2(trilho_w * meta / 100.0 - 40, 0), 80, 14, C_FRACO, true)
+	_rotulo(h, "meta %d%%" % meta, Vector2(trilho_w * meta / 100.0 - 60, -6), 120, 18, C_FRACO, true)
 	var trilho := _painel(h, Vector2(0, 20), Vector2(trilho_w, 20), Color("10141e"), 10)
 	var cheio := _painel(trilho, Vector2.ZERO, Vector2(0, 20), C_OK if pct >= meta else C_DESTAQUE, 10)
 	cheio.create_tween().tween_property(cheio, "size:x", trilho_w * clampi(pct, 0, 100) / 100.0, 0.5).set_trans(Tween.TRANS_SINE)
@@ -853,23 +853,30 @@ func _meta_qualidade(pai: Control, pos: Vector2, pct: int, largura: float = 760.
 ## `explica` (opcional): uma linha com o porquê (a conta ou a frase do Manual).
 func _veredito(pai: Control, pos: Vector2, largura: float, certo: bool, certa: String = "", explica: String = "") -> Panel:
 	var alt := 56.0 if certo or certa == "" else 94.0
-	var p := _painel(pai, pos, Vector2(largura, alt), C_OK if certo else C_ERRO, 10, C_TINTA)
+	# Vermelho escurecido no erro: texto branco com contraste 5,3:1 (o vermelho da paleta dá 3,6:1).
+	var p := _painel(pai, pos, Vector2(largura, alt), C_OK if certo else Color("b33a3e"), 10, C_TINTA)
 	p.name = "Veredito"
 	var cor := C_TINTA if certo else C_TEXTO
 	_com_fonte(_rotulo(p, "✓  Você acertou!" if certo else "✗  Você errou.", Vector2(16, 12), largura - 32, 22, cor), "negrito")
 	var y := 48.0
 	if not certo and certa != "":
-		_rotulo(p, "A certa (em verde): " + certa, Vector2(16, 52), largura - 32, 18, C_TEXTO)
-		y = 86.0
+		var lc := _rotulo(p, "A certa (em verde): " + certa, Vector2(16, 52), largura - 32, 18, C_TEXTO)
+		# A resposta certa pode quebrar em 2 linhas: o "Por quê" vem depois dela, sem encostar.
+		y = 52.0 + _linhas_do_rotulo(lc, largura - 32.0) * 26.0 + 8.0
+		p.size.y = y + 8.0
 	if explica != "":
 		var le := _rotulo(p, "Por quê: " + explica, Vector2(16, y), largura - 32, 17, cor)
 		le.name = "Explica"
-		# Altura pela largura real do texto (com folga para a quebra de linha).
 		var fs := le.get_theme_font_size("font_size")
-		var larg_txt := le.get_theme_font("font").get_string_size(le.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		var linhas := ceili(larg_txt * 1.08 / (largura - 32.0))
-		p.size.y = y + linhas * (fs + 8.0) + 10.0
+		p.size.y = y + _linhas_do_rotulo(le, largura - 32.0) * (fs + 8.0) + 10.0
 	return p
+
+
+## Quantas linhas um rótulo com quebra ocupa (pela largura real do texto, com folga).
+func _linhas_do_rotulo(le: Label, largura: float) -> int:
+	var fs := le.get_theme_font_size("font_size")
+	var larg_txt := le.get_theme_font("font").get_string_size(le.text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	return maxi(1, ceili(larg_txt * 1.08 / largura))
 
 
 ## Etiqueta no canto de uma opção já respondida: "✓ certa", "✓ sua resposta" ou "✗ sua resposta".
@@ -1096,8 +1103,8 @@ func _tela_creditos() -> void:
 		"Demo educativa sobre Animação como recurso para Sistemas Multimídia",
 		"",
 		"Gustavo Teixeira Bione (01250733) e Gabriela Caetano Correa (01701267) · turma 6NA",
-		"Gustavo: fotos do stop motion, cenário em pixel art, vídeo e efeitos sonoros",
-		"Gabriela: falas gravadas do Quadrinho e pixel art do Quadrinho e do gerente",
+		"Gustavo: fotos do stop motion, cenário em pixel art, vídeo e efeitos sonoros" + ("" if _e_provisorio("res://assets/img/logo") else " e o logo vetorial"),
+		"Gabriela: falas gravadas do Quadrinho, pixel art do Quadrinho e do gerente e a música MIDI",
 		"Feito em Godot Engine 4 (GDScript)",
 		"Apoio na programação: Claude (assistente de IA)",
 		"Fontes (SIL Open Font License): Bungee, Atkinson Hyperlegible, Patrick Hand,
@@ -2103,7 +2110,7 @@ func _modal_exemplo(tipo: String, ao_fechar: Callable) -> void:
 	camada_menu.add_child(veu)
 	var caixa := _painel(camada_menu, Vector2(140, 36), Vector2(1000, 648), C_CARTAO, 16, C_DESTAQUE)
 	caixa.name = "ModalExemplo"
-	_com_fonte(_rotulo(caixa, "Primeira vez: " + str(aj["titulo"]), Vector2(28, 18), 944, 26, C_DESTAQUE), "titulo")
+	_com_fonte(_rotulo(caixa, "Primeira vez · " + str(aj["titulo"]), Vector2(28, 18), 944, 26, C_DESTAQUE), "titulo")
 	_rotulo(caixa, "Um exemplo resolvido, passo a passo. Ele fica no Manual para consultar depois.", Vector2(28, 60), 944, 17, C_FRACO)
 	var area := _painel(caixa, Vector2(28, 92), Vector2(944, 262), C_PAPEL, 12)
 	var dentro := Control.new()
@@ -2291,7 +2298,7 @@ func _carimbo(tipo: String, pos: Vector2) -> void:
 		node = _imagem(tela, t, pos, Vector2(400, 140), false)
 	else:
 		var cor := C_OK if tipo == "aprovado" else C_ERRO
-		var p := _painel(tela, pos, Vector2(400, 140), Color(0, 0, 0, 0.6), 14, cor)
+		var p := _painel(tela, pos, Vector2(400, 140), Color(0, 0, 0, 0.35), 14, cor)
 		var sb: StyleBoxFlat = p.get_theme_stylebox("panel")
 		sb.set_border_width_all(6)
 		_rotulo(p, tipo.to_upper(), Vector2(0, 36), 400, 48, cor, true)
@@ -2800,7 +2807,7 @@ func _tarefa_revisar_sm(c: Dictionary) -> void:
 		var ok: bool = seq == certa
 		_registrar(c, ok)
 		tocar.call()
-		_carimbo("aprovado", Vector2(64, 180))
+		_carimbo("aprovado" if ok else "com erro", Vector2(64, 180))
 		if ok:
 			_sfx("sfx_acerto")
 			var corrigiu: bool = st["modificado"] and p["certa"] == "devolvido"
@@ -2895,7 +2902,7 @@ func _tarefa_revisar_fps(c: Dictionary) -> void:
 		_fim_tutorial(c, b)
 		var ok: bool = int(st["fps"]) == regra
 		_registrar(c, ok)
-		_carimbo("aprovado", Vector2(234, 220))
+		_carimbo("aprovado" if ok else "com erro", Vector2(234, 220))
 		if ok:
 			_sfx("sfx_acerto")
 			var corrigiu: bool = st["modificado"] and int(p["fps"]) != regra
@@ -3200,7 +3207,7 @@ func _tarefa_celuloide(c: Dictionary) -> void:
 		var ok := iguais == 10
 		_registrar(c, ok)
 		cena.tocar(true)
-		_carimbo("aprovado", Vector2(84, 146))
+		_carimbo("aprovado" if ok else "com erro", Vector2(84, 146))
 		if ok:
 			_sfx("sfx_acerto")
 			var corrigiu: bool = st["modificado"] and p["certa"] == "devolvido"
@@ -3378,7 +3385,7 @@ func _tarefa_keyframe(c: Dictionary) -> void:
 		if corrigiu:
 			st["corrigiu"] = int(st["corrigiu"]) + 1
 		_limpar_destaque()
-		_carimbo("aprovado", Vector2(234, 180))
+		_carimbo("aprovado" if ok else "com erro", Vector2(234, 180))
 		if ok:
 			_sfx("sfx_acerto")
 			_falar(b, ("Corrigido! " if corrigiu else "Certo! ") + str(ped["explica"]), "feliz")
