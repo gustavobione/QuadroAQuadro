@@ -78,6 +78,19 @@ function cartao(s, x, y, w, h, nome, cor) {
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: cor || C.background2 }, rectRadius: 0.15, line: { color: cor || C.background2 }, objectName: nome });
 }
 
+// Logo vetorial do Gustavo (Figma → SVG). Enquanto não existir, fica um espaço tracejado no lugar.
+const LOGO = [path.join(RAIZ, "midias_brutas", "figma", "logo_exportado.png")].concat(
+  ["logo.png", "logo.svg"].map((f) => path.join(RAIZ, "jogo_godot", "assets", "img", f))).find(existe);
+function logoSlot(s, x, y, w, h, escuro) {
+  if (LOGO) {
+    s.addImage({ path: LOGO, x, y, w, h, sizing: { type: "contain", w, h }, objectName: "logo" });
+    return;
+  }
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, fill: { color: escuro ? C.text2 : C.background2 }, rectRadius: 0.1,
+    line: { color: C.accent1, width: 1.5, dashType: "dash" }, objectName: "logo_espaco" });
+  texto(s, "LOGO (vetorial, Figma)", { x, y: y + h / 2 - 0.22, w, h: 0.44, align: "center", bold: true, fontSize: 16, color: C.accent1 });
+}
+
 function numero(s, x, y, rotulo) {
   s.addShape(pres.shapes.OVAL, { x, y, w: 0.55, h: 0.55, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: "num_" + rotulo });
   texto(s, rotulo, { x, y, w: 0.55, h: 0.55, align: "center", valign: "middle", bold: true, color: C.background1, fontSize: 18, margin: 0 });
@@ -86,6 +99,7 @@ function numero(s, x, y, rotulo) {
 // ---------------------------------------------------------------- 1. capa
 pres.addSection({ title: "Abertura" });
 let s = slide("CAPA", "Abertura");
+logoSlot(s, 0.7, 0.35, 3.2, 1.0, true);
 s.addText("Quadro a Quadro", { placeholder: "title" });
 s.addText([
   { text: "Jogo educativo sobre Animação como recurso para Sistemas Multimídia", options: { breakLine: true, italic: true } },
@@ -197,12 +211,15 @@ s.addNotes("O enunciado pede as seis mídias, todas originais. Eu fiz as fotos d
 s = slide("CONTEUDO", "Produção das mídias");
 s.addText("Imagens: antes e depois", { placeholder: "title" });
 imagem(s, path.join(REL, "antes_depois_foto.jpg"), 0.6, 1.45, 7.4, 3.6, "antes_depois_foto");
-imagem(s, path.join(REL, "stopmotion_quadros.jpg"), 8.3, 1.45, 4.4, 3.6, "folha_quadros");
+cartao(s, 8.3, 1.45, 4.4, 3.6, "cartao_logo");
+logoSlot(s, 8.5, 2.1, 4.0, 1.25);
+texto(s, "Imagem vetorial: logo do jogo (SVG)", { x: 8.5, y: 3.7, w: 4.0, h: 0.5, align: "center", bold: true, fontSize: 15 });
+texto(s, "Vetor: amplia sem perder qualidade", { x: 8.5, y: 4.2, w: 4.0, h: 0.45, align: "center", fontSize: 13, color: C.text2 });
 texto(s, [
   { text: "Fotos: recorte 16:9, redimensionamento para 960 × 540, correção de contraste e nitidez, JPEG qualidade 85", options: { bullet: true, breakLine: true } },
-  { text: "Logo vetorial: desenhado no Figma a partir do meu esboço a lápis, exportado em SVG (amplia sem perder qualidade)", options: { bullet: true } }
+  { text: "Logo vetorial: letras, lápis e claquete desenhados por mim com a caneta do Figma, exportado em SVG (amplia sem perder qualidade)", options: { bullet: true } }
 ], { x: 0.6, y: 5.3, w: 12.1, h: 1.4, fontSize: 15, paraSpaceAfter: 6 });
-s.addNotes("As fotos saíram do celular em alta resolução. Um script em Python recortou na proporção 16:9, reduziu para 960 por 540, corrigiu o contraste e aplicou nitidez. À direita estão alguns dos 72 quadros do stop motion. O logo foi desenhado no Figma a partir de um esboço meu a lápis e exportado em SVG.");
+s.addNotes("As fotos saíram do celular em alta resolução. Um script em Python recortou na proporção 16:9, reduziu para 960 por 540, corrigiu o contraste e aplicou nitidez. À direita está o logo, a imagem vetorial: desenhei no Figma com a ferramenta caneta, letra por letra, o lápis e a claquete, e exportei em SVG. Por ser vetor, ele amplia sem perder qualidade, ao contrário das fotos.");
 
 // ---------------------------------------------------------------- 9. áudio e MIDI
 s = slide("CONTEUDO", "Produção das mídias");
@@ -228,7 +245,7 @@ imagem(s, path.join(REL, "video_antes.jpg"), 0.6, 1.45, 3.0, 3.6, "video_antes")
 imagem(s, path.join(REL, "video_depois.jpg"), 3.8, 1.45, 3.0, 3.6, "video_depois");
 texto(s, "3 h 38 min de gravação da tela juntados sem som e acelerados 150×: time-lapse de 87 s, depois OGV (Theora) para o Godot", { x: 0.6, y: 5.25, w: 6.2, h: 0.9, fontSize: 15, color: C.text2 });
 const anim = [
-  ["Quadro a quadro", "Stop motion exibido a 8 qps"],
+  ["Quadro a quadro", "Stop motion com as 72 fotos (8 a 24 qps)"],
   ["Interpolação", "Robô flutuando, botões, cartões e carimbos (Tween)"],
   ["Por quadros em código", "Bola do minigame de FPS (_draw)"],
   ["Tempo real", "Tudo é gerado enquanto o jogo roda"]
@@ -285,16 +302,39 @@ probs.forEach(([pr, so], i) => {
 });
 s.addNotes("Os principais problemas: o Godot não toca MIDI, então foi feito um sintetizador. Ele também não reproduz MP4, então o vídeo foi convertido para OGV. Alguns textos longos não quebravam linha, o que foi resolvido mudando a ordem em que o rótulo é configurado. E o arquivo .mid precisou ser incluído no filtro de exportação para ir dentro do .exe.");
 
-// ---------------------------------------------------------------- 13. demonstração
+// ---------------------------------------------------------------- 13. requisitos
 pres.addSection({ title: "Encerramento" });
+s = slide("CONTEUDO", "Encerramento");
+s.addText("O que o enunciado pede, e onde está", { placeholder: "title" });
+const reqs = [
+  ["Software educacional sobre o tema", "Jogo Quadro a Quadro sobre Animação, em Godot 4.7.2 (.exe para Windows)"],
+  ["Interação não-linear", "O escritório é o centro: tarefas, computador, manual e vídeo em qualquer ordem"],
+  ["Linguagem de programação", "GDScript, com leitor de MIDI e sintetizador próprios"],
+  ["6 mídias originais da equipe", "Matricial, vetorial, áudio, MIDI, vídeo e animação (slides 7 a 10)"],
+  ["Quiz: ≥ 5 de um banco de ≥ 15", "10 sorteadas de 30, sorteio novo a cada partida, percentual no fim"],
+  ["Relatório técnico (PDF e texto)", "Proposta revisada, técnicas, equipamentos, software, problemas, antes e depois, código-fonte"],
+  ["Material editado e não editado", "Mídias brutas e tratadas soltas no Drive, sem compactar"],
+  ["Slides e demo ao vivo (15 min)", "Esta apresentação em PowerPoint e o jogo rodando agora"]
+];
+const cabR = { bold: true, color: C.background1, fill: { color: C.text1 }, fontSize: 15 };
+s.addTable([[{ text: "Requisito", options: cabR }, { text: "Como foi cumprido", options: cabR }, { text: "", options: cabR }]].concat(
+  reqs.map((r, i) => [
+    { text: r[0], options: { bold: true, fontSize: 14, color: C.text1, fill: { color: i % 2 ? C.background1 : C.background2 } } },
+    { text: r[1], options: { fontSize: 14, color: C.text1, fill: { color: i % 2 ? C.background1 : C.background2 } } },
+    { text: "✓", options: { bold: true, fontSize: 18, align: "center", color: C.accent2, fill: { color: i % 2 ? C.background1 : C.background2 } } }
+  ])
+), { x: 0.6, y: 1.4, w: 12.1, colW: [3.6, 7.8, 0.7], rowH: 0.6, valign: "middle", border: { type: "solid", pt: 0.5, color: "DDE2EA" }, objectName: "tabela_requisitos" });
+s.addNotes("Para fechar, o que o enunciado pede e onde está cada item. É um software educacional sobre animação, feito em Godot com GDScript. A navegação é não-linear: o jogador escolhe a ordem das tarefas e abre o manual e o vídeo quando quiser. As seis mídias são originais da equipe. O quiz sorteia 10 perguntas de um banco de 30, diferentes a cada partida, e mostra o percentual. O relatório técnico está em PDF e em Word, com a proposta revisada, técnicas, equipamentos, software, problemas e soluções, o antes e depois e o código-fonte. No Drive estão as mídias brutas e as tratadas, os slides e o .exe. Agora, a demonstração.");
+
+// ---------------------------------------------------------------- 14. demonstração
 s = slide("FECHAMENTO", "Encerramento");
 s.addText("Vamos jogar", { placeholder: "title" });
 texto(s, [
-  { text: "Abrir QuadroAQuadro.exe (tecla P pula para o dia 2 ou a avaliação)", options: { bullet: { type: "number" }, breakLine: true } },
-  { text: "Pegar um cartão no quadro, corrigir uma entrega no QuadroShop e aprovar", options: { bullet: { type: "number" }, breakLine: true } },
-  { text: "Mostrar o FPS a 6 e a 24 quadros por segundo", options: { bullet: { type: "number" }, breakLine: true } },
-  { text: "Abrir o manual e o vídeo de bastidores no computador", options: { bullet: { type: "number" }, breakLine: true } },
-  { text: "Responder a avaliação e mostrar o percentual e o ranking", options: { bullet: { type: "number" } } }
+  { text: "1.  Abrir QuadroAQuadro.exe (tecla P pula para o dia 2 ou a avaliação)", options: { breakLine: true } },
+  { text: "2.  Pegar um cartão no quadro, corrigir uma entrega no QuadroShop e aprovar", options: { breakLine: true } },
+  { text: "3.  Mostrar o FPS a 6 e a 24 quadros por segundo", options: { breakLine: true } },
+  { text: "4.  Abrir o manual e o vídeo de bastidores no computador", options: { breakLine: true } },
+  { text: "5.  Responder a avaliação e mostrar o percentual e o ranking", options: { } }
 ], { x: 0.7, y: 1.8, w: 6.0, h: 4.2, fontSize: 20, color: C.background1, paraSpaceAfter: 12 });
 imagem(s, shot("14_resultado.png"), 7.1, 1.8, 5.6, 3.15, "captura_resultado");
 texto(s, "Obrigado! · Gustavo e Gabriela", { x: 7.1, y: 5.3, w: 5.6, h: 0.5, fontSize: 18, color: C.accent6 });

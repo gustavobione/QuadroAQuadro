@@ -13,5 +13,5 @@ paths:
 - O Claude aparece só como "Claude (assistente de IA): apoio na programação". Primeira pessoa: "por mim".
 - Turma e modelo do celular vêm de `ferramentas/cfg.json` (copiar de `cfg_exemplo.json`).
 - Plataforma no texto tem que bater com a entregue (Godot 4.7.2, `.exe` Windows).
-- Slides: 13, com notas para a amiga apresentar em 15 min; mesmas cores do jogo. Não prometer no slide o que o jogo não faz.
+- Slides: 14 (o 13 mostra requisito por requisito do enunciado), com notas para o Gustavo apresentar em 15 min; mesmas cores do jogo. Não prometer no slide o que o jogo não faz.
 - Entrega: relatório em PDF **e** documento de texto (.docx ou Google Docs) e slides em .pptx, soltos no Drive.

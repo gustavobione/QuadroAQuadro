@@ -1064,6 +1064,13 @@ func _novo_jogo() -> void:
 
 func _tela_titulo() -> void:
 	_nova_tela("titulo", "titulo")
+	# Escurece o cenário para o logo e os botões se destacarem (azul do fundo antigo, 70%).
+	var veu := ColorRect.new()
+	veu.color = Color(C_FUNDO, 0.7)
+	veu.set_anchors_preset(Control.PRESET_FULL_RECT)
+	veu.size = Vector2(W, H)
+	veu.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tela.add_child(veu)
 	var logo := _tex_primeira("res://assets/img/logo")
 	if logo != null:
 		var l := _imagem(tela, logo, Vector2(210, 40), Vector2(860, 270), false)

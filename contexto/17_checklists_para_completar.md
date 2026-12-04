@@ -13,7 +13,7 @@ Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Co
 - [x] Tela inicial com o escritório completo escurecido 30%; post-its do quadro rolam (param antes do fim da divisória); barra de meta sempre no mesmo lugar (coluna da direita); "Concluir tarefa" aparece no lugar do botão de confirmar; fonte mínima 16 no computador; barra de rolagem grossa no Manual.
 - [x] Teste de erros (`--teste-erros`, 94 cenários) e `.exe` reexportado (03/12, 04:39), os dois testes passam dentro do `.exe`. Relatório, slides e `.exe` gerados em `entrega/` e na pasta da área de trabalho. Teste: `logo=texto musica=sem trilha`.
 - [x] **Música MIDI**: o Gustavo confirmou (03/12) que a Gabriela compôs a música do AnimaLab. `midias_brutas/musica/musica_animalab.mid` → `jogo_godot/assets/music/trilha.mid` (2 trilhas, 120 BPM, 8 s em loop). Relatório e slides dizem "composta pela Gabriela"; o programa em que ela compôs está como `______`.
-- [ ] **Logo SVG** continua faltando (ver 0a): é a única mídia obrigatória sem arquivo (`midias_brutas/figma/` não existe). Base pronta no Figma (03/12): https://www.figma.com/design/EZybaUGJ58jYF54T6ECBYI (prancheta `logo` 860 × 270 vazia, 18 estilos de cor, prévia na tela inicial e guia). O desenho é do Gustavo.
+- [x] **Logo SVG** pronto (03/12, noite): `midias_brutas/figma/logo.svg` (desenhado pelo Gustavo à caneta no Figma) e `logo_exportado.png`; no jogo em `jogo_godot/assets/img/logo.svg`, nos slides (capa e slide 8) e no relatório. As 6 mídias estão completas. Base pronta no Figma (03/12): https://www.figma.com/design/EZybaUGJ58jYF54T6ECBYI (prancheta `logo` 860 × 270 vazia, 18 estilos de cor, prévia na tela inicial e guia). O desenho é do Gustavo.
 - A MIDI da Gabriela: ela escolheu as notas e a IA só transcreveu para código (resposta dela, 03/12). Fica no jogo; se der tempo, o Gustavo faz uma nova no Signal.
 - [ ] Relatório com 4 lacunas `______` (`gerar_relatorio.py`): programa em que a Gabriela desenhou e com que gravou as falas.
 - [ ] **Voz do gerente** (Gustavo grava): roteiro e nomes em `21_falas_do_gerente.md`; o jogo e o script já aceitam `gerente_*.m4a`.
@@ -23,7 +23,7 @@ Equipe: **Gustavo Teixeira Bione** (matrícula 01250733) e **Gabriela Caetano Co
 
 - [x] Gabriela voltou: 28 falas do Quadrinho (14 tocam no jogo) e pixel art do Quadrinho (4 expressões) e do gerente, que agora é homem (Henrique Reynaud). Teste: `robo=real gerente=real efeitos=5 de 5 falas=14 de 14`.
 - [x] Desenhos provisórios feitos em código (robô e gerente em SVG, ícone de carimbo) apagados.
-- [ ] **Logo vetorial (SVG do Figma)**: única mídia obrigatória que falta. Sem ele, a "imagem vetorial" não existe.
+- [x] **Logo vetorial (SVG do Figma)**: entregue em 03/12.
 - [x] **Música MIDI** (feito em 03/12, ver seção 0): o `.mid` do AnimaLab da Gabriela toca no jogo (testado), mas só entra se ela confirmar que compôs; senão, fazer no BandLab (`19_guia_trilha_bandlab.md`).
 - [ ] Gabriela regravar 4 falas que dizem "a gerente": `fala_contratado`, `fala_avaliacao`, `fala_manual` e `fala_gerente_quer_falar` (esta última não é usada).
 - [ ] Relatório: com que programa a Gabriela desenhou e com que microfone/programa gravou as falas (hoje `______`).
