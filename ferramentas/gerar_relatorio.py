@@ -269,6 +269,8 @@ for pr in sorted((RAIZ / "midias_brutas" / "prints").glob("*")) if (RAIZ / "midi
         figura(pr, pr.stem.replace("_", " "), 15)
 
 doc.add_heading("Arquivos originais e tratados", 2)
+if CFG.get("link_drive"):
+    p("Todo o material não editado (midias_brutas) e editado (midias_editadas), o projeto, o .exe, este relatório e os slides estão no Drive: " + CFG["link_drive"])
 linhas = []
 for f in DET.get("fotos", []):
     linhas.append(["Foto", f["bruto"], "%s, %s KB" % (f["bruto_res"], f["bruto_kb"]), f["editado"], "%s, %s KB" % (f["editado_res"], f["editado_kb"])])
@@ -294,6 +296,10 @@ tabela(["Arquivo", "Conteúdo"], [
     ["ferramentas/processar_midias.py", "Tratamento das mídias e comparações de antes e depois"],
 ], [6.0, 10.6])
 p("O código completo está na pasta do projeto entregue no Drive. Os trechos principais estão no Anexo A.")
+if CFG.get("link_drive"):
+    p("Drive da entrega: " + CFG["link_drive"])
+if CFG.get("link_itch"):
+    p("Jogo para baixar (itch.io): " + CFG["link_itch"])
 
 # ------------------------------------------------------------------ referências
 doc.add_heading("Referências", 1)

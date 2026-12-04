@@ -338,6 +338,10 @@ texto(s, [
 ], { x: 0.7, y: 1.8, w: 6.0, h: 4.2, fontSize: 20, color: C.background1, paraSpaceAfter: 12 });
 imagem(s, shot("14_resultado.png"), 7.1, 1.8, 5.6, 3.15, "captura_resultado");
 texto(s, "Obrigado! · Gustavo e Gabriela", { x: 7.1, y: 5.3, w: 5.6, h: 0.5, fontSize: 18, color: C.accent6 });
+const links = [];
+if (CFG.link_drive) links.push({ text: "Drive da entrega (mídias, relatório e .exe)", options: { hyperlink: { url: CFG.link_drive }, color: C.accent1, breakLine: !!CFG.link_itch } });
+if (CFG.link_itch) links.push({ text: "Baixar o jogo: " + CFG.link_itch.replace(/^https?:\/\//, ""), options: { hyperlink: { url: CFG.link_itch }, color: C.accent1 } });
+if (links.length) texto(s, links, { x: 7.1, y: 5.85, w: 5.6, h: 0.8, fontSize: 14, color: C.accent1, paraSpaceAfter: 4 });
 s.addNotes("Roteiro da demonstração (cerca de 5 minutos): abrir o QuadroAQuadro.exe, pegar um cartão no quadro, corrigir uma entrega no computador e aprovar, mostrar o FPS, abrir o manual e o vídeo de bastidores, apertar P para ir à avaliação final e responder até o ranking. Se algo falhar, mostrar as capturas dos slides anteriores.");
 
 (async () => {
