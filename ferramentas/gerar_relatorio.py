@@ -296,6 +296,8 @@ tabela(["Arquivo", "Conteúdo"], [
     ["ferramentas/processar_midias.py", "Tratamento das mídias e comparações de antes e depois"],
 ], [6.0, 10.6])
 p("O código completo está na pasta do projeto entregue no Drive. Os trechos principais estão no Anexo A.")
+if CFG.get("link_github"):
+    p("Código-fonte completo, com histórico de versões (GitHub, público): " + CFG["link_github"])
 if CFG.get("link_drive"):
     p("Drive da entrega: " + CFG["link_drive"])
 if CFG.get("link_itch"):
